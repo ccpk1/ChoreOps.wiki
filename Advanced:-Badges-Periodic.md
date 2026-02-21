@@ -1,6 +1,6 @@
 # Advanced Mechanics: Missions & Contracts
 
-This guide details the **Periodic Badge** engine (Daily, Weekly, Periodic). Unlike Ranks, these are parallel missions used to enforce habits ("Clean Room") or create contracts ("No Sass").
+This guide details the **Periodic Badge** engine (Daily, Weekly, Periodic). Unlike Ranks, these are parallel missions used to enforce habits ("Clean Room").
 
 ## The Core Concept: The Scope
 
@@ -15,7 +15,7 @@ By default, a badge tracks "All Chores." You can narrow this focus to create "Sp
   - **Target:** 10 Count.
   - **Frequency:** Weekly.
   - **Tracked Chores:** Select _only_ "Load Dishwasher" and "Unload Dishwasher."
-- **Result:** The kid can clean their room 50 times, but the badge progress will sit at 0%. Only dishwasher activities move the needle.
+- **Result:** The assignee can clean their room 50 times, but the badge progress will sit at 0%. Only dishwasher activities move the needle.
 
 ### 2. Strict Mode (No Overdue)
 
@@ -35,25 +35,52 @@ Periodic Badges are the only place where **Penalties** are automated based on ti
   1.  Create a Penalty Entity (e.g., "Missed Quota: -50 Points").
   2.  Create a Weekly Badge (e.g., "Clean Room").
   3.  Set Awards -> **Penalty** -> "Missed Quota".
-- **The Outcome:** This creates a binding contract. If the kid fails to clean their room by Sunday night, the system automatically deducts 50 points on Monday morning.
+- **The Outcome:** This creates a binding contract. If the assignee fails to clean their room by Sunday night, the system automatically deducts 50 points on Monday morning.
 
-### 4. Logic Trap: The "Shared First" Conflict
+### 4. Logic Trap: Single-Claimer chores
 
-Be extremely careful when combining **Shared (First)** chores (Races) with **Periodic Badges**.
+Be careful when combining **single-claimer** chore criteria with **Periodic Badges**.
 
-- **The Trap:**
-  - Badge Requirement: "Complete 100% of Assigned Chores."
-  - Chore: "Feed Dog" (Shared First) assigned to Kid A and Kid B.
-  - **Outcome:** Kid A feeds the dog. Kid B's chore status becomes `Completed by Other`.
-- **The Calculation:**
-  - The badge logic sees Kid B has 1 assigned chore.
-  - The badge logic sees Kid B has 0 completions.
-  - **Result:** Kid B fails the badge (0% completion).
-- **The Fix:** You **must** use the **Tracked Chores** filter to exclude "Shared First" chores from completionist badges, or accept that the badges are competitive.
+Single-claimer criteria:
+
+- **Shared First** (`shared_first`)
+- **Rotation Simple** (`rotation_simple`)
+- **Rotation Smart** (`rotation_smart`)
+
+**Why this can fail:**
+
+- Badge Requirement: "Complete 100% of Assigned Chores."
+- Chore: "Feed Dog" assigned to Assignee A and Assignee B.
+- If A is the winner/turn-holder, B may still have the chore in scope but no completion credit.
+- Result: B can fail completionist badge targets even when chores were done in the household.
+
+**Practical guidance:**
+
+- For single-claimer chores, prefer points/count targets over strict completionist targets.
+- Use **Tracked Chores** to scope badges to chores each profile can realistically complete in-cycle.
+- If you keep completionist targets, treat the badge as intentionally competitive.
+
+Quick compatibility guide:
+
+- **`shared_all`**: usually safe for completionist targets
+- **`shared_first`**: high trap risk
+- **`rotation_simple` / `rotation_smart`**: high trap risk unless turn cadence fits the badge window
 
 ### 5. Special Occasions
 
 Special Occasion badges are simply Periodic badges with a duration of exactly 24 hours.
 
 - **Hidden Default:** The target defaults to **1 Chore Count**.
-- **Behavior:** The badge is "In Effect" only on that specific date. The moment the kid completes _any_ single chore on that day, the badge is awarded (along with any Birthday/Holiday loot).
+- **Behavior:** The badge is "In Effect" only on that specific date. The moment the assignee completes _any_ single chore on that day, the badge is awarded (along with any Birthday/Holiday loot).
+
+---
+
+## Related docs
+
+- [Configuration: Periodic Badges](Configuration%3A-Badges-Periodic)
+- [Configuration: Badges overview](Configuration%3A-Badges-Overview)
+- [Technical: Badges](Technical%3A-Badges)
+
+---
+
+**Last Updated**: February 2026 (terminology and boundary alignment)

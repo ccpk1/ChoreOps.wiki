@@ -1,36 +1,38 @@
 # 🔐 **Advanced: Access Control**
 
-This guide explains modern access-control patterns for **KidsChores v0.5.x+**, including the new **Kiosk Mode** option for shared devices.
+This guide explains modern access-control patterns for **ChoreOps v0.5.x+**, including **Kiosk Mode** for shared devices.
 
 ---
 
 ### ✅ Recommended Approach: Kiosk Mode (Primary)
 
-If your kids use a shared tablet (for example, a wall-mounted dashboard), the easiest modern setup is **Kiosk Mode**.
+If your assignees use a shared tablet (for example, a wall-mounted dashboard), the easiest setup is **Kiosk Mode**.
 
 #### What it does
 
-When enabled, Kiosk Mode allows kid-facing dashboard buttons to work without requiring the logged-in HA user to match the kid’s linked `ha_user_id`.
+When enabled, Kiosk Mode allows specific assignee-facing dashboard actions without requiring the logged-in HA user to match the assignee’s linked `ha_user_id`.
 
-- ✅ Kid chore **claim** button can be used from shared dashboard sessions
-- ✅ Kid reward **redeem/request** button can be used from shared dashboard sessions
-- ❌ Does **not** allow approvals/disapprovals by kids (except kid undo behavior)
-- ❌ Does **not** bypass service-level authorization
+- ✅ Assignee chore **claim** button can be used from shared dashboard sessions
+- ✅ Assignee reward **redeem/request** button can be used from shared dashboard sessions
+- ✅ Assignee chore **disapprove** can act as **undo** from an anonymous kiosk session when the chore is currently claimed
+- ❌ Assignee reward **disapprove** still requires assignee identity match (or approver authorization path)
+- ❌ Approve/disapprove authorization for parent/admin actions is unchanged
+- ❌ Service-level authorization is unchanged
 
 #### Where to enable it
 
 - Open **Options Flow → General Options**
-- Enable **"Enable Kiosk Mode for Kid Claims"**
+- Enable **"Enable Kiosk Mode for Assignee Claims"**
 
 #### Security considerations
 
-- Anyone with access to that shared device can submit kid claims
-- If sibling buttons are visible, sibling claims are possible
-- Keep parent/admin-only dashboards and services separated from shared kid devices
+- Anyone with access to that shared device can submit assignee claims
+- If sibling buttons are visible, sibling claims (and chore-undo presses) are possible
+- Keep approver/admin dashboards and services separated from shared assignee devices
 
 ---
 
-### 🔁 Alternative Approach: Shared Kid User (Secondary)
+### 🔁 Alternative Approach: Shared Assignee User (Secondary)
 
 If you prefer not to use Kiosk Mode, you can still use the older shared-account pattern.
 
@@ -47,13 +49,14 @@ If you prefer not to use Kiosk Mode, you can still use the older shared-account 
 
 ---
 
-### 🚦 Approval Rules (Unchanged)
+### 🚦 Approval rules
 
 Regardless of Kiosk Mode:
 
 - ✅ Parent/Admin users can approve and disapprove chores/rewards
-- ⚠️ Kids can disapprove their own claimed items as undo
-- ❌ Kids cannot approve their own or sibling items
+- ⚠️ Assignees can disapprove their own claimed items as undo
+- ⚠️ With Kiosk Mode enabled, anonymous chore disapprove can trigger assignee undo for that button target
+- ❌ Assignees cannot approve their own or sibling items
 
 ---
 
@@ -62,8 +65,8 @@ Regardless of Kiosk Mode:
 **Single shared wall tablet (recommended):**
 
 - Use Kiosk Mode
-- Restrict dashboard to kid claim/redeem cards only
-- Keep parent approval cards on parent-only dashboards/devices
+- Restrict dashboard to assignee claim/redeem/undo cards only
+- Keep approver/admin cards on parent-only dashboards/devices
 
 **Mixed personal devices + one family tablet:**
 
@@ -89,4 +92,4 @@ Regardless of Kiosk Mode:
 - Keep parent/service access on separate accounts and views
 - Prefer unique kid accounts when practical
 
-For legacy behavior notes, see [Access Control: Overview & Best Practices](Access-Control%3A-Overview-&-Best-Practices).
+For legacy behavior notes, see [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29).

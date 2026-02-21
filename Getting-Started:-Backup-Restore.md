@@ -1,23 +1,26 @@
 # Backup and Restore Reference
 
-**KidsChores includes a sophisticated custom backup and recovery system** that protects your data and makes recovery from mistakes simple and fast. This guide explains how to use these built-in data protection features.
+**ChoreOps includes a sophisticated custom backup and recovery system** that protects your data and makes recovery from mistakes simple and fast. This guide explains how to use these built-in data protection features.
+
+> [!WARNING]
+> **Migrating from KidsChores?** Start with [Migration from KidsChores](Getting-Started%3A-Migration-from-KidsChores) before using this backup/restore guide.
 
 > [!TIP]
-> Few Home Assistant integrations provide this level of integration level automated backup and one-click restore capabilities. We want you data to be protected and easy to recover if ever necessary.
+> Few Home Assistant integrations provide this level of automated backup and one-click restore capability. We want your data to be protected and easy to recover.
 
 ---
 
 ## Overview
 
-KidsChores stores all configuration and runtime data in a single file:
+ChoreOps stores all configuration and runtime data in a single file:
 
 ```
-/config/.storage/kidschores_data
+/config/.storage/choreops/choreops_data
 ```
 
-**This file contains EVERYTHING about your KidsChores instance**:
+**This file contains EVERYTHING about your ChoreOps instance**:
 
-- All kids, parents, and their assignments
+- All assignees, approvers/admins, and assignments
 - All chores, rewards, badges, achievements, challenges
 - All bonuses and penalties
 - Current points balances
@@ -37,18 +40,18 @@ Because the data file is in the `.storage/` directory, **your normal Home Assist
 - Manual Home Assistant backups (**Settings** → **System** → **Backups**)
 - Backup add-ons (Google Drive Backup, etc.)
 
-All KidsChores data is included without any extra configuration needed.
+All ChoreOps data is included without any extra configuration needed.
 
 ### Custom Automatic Backups
 
-**KidsChores creates automatic backups** at critical points to protect against data loss:
+**ChoreOps creates automatic backups** at critical points to protect against data loss:
 
-| Trigger                    | When                              | Backup Tag       | Example Filename                                    |
-| -------------------------- | --------------------------------- | ---------------- | --------------------------------------------------- |
-| **Home Assistant Restart** | Every time HA restarts            | `_reset`         | `kidschores_data_2025-12-19_03-51-10_reset`         |
-| **Before Upgrade**         | Before KidsChores version upgrade | `_pre-migration` | `kidschores_data_2026-01-07_02-58-35_pre-migration` |
-| **Before Restore**         | Before restoring from backup      | `_recovery`      | `kidschores_data_2026-01-15_16-56-11_recovery`      |
-| **Manual Backup**          | When you create a backup          | `_manual`        | `kidschores_data_2025-12-31_00-11-17_manual`        |
+| Trigger                    | When                            | Backup Tag       | Example Filename                                  |
+| -------------------------- | ------------------------------- | ---------------- | ------------------------------------------------- |
+| **Home Assistant Restart** | Every time HA restarts          | `_reset`         | `choreops_data_2025-12-19_03-51-10_reset`         |
+| **Before Upgrade**         | Before ChoreOps version upgrade | `_pre-migration` | `choreops_data_2026-01-07_02-58-35_pre-migration` |
+| **Before Restore**         | Before restoring from backup    | `_recovery`      | `choreops_data_2026-01-15_16-56-11_recovery`      |
+| **Manual Backup**          | When you create a backup        | `_manual`        | `choreops_data_2025-12-31_00-11-17_manual`        |
 
 All backup files are stored in `/config/.storage/` alongside the main data file.
 
@@ -56,11 +59,11 @@ All backup files are stored in `/config/.storage/` alongside the main data file.
 
 ## Backup Retention
 
-KidsChores automatically manages backup files to prevent storage bloat.
+ChoreOps automatically manages backup files to prevent storage bloat.
 
 ### Configure Retention
 
-**Settings** → **Devices & Services** → **Integrations** → **KidsChores** → **Configure** → **General Options**
+**Settings** → **Devices & Services** → **Integrations** → **ChoreOps** → **Configure** → **General Options**
 
 **Maximum Backups to Retain**: Set the number of backup files to keep (default: `5`)
 
@@ -77,7 +80,7 @@ KidsChores automatically manages backup files to prevent storage bloat.
 
 ### Create a Manual Backup
 
-**Navigation**: **Settings** → **Devices & Services** → **Integrations** → **KidsChores** → **Configure** → **General Options**
+**Navigation**: **Settings** → **Devices & Services** → **Integrations** → **ChoreOps** → **Configure** → **General Options**
 
 1. Find **"Backup Actions"** dropdown (below Maximum Backups to Retain)
 2. Select **"Create backup now"**
@@ -124,17 +127,18 @@ A new backup file is created with the `_manual` tag and current timestamp.
 
 ### Download Diagnostics
 
-**Settings** → **Devices & Services** → **Integrations** → **KidsChores** → **⋮** (three dots) → **Download Diagnostics**
+**Settings** → **Devices & Services** → **Integrations** → **ChoreOps** → **⋮** (three dots) → **Download Diagnostics**
 
-This creates a JSON file like: `config_entry-kidschores-01KF1QESK1PATGSY0HJMJEJG61.json`
+This creates a JSON file like: `config_entry-choreops-01KF1QESK1PATGSY0HJMJEJG61.json`
 
 **The diagnostics file contains**:
 
-- Your complete KidsChores data file
+- Your complete ChoreOps data file
 - System information
 - Configuration details
 
-> [!TIP] > **Quick backup strategy**: Download diagnostics whenever you want a snapshot. Store it somewhere safe (email it to yourself, save to cloud storage, etc.). You can restore from this file anytime.
+> [!TIP]
+> **Quick backup strategy**: Download diagnostics whenever you want a snapshot. Store it somewhere safe (email it to yourself, save to cloud storage, etc.). You can restore from this file anytime.
 
 ### Restore from Diagnostics
 
@@ -144,7 +148,7 @@ You can restore directly from a diagnostics download file using the **Paste JSON
 
 ## Restore Methods
 
-KidsChores provides multiple ways to restore your data.
+ChoreOps provides multiple ways to restore your data.
 
 ### Method 1: Restore from Backup (In General Options)
 
@@ -166,26 +170,23 @@ KidsChores provides multiple ways to restore your data.
 
 **Steps**:
 
-1. **Delete the KidsChores integration** (if currently installed)
-
-   - **Settings** → **Devices & Services** → **Integrations** → **KidsChores** → **Delete**
+1. **Delete the ChoreOps integration** (if currently installed)
+   - **Settings** → **Devices & Services** → **Integrations** → **ChoreOps** → **Delete**
    - This is safe because you have the backup data
 
 2. **Re-add the integration**
-
-   - **Settings** → **Devices & Services** → **Add Integration** → **KidsChores**
+   - **Settings** → **Devices & Services** → **Add Integration** → **ChoreOps**
 
 3. **Data Recovery Options dialog appears**
 
 4. **Select "Paste JSON from data file or diagnostics"**
 
 5. **Paste the JSON content**:
-
-   - Copy entire contents from `kidschores_data` backup file, OR
+   - Copy entire contents from `choreops_data` backup file, OR
    - Copy entire contents from diagnostics download file
-   - KidsChores automatically detects which format and processes it correctly
+   - ChoreOps automatically detects which format and processes it correctly
 
-6. **Submit** - Your complete KidsChores instance is restored
+6. **Submit** - Your complete ChoreOps instance is restored
 
 > [!NOTE]
 > The paste JSON process automatically removes the diagnostics wrapper if present. You don't need to extract anything - just paste the entire file contents.
@@ -199,18 +200,16 @@ KidsChores provides multiple ways to restore your data.
 **Steps**:
 
 1. **Re-add the integration**
-   **Settings** → **Devices & Services** → **Add Integration** → **KidsChores**
+   **Settings** → **Devices & Services** → **Add Integration** → **ChoreOps**
 
 2. **Data Recovery Options dialog appears**
 
-   KidsChores automatically detects existing data in `/config/.storage/`:
-
-   - If `kidschores_data` file exists (your current/last production data), it appears as an option
-   - All backup files (`kidschores_data_YYYY-MM-DD_HH-MM-SS_*`) appear in the dropdown
+   ChoreOps automatically detects existing data in `/config/.storage/`:
+   - If `choreops_data` file exists (your current/last production data), it appears as an option
+   - All backup files (`choreops_data_YYYY-MM-DD_HH-MM-SS_*`) appear in the dropdown
 
 3. **Select which data to restore from**:
-
-   - Choose the main `kidschores_data` file to continue where you left off
+   - Choose the main `choreops_data` file to continue where you left off
    - Or choose a dated backup to restore from a specific point in time
 
 4. **Submit** - Integration restores from selected file
@@ -222,19 +221,19 @@ KidsChores provides multiple ways to restore your data.
 Understanding backup file naming helps you identify the right restore point:
 
 ```
-kidschores_data_YYYY-MM-DD_HH-MM-SS_TAG
+choreops_data_YYYY-MM-DD_HH-MM-SS_TAG
 ```
 
 **Examples**:
 
-- `kidschores_data_2025-12-31_00-11-17_manual` - Manual backup created on Dec 31 at 12:11 AM
-- `kidschores_data_2026-01-07_02-58-35_pre-migration` - Automatic backup before v0.5.0 upgrade
-- `kidschores_data_2026-01-15_16-56-11_recovery` - Backup before restoring another backup
+- `choreops_data_2025-12-31_00-11-17_manual` - Manual backup created on Dec 31 at 12:11 AM
+- `choreops_data_2026-01-07_02-58-35_pre-migration` - Automatic backup before v0.5.0 upgrade
+- `choreops_data_2026-01-15_16-56-11_recovery` - Backup before restoring another backup
 
 **Tags**:
 
 - `_reset` - Created on Home Assistant restart
-- `_pre-migration` - Created before KidsChores version upgrade
+- `_pre-migration` - Created before ChoreOps version upgrade
 - `_recovery` - Created before restore operation
 - `_manual` - Created by user via "Create backup now"
 
@@ -246,7 +245,7 @@ kidschores_data_YYYY-MM-DD_HH-MM-SS_TAG
 
 **Check**:
 
-1. Verify files exist: `/config/.storage/kidschores_data_*`
+1. Verify files exist: `/config/.storage/choreops_data_*`
 2. Ensure files follow naming pattern with date/time stamp
 3. Try refreshing the configuration page
 
@@ -254,7 +253,7 @@ kidschores_data_YYYY-MM-DD_HH-MM-SS_TAG
 
 **Try**:
 
-1. Check Home Assistant logs: **Settings** → **System** → **Logs** (search "kidschores")
+1. Check Home Assistant logs: **Settings** → **System** → **Logs** (search "choreops")
 2. Verify backup file is valid JSON (open in text editor, check structure)
 3. Try the Paste JSON method as alternative
 4. Report issue with log details if problem persists
@@ -265,19 +264,19 @@ kidschores_data_YYYY-MM-DD_HH-MM-SS_TAG
 
 - **Home Assistant backup**: Restore the full HA backup to recover `/config/.storage/`
 - **Diagnostics download**: Use Paste JSON method to restore
-- **No backups**: You'll need to reconfigure KidsChores from scratch
+- **No backups**: You'll need to reconfigure ChoreOps from scratch
 
 ---
 
 ## Best Practices
 
-**KidsChores-specific recommendations**:
+**ChoreOps-specific recommendations**:
 
 - **Adjust retention count** based on your needs (**General Options** → **Maximum Backups to Retain**)
-- **Download diagnostics before major KidsChores changes** (bulk edits, point restructuring, testing automation)
+- **Download diagnostics before major ChoreOps changes** (bulk edits, point restructuring, testing automation)
 - **Create manual backups** before experimenting (**General Options** → **Backup Actions** → **Create backup now**)
 
-For overall backup strategy, follow standard Home Assistant best practices. KidsChores data is automatically included in all normal backup methods.
+For overall backup strategy, follow standard Home Assistant best practices. ChoreOps data is automatically included in all normal backup methods.
 
 ---
 
@@ -285,7 +284,7 @@ For overall backup strategy, follow standard Home Assistant best practices. Kids
 
 ### History
 
-Early versions of KidsChores had implementation issues that could corrupt data. **Recovery was extremely difficult** because there was no automated backup system.
+Early versions had implementation issues that could corrupt data. **Recovery was extremely difficult** because there was no automated backup system.
 
 ### Current Solution
 
@@ -305,12 +304,11 @@ The custom backup system ensures:
 
 If you experience backup or restore issues:
 
-- **[GitHub Issues](https%3A//github.com/ad-ha/kidschores-ha/issues)** - Report backup system bugs
-- **[Community Forum](https%3A//community.home-assistant.io/t/kidschores-family-chore-management-integration)** - Ask for help with recovery
+- **[GitHub Issues](https://github.com/ccpk1/choreops/issues)** - Report backup system bugs
 
 When reporting issues, include:
 
 - Home Assistant version
-- KidsChores version
+- ChoreOps version
 - Steps that led to the problem
 - Relevant log entries from **Settings** → **System** → **Logs**

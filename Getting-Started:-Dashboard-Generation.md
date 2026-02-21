@@ -1,126 +1,89 @@
-# Dashboard Generation
+# Dashboard generation
 
-The KidsChores integration includes an automated dashboard generator that creates fully-functional Lovelace dashboards with pre-configured views for kids and parents.
+Create a ready-to-use Lovelace dashboard from ChoreOps Options with no manual card wiring.
 
 ## Overview
 
-Access the dashboard generator via **KidsChores Options → Manage Dashboard**.
+Open the generator at:
+**Settings → Devices & Services → ChoreOps → Configure → Manage Dashboard**
 
-**What it creates:**
+The generator builds dashboards from ChoreOps entities and supports:
 
-- Individual tabs for each kid with their chores, rewards, and progress
-- Optional admin views based on selected admin layout
-- Pre-configured cards using custom frontend components
+- Assignee-focused views
+- Optional admin views (shared, per-assignee, or both)
+- Update and rebuild flows without manual YAML setup
+
+> [!NOTE]
+> Available dashboard profiles/styles are shown directly in the generator UI. This page intentionally does not list profile names so docs stay current as profiles evolve.
 
 ## Prerequisites
 
-**Required Custom Cards** (install via HACS → Frontend):
+Install required frontend cards from **HACS → Frontend** before generating dashboards.
 
-- **Mushroom Cards** - Modern, customizable card designs
-- **Auto-Entities** - Automatic entity filtering and display
-- **Mini Graph Card** - Compact charts for statistics
+The canonical dependency list (with repository links, including the required **Custom Button Card by RomRider**) is maintained in:
+[Advanced: Dashboard → Frontend prerequisites](Advanced%3A-Dashboard#frontend-prerequisites-canonical-list)
 
-The integration will check for these cards before generation and warn if any are missing.
+If dependencies are missing, generation can still complete, but Lovelace cards may show frontend errors.
 
-## Creating a Dashboard
+## Create a dashboard
 
-1. Navigate to **Settings → Devices & Services → KidsChores → Configure**
-2. Select **Manage Dashboard**
-3. Choose **Create Dashboard**
-4. Enter **Dashboard Name** (appears in sidebar, default: "Chores")
-5. Configure dashboard options:
-   - **Dashboard Style**: Choose layout complexity for kid views
-     - **Full**: All features (chores, rewards, bonuses, achievements, challenges, badges)
-     - **Minimal**: Essential features only (chores, rewards)
-     - **Compact**: Dense layout with key features
-   - **Kids**: Select which kids get individual tabs
-   - **Admin Layout**:
-     - **None**: No admin views
-     - **Shared**: One shared admin view (`admin`)
-     - **Per Kid**: One admin view per selected kid (`admin-<kid-slug>`)
-     - **Both**: Shared plus per-kid admin views
-6. Click **Submit**
+1. Open **Manage Dashboard**
+2. Select **Create Dashboard**
+3. Set a dashboard name
+4. Select profiles/assignees and admin layout options
+5. Select **Submit**
 
-The dashboard will be created and appear in your Home Assistant sidebar.
+Home Assistant adds the generated dashboard to the sidebar.
 
-## Dashboard Styles
+## Update and delete
 
-### Minimal (Incomplete)
+### Update
 
-- Welcome card
-- Chores list
-- Rewards list
-- **Best for**: Young kids, simple chore systems
+1. Open **Manage Dashboard**
+2. Select **Update Dashboard**
+3. Choose a dashboard
+4. Apply new options and submit
 
-### Full
+### Delete
 
-- Welcome card with detailed stats
-- Chores (all states, filtering)
-- Rewards (claimable, claimed)
-- Bonuses & Penalties
-- Achievements & Challenges
-- Badge showcase
-- Statistics graphs
-- **Best for**: Comprehensive chore systems, older kids
-
-## Admin Dashboard
-
-Admin views provide parent management tools:
-
-- Kid selector dropdown (switch between kids)
-- Pending approvals (chores, rewards)
-- Chore history viewer
-- Shared chore management
-- Quick actions (deposit/withdraw points, reset overdue)
-- System notifications
-
-**Performance tip**: The admin dashboard uses a system-level selector entity for efficient kid switching.
-
-## Updating Dashboards
-
-To update an existing dashboard:
-
-1. Select **Update Dashboard**
-2. Choose the existing dashboard from the selector
-3. Adjust sections (kid views, admin layout, access/sidebar, template version)
+1. Open **Manage Dashboard**
+2. Select **Delete Dashboard**
+3. Select one or more dashboards
 4. Submit
 
-**Note**: Update modifies the selected dashboard in place.
+## Important behavior: generator ownership
 
-## Deleting Dashboards
+You can customize generated dashboards after creation, but:
 
-1. Select **Manage Dashboard**
-2. Choose **Delete Dashboard**
-3. Select dashboard(s) to remove
-4. Submit
+- Updates/rebuilds can overwrite generated sections
+- Manual card-level edits should be treated as customizations you may need to reapply
+
+For deeper customization patterns and safe editing strategy, see [Advanced: Dashboard](Advanced%3A-Dashboard).
 
 ## Troubleshooting
 
-**Dashboard shows errors about missing cards:**
+Before troubleshooting dashboard layout/render issues, first confirm core ChoreOps operations are working (entity updates and action flows). See:
+[Technical: Dashboard generation → Preflight: confirm integration operations](Technical%3A-Dashboard-Generation#preflight-confirm-integration-operations)
 
-- Install required custom cards via HACS → Frontend
-- Restart Home Assistant after installation
-- Re-run dashboard generator
+### Frontend card errors
 
-**Dashboard not appearing in sidebar:**
+- Verify required cards are installed
+- Restart Home Assistant
+- Run **Update Dashboard**
 
-- Check that dashboard name doesn't conflict with existing dashboards
-- Verify you have at least one kid selected
-- Check Home Assistant logs for dashboard creation errors
+### Dashboard missing in sidebar
 
-**Per-kid admin views are missing:**
+- Check dashboard name/path conflicts
+- Ensure at least one assignee/profile is selected
+- Check Home Assistant logs for create/update errors
 
-- Confirm **Admin Layout** is set to **Per Kid** or **Both**
-- Confirm at least one kid is selected
-- Verify view paths include `admin-<kid-slug>` in the dashboard editor
+### Expected admin views missing
 
-**Shared admin view not switching between kids:**
+- Verify admin layout settings in generator options
+- Re-run **Update Dashboard**
 
-- Verify `select.system_kidschores_dashboard_kid_selector` entity exists
-- Check entity is enabled in Settings → Devices & Services → KidsChores
+## Related topics
 
-## Related Topics
-
-- [Dashboard Auto-Populating UI](Dashboard%3A-Auto-Populating-UI) - How dashboard cards fetch live data
-- [Advanced: Dashboard Customization](Advanced%3A-Dashboard) - Manual dashboard editing
-- [Sensors & Buttons](Sensors-&-Buttons) - Entity reference for dashboard usage
+- [Advanced: Dashboard](Advanced%3A-Dashboard)
+- [Technical: Dashboard generation](Technical%3A-Dashboard-Generation)
+- [Technical: Entities & States](Technical%3A-Entities-States)

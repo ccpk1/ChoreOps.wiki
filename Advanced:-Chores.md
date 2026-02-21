@@ -3,7 +3,7 @@
 **Prerequisites**: Familiarity with [Chore Configuration Guide](Configuration%3A-Chores)
 
 > [!NOTE]
-> This guide is for complex household workflows: per-kid schedules, multi-times-per-day chores, strict claim windows, and turn-based rotation.
+> This guide is for complex household workflows: per-assignee schedules, multi-times-per-day chores, strict claim windows, and turn-based rotation.
 
 ---
 
@@ -11,7 +11,7 @@
 
 Use this page if you need one or more of these:
 
-- Different schedules per Kid for the same Chore
+- Different schedules per assignee for the same chore
 - More than one completion window per day
 - Recurrence based on completion timing
 - Strict “not yet claimable” windows
@@ -47,8 +47,8 @@ Use **Daily (Multiple times per day)** when one Chore should appear at multiple 
 
 ### Where Daily Multi times are entered
 
-- Shared modes or single-kid independent: one shared `daily_multi_times` field in helper step
-- Independent with multiple Kids: per-kid daily times fields in the per-kid helper
+- Shared modes or single-assignee independent: one shared `daily_multi_times` field in helper step
+- Independent with multiple assignees: per-assignee daily times fields in the helper step
 
 ### Custom interval recurrence
 
@@ -83,24 +83,24 @@ You can use either behavior alone, or combine both when needed.
 
 ---
 
-## 2) Per-Kid Helper (Independent + Multiple Kids)
+## 2) Per-assignee helper (Independent + multiple assignees)
 
-When completion criteria is **Independent** and multiple Kids are assigned, the flow can open per-kid helper fields.
+When completion criteria is **Independent** and multiple assignees are assigned, the flow can open per-assignee helper fields.
 
-Per-kid fields may include:
+Per-assignee fields may include:
 
-- Applicable days per Kid
-- Daily Multi times per Kid
-- Due date per Kid
-- Clear due date per Kid
+- Applicable days per assignee
+- Daily Multi times per assignee
+- Due date per assignee
+- Clear due date per assignee
 
 Use this to run one shared Chore definition with individualized schedules.
 
 ### Common use cases
 
-- Split-week routines (Kid A early week, Kid B late week)
+- Split-week routines (assignee A early week, assignee B late week)
 - Different school-night/weekend schedules
-- Different Daily Multi slot times by Kid age/routine
+- Different Daily Multi slot times by assignee age/routine
 
 ---
 
@@ -108,7 +108,7 @@ Use this to run one shared Chore definition with individualized schedules.
 
 ### Due window offset
 
-`chore_due_window_offset` controls when a Chore transitions into the due window before due date.
+**Due Window Offset** controls when a Chore transitions into the due window before due date.
 
 Format accepts duration strings like:
 
@@ -121,17 +121,17 @@ Due window is an optional refinement layer, not a requirement.
 
 ### Lock claim until due window opens
 
-`chore_claim_lock_until_window` prevents kids from claiming before the due window starts.
+**Lock Claim Until Window Opens** prevents assignees from claiming before the due window starts.
 
-When this lock is active, a Kid can see **Waiting (Due Window Not Open)**.
+When this lock is active, an assignee can see **Waiting (Due Window Not Open)**.
 
 ## 4) Approval Cycle Controls
 
 Think in three lanes:
 
-- Trigger lane: `approval_reset_type`
-- Pending-claim lane: `approval_reset_pending_claim_action`
-- Overdue lane: `overdue_handling_type`
+- Trigger lane: **Approval Reset Type**
+- Pending-claim lane: **Pending Claim Action**
+- Overdue lane: **Overdue Handling**
 
 ### Approval reset type
 
@@ -157,7 +157,7 @@ Controls what happens to unapproved claims at the boundary:
 
 ### Auto approve
 
-`auto_approve` can reduce parent overhead for trusted chores.
+**Auto Approve** can reduce approver overhead for trusted chores.
 
 Use carefully when accountability or review is still important.
 
@@ -167,7 +167,7 @@ Use carefully when accountability or review is still important.
 
 These controls are part of advanced tuning and are easy to miss if you only use defaults.
 
-### Chore notifications (`chore_notifications`)
+### Chore notifications
 
 Choose which workflow moments generate notifications. Available notification moments include:
 
@@ -180,21 +180,21 @@ Choose which workflow moments generate notifications. Available notification mom
 
 Use this to reduce noise while preserving high-value alerts.
 
-### Due reminder offset (`chore_due_reminder_offset`)
+### Due reminder offset
 
 Controls when due reminder notifications fire before due date.
 
 - Uses duration format like `30m`, `1h 20m`, `1d 2h`
 - Works with notification selections for due reminders
 
-### Show on calendar (`show_on_calendar`)
+### Show on calendar
 
 Controls whether the Chore appears in calendar-based views.
 
 - Enable for schedule-centric household planning
 - Disable for low-signal chores you do not want in calendar surfaces
 
-### Labels (`chore_labels`)
+### Labels
 
 Labels support organization, grouping, and dashboard filtering.
 
@@ -220,7 +220,7 @@ Fairness selection uses completion history and recency so turns do not stay unba
 
 ### Rotation lock states
 
-Kids can encounter these valid blocked states:
+Assignees can encounter these valid blocked states:
 
 - **Not My Turn (Rotation)**
 - **Missed (Locked)**
@@ -230,7 +230,7 @@ Kids can encounter these valid blocked states:
 **Allow Steal Until Approval Reset (Rotation Only)** changes claim behavior after due time.
 
 - Before due: only turn-holder claims
-- After due: other assigned Kids can claim (steal window)
+- After due: other assigned assignees can claim (steal window)
 - If nobody completes before boundary: overdue policy resolves and turn advances
 
 > [!WARNING]
@@ -247,8 +247,8 @@ Kids can encounter these valid blocked states:
 ### Pattern A: Split-week independent household
 
 - Completion: independent
-- Per-kid applicable days
-- Optional per-kid due dates
+- Per-assignee applicable days
+- Optional per-assignee due dates
 
 ### Pattern B: Meal-based recurring chore
 
@@ -264,7 +264,7 @@ Kids can encounter these valid blocked states:
 
 ### Pattern D: Low-noise, high-signal notifications
 
-- Configure `chore_notifications` for only overdue + due reminder + disapproval
+- Configure chore notifications for only overdue + due reminder + disapproval
 - Keep claim/approval notifications off for routine chores
 - Leave calendar visibility on only for chores that are schedule-critical
 
@@ -272,10 +272,10 @@ Kids can encounter these valid blocked states:
 
 ## Troubleshooting
 
-### Per-kid helper did not appear
+### Per-assignee helper did not appear
 
 - Confirm completion criteria is independent
-- Confirm multiple Kids are assigned
+- Confirm multiple assignees are assigned
 
 ### Daily Multi helper did not appear
 
@@ -288,8 +288,8 @@ Kids can encounter these valid blocked states:
 - Common source: Daily Multi + incompatible approval-reset selection
 - Common source: Allow Steal + non-rotation completion mode
 
-### Kid cannot claim
+### Assignee cannot claim
 
 - Check state/lock reason on the chore status entity
 - Common lock reasons: waiting, not_my_turn, missed
-- Verify due window lock and rotation settings for that Chore
+- Verify due window lock and rotation settings for that chore

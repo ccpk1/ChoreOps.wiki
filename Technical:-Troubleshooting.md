@@ -1,8 +1,8 @@
-# 🛠 **KidsChores Troubleshooting Guide**
+# 🛠 **ChoreOps troubleshooting guide**
 
 ## **Why Thorough Troubleshooting Matters**
 
-Providing detailed information when troubleshooting an issue is **essential**. A structured approach not only helps **you** identify the root cause faster, but it also allows **others supporting this project** to diagnose and assist more efficiently. Since KidsChores is a community-driven effort, minimizing unnecessary back-and-forth by including relevant details in your initial request helps **respect everyone’s time** and leads to **quicker resolutions**.
+Providing detailed information when troubleshooting an issue is essential. A structured approach helps you identify the root cause faster and helps maintainers assist more efficiently. Since ChoreOps is community-driven, sharing relevant details in your first report reduces back-and-forth and leads to quicker resolutions.
 
 The following steps will guide you through diagnosing and reporting issues effectively.
 
@@ -14,13 +14,12 @@ Before diving into troubleshooting, **review existing resources** to see if your
 
 🔹 **Home Assistant Community Forum:**
 
-- **Integration Thread:** [KidsChores Integration Discussion](https%3A//community.home-assistant.io/t/kidschores-family-chore-management-integration)
-- **Auto Populating Dashboard Thread:** (If you are using) [KidsChores Dashboard](https%3A//community.home-assistant.io/t/introducing-the-kidschores-and-rewards-dashboard)
+- If needed, use the forum search for current ChoreOps discussions and troubleshooting posts.
 
-🔹 **GitHub Repositories:**
+🔹 **GitHub Repository:**
 
-- Read the latest **README** documentation for **[KidsChores](https%3A//github.com/ad-ha/kidschores-ha)** and **[Dashboard](https%3A//github.com/ccpk1/kidschores-ha-dashboard)**.
-- Check the **GitHub Issues** page of each for known problems or ongoing fixes.
+- Read the latest README documentation for **[ChoreOps](https://github.com/ccpk1/choreops)**.
+- Check the **GitHub Issues** page for known problems or ongoing fixes.
 
 📌 **If your issue is already listed,** avoid duplicate reports and consider adding more details or upvoting an issue instead of creating a new one.
 
@@ -30,18 +29,19 @@ Before diving into troubleshooting, **review existing resources** to see if your
 
 🔹 **Integration Update:**
 
-- Go to **HACS → Integrations** and check for an update to **KidsChores**.
+- Go to **HACS → Integrations** and check for an update to **ChoreOps**.
 
-🔹 **Dashboard Update:**
+🔹 **Dashboard Generator & Templates Update:**
 
-- If you are using the auto-populating UI, check for updates in the [Dashboard Repository](https%3A//github.com/ccpk1/kidschores-ha-dashboard).
+- The dashboard generator and templates are part of the main ChoreOps repository.
+- Updating ChoreOps updates both integration behavior and dashboard template logic.
 
 If you're running an outdated version, **update first** and see if your issue is resolved before proceeding.
 
 ---
 
 > [!TIP]
-> **KidsChores includes built-in backup and restore capabilities**. Before troubleshooting complex issues, you may want to create a manual backup or familiarize yourself with the restore options. See the [Backup and Restore Guide](Getting-Started%3A-Backup-Restore) for details.
+> **ChoreOps includes built-in backup and restore capabilities**. Before troubleshooting complex issues, you may want to create a manual backup or review restore options. See the [Backup and Restore Guide](Getting-Started%3A-Backup-Restore) for details.
 
 ---
 
@@ -49,12 +49,12 @@ If you're running an outdated version, **update first** and see if your issue is
 
 If something isn’t working as expected, logs can provide valuable clues.
 
-### 🔹 **Enable Debug Logging for KidsChores**
+### 🔹 **Enable debug logging for ChoreOps**
 
 Before checking logs, enable **debug logging** for the integration:
 
 1. Go to **Settings → Devices & Services → Integrations**.
-2. Find **KidsChores** and click on it.
+2. Find **ChoreOps** and click on it.
 3. Select **Enable Debug Logging**.
 4. Perform the action that is failing so that the logs capture relevant details.
 
@@ -62,19 +62,18 @@ Before checking logs, enable **debug logging** for the integration:
 
   <img width="450" height="200" alt="image" src="https://github.com/user-attachments/assets/fdf5debe-63bb-4647-8367-e6dafe294eba" />
 
-
 ### 🔹 **Retrieve Logs from Home Assistant**
 
 1. Go to **Settings → System → Logs**.
 2. Click the **three dots (⋮) in the top right** and select **Show Raw Logs**.
-3. Look for errors related to `kidschores` or automation failures at the bottom of the log.
+3. Look for errors related to `choreops` or automation failures at the bottom of the log.
 4. **Copy and paste all the related log entries** when reporting an issue.
 
 ---
 
 ## **4️⃣ Use Developer Tools → States to Determine if It's an Integration or Dashboard Issue**
 
-The **quickest way to determine** whether an issue is with the **integration** or the **Dashboard UI** is to use **Developer Tools → States** to find the entities directly, perform all actions, and directly observe the sensor behavior.
+The **quickest way to determine** whether an issue is with the **integration** or the **Dashboard UI** is to use **Developer Tools → States** to find entities directly, perform actions, and observe sensor behavior.
 
 ### 🔹 **How to Check the Integration State**
 
@@ -88,65 +87,64 @@ The **quickest way to determine** whether an issue is with the **integration** o
 
 As an example, you can manually test chore actions using Developer Tools:
 
-| **Step**                                     | **Action**                                                                                                              | **Expected Outcome**                                            |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| **Check initial status**                     | Look at `sensor.kidname_kidschores_chore_status_brush_teeth`                                                            | Should show `"pending"`                                         |
-| **Claim the chore**                          | Press `button.kidname_kidschores_chore_claim_brush_teeth`                                                               | The state of the button will update to current time             |
-| \*\*Confirm the claim in the Chore Status    | `sensor.kidname_kidschores_chore_status_brush_teeth`                                                                    | Status should change to `"claimed"`                             |
-| **Check Pending Approvals**                  | Look at `sensor.kidname_kidschores_ui_dashboard_helper` → `pending_approvals` attribute                                 | Should show the chore with approve/disapprove button entity IDs |
-| **Approve/Disapprove**                       | Press `button.kidname_kidschores_approve_chore_brush_teeth` or `button.kidname_kidschores_disapprove_chore_brush_teeth` |
-| \*\*Confirm the approval in the Chore Status | `sensor.kidname_kidschores_chore_status_brush_teeth`                                                                    | Status should change to `"approved"` or revert to `"pending"`   |
-| **Confirm removed from Pending Approvals**   | Look at `sensor.kidname_kidschores_ui_dashboard_helper` → `pending_approvals` attribute                                 | Chore should no longer appear in the list                       |
+| **Step**                                   | **Action**                                                                                                      | **Expected Outcome**                                           |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| **Check initial status**                   | Look at `sensor.alex_choreops_chore_status_brush_teeth`                                                         | Should show `"pending"`                                        |
+| **Claim the chore**                        | Press `button.alex_choreops_chore_claim_brush_teeth`                                                            | Button action should be accepted and status should progress    |
+| **Confirm the claim in chore status**      | `sensor.alex_choreops_chore_status_brush_teeth`                                                                 | Status should change to `"claimed"`                            |
+| **Check pending approvals**                | Look at `sensor.alex_choreops_ui_dashboard_helper` → `pending_approvals` attribute                              | Should show chore entries with approval/disapproval button IDs |
+| **Approve/disapprove**                     | Press `button.alex_choreops_chore_approval_brush_teeth` or `button.alex_choreops_chore_disapproval_brush_teeth` | Status should move to `"approved"` or return to `"pending"`    |
+| **Confirm approval in chore status**       | `sensor.alex_choreops_chore_status_brush_teeth`                                                                 | Status should change to `"approved"` or revert to `"pending"`  |
+| **Confirm removed from pending approvals** | Look at `sensor.alex_choreops_ui_dashboard_helper` → `pending_approvals` attribute                              | Chore should no longer appear in the list                      |
 
 📸 **Example Screenshot:**
-![image](https%3A//github.com/user-attachments/assets/f4af031a-3b3b-43d8-9efd-39f2f626f3ee)
+![image](https://github.com/user-attachments/assets/f4af031a-3b3b-43d8-9efd-39f2f626f3ee)
 
 ---
 
-## **5️⃣ If Requested, Download Diagnostics or Access the KidsChores Data File**
+## **5️⃣ If requested, download diagnostics or access the ChoreOps data file**
 
 🚨 **Privacy Note:**
 
-- The diagnostics file and storage data contain **all KidsChores data**, including **kid names, chore details, rewards, achievements, penalties, challenges, and badges**.
+- The diagnostics file and storage data contain all ChoreOps data, including user names, chore details, rewards, achievements, penalties, challenges, and badges.
 - These files **do not contain** Home Assistant credentials, API keys, or other sensitive system information.
-- You can share **the full file as is**, or find and replace any sensitive information (such as kid names) before sharing.
+- You can share **the full file as is**, or find and replace any sensitive information (such as user names) before sharing.
 
 ### 🔹 **Easiest Method: Download Diagnostics**
 
 The simplest way to get diagnostic information is through the integration's built-in diagnostics feature:
 
 1. Go to **Settings → Devices & Services → Integrations**.
-2. Find **KidsChores** and click on it.
+2. Find **ChoreOps** and click on it.
 3. Click the **three dots (⋮)** menu.
 4. Select **Download diagnostics**.
-5. A JSON file will be downloaded containing **all your KidsChores data** in an organized format.
+5. A JSON file will be downloaded containing all your ChoreOps data in an organized format.
 
   <img width="400" height="425" alt="image" src="https://github.com/user-attachments/assets/7db2a704-45db-49d6-94fc-3d5beb2abbc7" />
 
-
 This diagnostics file contains everything the integration stores, including:
 
-- All kids and their point balances
+- All users and their point balances
 - All chores, rewards, achievements, challenges, badges, and penalties
 - Current statuses, assignments, and schedules
 - System configuration settings
 
 ### 🔹 **Alternative: Direct File Access**
 
-If you need to manually access the storage file, the **KidsChores Integration** stores its data in:
+If you need to manually access the storage file, the **ChoreOps integration** stores its data in:
 
-`/config/.storage/kidschores_data`
+`/config/.storage/choreops/choreops_data`
 
 This file contains all stored information, including **chore statuses, assignments, rewards, achievements, penalties, challenges, and badges**.
 
 #### **Option A: Using the VS Code Add-on**
 
 1. Install **"Home Assistant VS Code"** from **Settings → Add-ons → Add-on Store**.
-2. Open **VS Code** and navigate to: `/config/.storage/kidschores_data`
+2. Open **VS Code** and navigate to: `/config/.storage/choreops/choreops_data`
 3. Open and review the file. Copy the text and share as requested.
 
 📸 **Example Screenshot:**
-![image](https%3A//github.com/user-attachments/assets/490fe7e6-beca-4969-b639-2f5da520a341)
+![image](https://github.com/user-attachments/assets/490fe7e6-beca-4969-b639-2f5da520a341)
 
 #### **Option B: Using the Samba Share Add-on**
 
@@ -154,7 +152,7 @@ This file contains all stored information, including **chore statuses, assignmen
 2. Open **File Explorer** (Windows) or **Finder** (Mac) and connect using:
    - **Windows:** `\\homeassistant\config\.storage\`
    - **Mac:** `smb://homeassistant/config/.storage/`
-3. Locate and open `kidschores_data` for troubleshooting.
+3. Locate and open `choreops_data` for troubleshooting.
 
 ---
 
@@ -175,7 +173,7 @@ If you've gone through the troubleshooting steps and still have an issue, **incl
 
 ✔ **Describe the problem clearly** – What were you expecting vs. what actually happened?
 ✔ **List any error messages** (from logs or UI).
-✔ **Mention relevant entities** – e.g., `sensor.payton_kidschores_chore_status_make_bed`.
+✔ **Mention relevant entities** – e.g., `sensor.payton_choreops_chore_status_make_bed`.
 ✔ **Explain any recent changes** – Did you update the integration? Modify a template?
 ✔ **Include screenshots or copies of logs/data files** when possible.
 
@@ -183,6 +181,6 @@ If you've gone through the troubleshooting steps and still have an issue, **incl
 
 ## **Final Thoughts - Help Us Help You**
 
-Providing thorough information **not only helps you** diagnose your own issue, but also helps **the community assist more efficiently**. Since this project is developed and supported by volunteers, giving **clear, structured reports** allows us to **spend more time improving KidsChores** and less time asking for missing details.
+Providing thorough information not only helps you diagnose your own issue, but also helps the community assist more efficiently. Since this project is developed and supported by volunteers, clear and structured reports allow maintainers to spend more time improving ChoreOps and less time requesting missing details.
 
-Thank you for helping improve KidsChores! 👍
+Thank you for helping improve ChoreOps! 👍

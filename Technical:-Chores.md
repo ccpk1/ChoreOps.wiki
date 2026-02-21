@@ -1,10 +1,10 @@
-# Chore Technical Reference
+# Technical: Chores
 
 **Audience**: automation builders, dashboard authors, and developer-mode users.
 
 > [!IMPORTANT]
 > This page documents technical contracts (sensor state/attributes, naming behavior, and automation-safe access).
-> Functional setup and business behavior live in [Chore Configuration Guide](Configuration%3A-Chores) and [Chore Advanced Features](Configuration%3A-Chores-Advanced).
+> Functional setup and business behavior live in [Chore Configuration Guide](Configuration%3A-Chores) and [Chore Advanced Features](Advanced%3A-Chores).
 
 ---
 
@@ -12,8 +12,8 @@
 
 This reference focuses on the two most important chore entities:
 
-- `sensor.<kid>_kidschores_chores` (translation key: `kid_chores_sensor`)
-- `sensor.<kid>_kidschores_chore_status_<chore>` (translation key: `kid_chore_status_sensor`)
+- `sensor.<user>_choreops_chores`
+- `sensor.<user>_choreops_chore_status_<chore>`
 
 Both are Home Assistant native entities. Entity IDs and display names are auto-generated, can vary by locale/naming rules, and users can rename entities as needed.
 
@@ -25,19 +25,19 @@ Both are Home Assistant native entities. Entity IDs and display names are auto-g
 - Names can differ across installations and can be renamed by users.
 - Stable contract for automations is the exposed state/attribute surface (for example `can_claim`, `can_approve`, `claim_button_eid`, `approve_button_eid`, `disapprove_button_eid`) rather than assumed naming patterns.
 
-Example IDs you may see now:
+Example IDs you may see:
 
-- `sensor.john_kidschores_chores`
-- `sensor.henry_kidschores_chore_status_brush_teeth_am`
-- `button.henry_kidschores_disapprove_chore_brush_teeth_am`
+- `sensor.alex_choreops_chores`
+- `sensor.alex_choreops_chore_status_brush_teeth_am`
+- `button.alex_choreops_chore_disapproval_brush_teeth_am`
 
 ---
 
-## Sensor contract: kid_chores_sensor
+## Sensor contract: chore aggregate sensor
 
 ### Purpose
 
-Aggregated chore statistics for one kid (today/week/month/year/all-time + snapshot counters).
+Aggregated chore statistics for one user (today/week/month/year/all-time + snapshot counters).
 
 ### State
 
@@ -45,7 +45,7 @@ Aggregated chore statistics for one kid (today/week/month/year/all-time + snapsh
 
 ### Attribute shape
 
-- Identity: `purpose`, `kid_name`
+- Identity: `purpose`, `user_name`
 - Stats are exposed with `chore_stat_` prefix
 
 High-value attribute groups:
@@ -66,11 +66,11 @@ These map to the rich dashboard rows such as:
 
 ---
 
-## Sensor contract: kid_chore_status_sensor
+## Sensor contract: chore status sensor
 
 ### Purpose
 
-One sensor per kid+chore pair with lifecycle state, timing context, actionable flags, and per-chore performance stats.
+One sensor per user+chore pair with lifecycle state, timing context, actionable flags, and per-chore performance stats.
 
 ### State values
 
@@ -84,7 +84,7 @@ Operational values include:
 
 Identity and metadata:
 
-- `purpose`, `kid_name`, `chore_name`, `description`, `assigned_kids`, `labels`
+- `purpose`, `user_name`, `chore_name`, `description`, `assigned_users`, `labels`
 
 Configuration snapshot:
 
@@ -93,7 +93,7 @@ Configuration snapshot:
 Time and availability context:
 
 - `due_date`, `due_window_start`, `available_at`, `time_until_due`, `time_until_overdue`, `approval_period_start`
-- Rotation/locks: `global_state`, `lock_reason`, `turn_kid_name`
+- Rotation/locks: `global_state`, `lock_reason`, `turn_user_name`
 
 Actionability and button pointers:
 
@@ -125,7 +125,7 @@ Use `can_claim` and `can_approve` from the status sensor to decide action availa
 Read button IDs from status sensor attributes instead of constructing button entity IDs.
 
 ```jinja2
-{% set s = 'sensor.henry_kidschores_chore_status_brush_teeth_am' %}
+{% set s = 'sensor.alex_choreops_chore_status_brush_teeth_am' %}
 {% set can_claim = state_attr(s, 'can_claim') %}
 {% set claim_button = state_attr(s, 'claim_button_eid') %}
 {{ can_claim and claim_button is not none }}
@@ -139,7 +139,7 @@ For reusable blueprints or packages, resolve entity IDs from the registry/UI sel
 
 ## Troubleshooting checks
 
-- In Developer Tools → States, confirm the expected translation-keyed sensor exists (`kid_chores_sensor` / `kid_chore_status_sensor`).
+- In Developer Tools → States, confirm expected chore sensors exist for the target user profile.
 - Verify `purpose` to ensure you are reading the intended sensor contract.
 - If action buttons do not work, inspect `claim_button_eid` / `approve_button_eid` / `disapprove_button_eid` first.
 - If timing appears wrong, inspect `due_date`, `due_window_start`, `available_at`, `time_until_due`, and `time_until_overdue` on the status sensor.
@@ -148,6 +148,14 @@ For reusable blueprints or packages, resolve entity IDs from the registry/UI sel
 
 ## Source of truth for this page
 
-- Sensor implementations: `custom_components/kidschores/sensor.py`
-- Attribute and key constants: `custom_components/kidschores/const.py`
-- User-visible names/states: `custom_components/kidschores/translations/en.json`
+- Sensor implementations: `custom_components/choreops/sensor.py`
+- Attribute and key constants: `custom_components/choreops/const.py`
+- User-visible names/states: `custom_components/choreops/translations/en.json`
+
+---
+
+## Related documentation
+
+- [Technical: Users](Technical%3A-Users)
+- [Technical: Points](Technical%3A-Points)
+- [Technical: Entities & States](Technical%3A-Entities-States)

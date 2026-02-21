@@ -1,9 +1,18 @@
 # Quick Start Guide
 
-Walk through creating your first kid, parent, and chore to understand the basic KidsChores workflow.
+Walk through creating your first assignee user, approver user, and chore to understand the basic ChoreOps workflow.
 
 > [!NOTE]
 > This guide covers the **minimum steps** to get started. For complete configuration options, see the entity-specific guides linked below.
+
+> [!NOTE]
+> **Permissions quick note**:
+>
+> - Assignees can claim chores and redeem rewards
+> - Approvers/Admins approve and disapprove chores/rewards
+> - Kiosk Mode is for shared-device convenience on assignee actions (claim/redeem), not full approval delegation
+>
+> For complete permission rules and kiosk details, see [Advanced: Access Control](Advanced%3A-Access-Control).
 
 ---
 
@@ -11,8 +20,8 @@ Walk through creating your first kid, parent, and chore to understand the basic 
 
 By the end of this guide, you'll have:
 
-- ✅ Created your first kid
-- ✅ Created your first parent
+- ✅ Created your first assignee user
+- ✅ Created your first approver user
 - ✅ Created your first chore
 - ✅ Tested the claim-approve-points workflow
 
@@ -20,39 +29,39 @@ By the end of this guide, you'll have:
 
 ---
 
-## Step 1: Create Your First Kid
+## Step 1: Create Your First Assignee User
 
-Kids earn points by completing chores.
+Assignee users earn points by completing chores.
 
 **Required field:**
 
-- **Name**: Enter the kid's name (e.g., "Sarah")
+- **Name**: Enter the user's name (e.g., "Sarah")
 
 All other fields are optional. Click **Submit** to continue.
 
-> **Navigation**: **Settings** → **Devices & Services** → **Integrations** → **KidsChores** → **Configure** → **Manage Kid** → **Add Kid**
+> **Navigation**: **Settings** → **Devices & Services** → **Integrations** → **ChoreOps** → **Configure** → **Manage User** → **Add**
 
-For complete kid configuration options (icons, Home Assistant user linking, notifications, etc.), see [Kids and Parents Guide](Configuration%3A-Kids-Parents).
+For complete user configuration options (Home Assistant user linking, notifications, role capabilities, etc.), see [Users Guide](Configuration%3A-Users).
 
 ---
 
-## Step 2: Create Your First Parent
+## Step 2: Create Your First Approver User
 
-Parents approve chores and manage the system.
+Approver users approve chores and manage assigned users.
 
 **Required field:**
 
-- **Name**: Enter the parent's name (e.g., "Mom")
+- **Name**: Enter the approver's name (e.g., "Mom")
 
 **Important field:**
 
-- **Associated Kids**: Select which kids this parent can manage (select "Sarah")
+- **Associated Users**: Select which users this approver can manage (select "Sarah")
 
 All other fields are optional. Click **Submit** to continue.
 
-> **Navigation**: **Settings** → **Devices & Services** → **Integrations** → **KidsChores** → **Configure** → **Manage Parent** → **Add Parent**
+> **Navigation**: **Settings** → **Devices & Services** → **Integrations** → **ChoreOps** → **Configure** → **Manage User** → **Add**
 
-For complete parent configuration options, see [Kids and Parents Guide](Configuration%3A-Kids-Parents).
+For complete approver/admin capability options, see [Users Guide](Configuration%3A-Users).
 
 ---
 
@@ -64,7 +73,7 @@ Let's create a simple chore to test the workflow.
 
 - **Name**: "Make Bed"
 - **Default Points**: `10`
-- **Assigned Kids**: Select "Sarah"
+- **Assigned Users**: Select "Sarah"
 
 **Recommended settings** (for testing):
 
@@ -72,7 +81,7 @@ Let's create a simple chore to test the workflow.
 
 All other fields can use default values. Click **Submit** to continue.
 
-> **Navigation**: **Settings** → **Devices & Services** → **Integrations** → **KidsChores** → **Configure** → **Manage Chore** → **Add Chore**
+> **Navigation**: **Settings** → **Devices & Services** → **Integrations** → **ChoreOps** → **Configure** → **Manage Chore** → **Add Chore**
 
 For complete chore configuration options (recurrence patterns, approval settings, overdue handling, etc.), see [Chores Guide](Configuration%3A-Chores).
 
@@ -84,11 +93,14 @@ For complete chore configuration options (recurrence patterns, approval settings
 
 **Developer Tools** → **States**
 
-Search for "sarah" to see the entities created:
+Search for your assignee name (for example, `Sarah`) to see the entities created.
 
-- **Points sensor** (`sensor.sarah_kidschores_points`): Shows current points balance
-- **Chore status sensor** (`sensor.sarah_kidschores_chore_status_make_bed`): Shows chore state (`pending`, `claimed`, `approved`, `overdue`) and statistics
+- **Points sensor**: Shows the current points balance
+- **Chore status sensor**: Shows chore state (`pending`, `claimed`, `approved`, `overdue`) and statistics
 - **Chore buttons**: Claim, approve, and disapprove buttons
+
+> [!TIP]
+> Do not rely on hardcoded entity IDs. Home Assistant generates entity IDs from your names and existing registry state. Always copy the exact entity IDs from **Developer Tools**.
 
 For a complete list of all entity types, see [Entities Overview](Technical%3A-Entities-States).
 
@@ -99,19 +111,19 @@ Here's the basic chore cycle:
 ```
 1. Chore Created → Status: pending
    ↓
-2. Kid Claims → Status: claimed
+2. Assignee user claims → Status: claimed
    ↓
-3. Parent Approves → Status: approved (points awarded)
+3. Approver user approves → Status: approved (points awarded)
    ↓
 4. Approval Reset Time (e.g., midnight) → Status: pending (cycle repeats)
 ```
 
 **Key points:**
 
-- Points are awarded when a parent **approves**
+- Points are awarded when an approver user **approves**
 - Approved chores reset to pending based on their **approval reset schedule** (default: `At Midnight (Once)`, meaning the chore can be completed **once** per approval cycle)
 - When the approval reset occurs, recurring chores are **rescheduled** to their next due date based on recurrence settings
-- Parents and kids can receive notifications when chores are acted on (if configured)
+- Users can receive notifications when chores are acted on (if configured)
 
 ---
 
@@ -119,26 +131,26 @@ Here's the basic chore cycle:
 
 **Developer Tools** → **Actions**
 
-Call the button press service:
+Call the button press service using the real claim button entity ID you found in **States**:
 
 ```yaml
 action: button.press
 target:
-  entity_id: button.sarah_kidschores_chore_claim_make_bed
+  entity_id: <claim_button_entity_id>
 ```
 
-**Check the status sensor** (`sensor.sarah_kidschores_chore_status_make_bed`) - state should now be `claimed`.
+**Check the chore status sensor** - state should now be `claimed`.
 
 ### Approve the Chore
 
 **Developer Tools** → **Actions**
 
-Call the button press service:
+Call the button press service using the real approval button entity ID:
 
 ```yaml
 action: button.press
 target:
-  entity_id: button.sarah_kidschores_chore_approval_make_bed
+  entity_id: <approval_button_entity_id>
 ```
 
 **Check the status sensor** - state should now be `approved`.
@@ -147,7 +159,13 @@ target:
 
 **Developer Tools** → **States**
 
-Find the points sensor (`sensor.sarah_kidschores_points`) - it should now show `10` points.
+Find the assignee points sensor - it should now show `10` points.
+
+### Optional: Find button IDs from status attributes
+
+If you are unsure which button belongs to which chore, open the chore status sensor and check for button pointer attributes (for example `claim_button_eid`, `approve_button_eid`).
+
+For full state and attribute contracts, see [Technical: Chores](Technical%3A-Chores).
 
 ---
 
@@ -162,7 +180,7 @@ Instead of using Developer Tools, you'll want a user-friendly dashboard for ever
 - Use any Home Assistant dashboard features (conditional cards, badges, graphs, etc.)
 - Integrate with other integrations and automations
 
-**However, the quickest way to see everything** is to use the [**Auto-Populating Dashboard**](Advanced%3A-Dashboard). This pre-built UI automatically displays all your kids, chores, rewards, and badges with no manual entity configuration - just add the dashboard YAML and it works immediately.
+**However, the quickest way to see everything** is to use the [**Auto-Populating Dashboard**](Advanced%3A-Dashboard). This pre-built UI automatically displays all your users, chores, rewards, and badges with no manual entity configuration - just add the dashboard YAML and it works immediately.
 
 See the [Dashboard Wiki](Advanced%3A-Dashboard) for installation instructions, or explore the [Entities Overview](Technical%3A-Entities-States) to build your own custom interface.
 
@@ -172,11 +190,11 @@ See the [Dashboard Wiki](Advanced%3A-Dashboard) for installation instructions, o
 
 Now that you understand the basics, explore:
 
-- **[Kids and Parents Guide](Configuration%3A-Kids-Parents)** - User management, notifications, multi-parent approvals
+- **[Users Guide](Configuration%3A-Users)** - User management, notifications, and approval capabilities
 - **[Chores Guide](Configuration%3A-Chores)** - Recurrence patterns, approval settings, overdue handling, shared chores
 - **[Entities Overview](Technical%3A-Entities-States)** - Complete list of all sensors and buttons created
-- **[Rewards Guide](Configuration%3A-Rewards)** - Let kids spend their points
-- **[Badges Guide](Configuration%3A-Badges-Cumulative)** - Set up milestone achievements
+- **[Rewards Guide](Configuration%3A-Rewards)** - Let users spend their points
+- **[Badges Guide](Configuration%3A-Badges-Overview)** - Compare cumulative vs periodic badges, then configure the right fit
 - **[Auto-Populating Dashboard](Advanced%3A-Dashboard)** - Pre-built dashboard UI
 
 ---

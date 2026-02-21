@@ -1,8 +1,8 @@
 # Technical: Notifications
 
-This document provides technical details about the KidsChores notification system architecture for developers and advanced users.
+This document provides technical details about the ChoreOps notification system architecture for developers and advanced users.
 
-> **Terminology**: This document uses terms like "chore ID", "kid ID", and "entity ID". For precise definitions of Item vs Entity, Internal ID, and Domain Item terminology, see **[ARCHITECTURE.md - Lexicon Standards](https://github.com/ad-ha/kidschores-ha/blob/main/docs/ARCHITECTURE.md#-lexicon-standards-critical)**.
+> **Terminology**: This document uses terms like "chore ID", "assignee ID", and "entity ID". For precise definitions of Item vs Entity, Internal ID, and Domain Item terminology, see **[ARCHITECTURE.md - Lexicon Standards](https://github.com/ccpk1/choreops/blob/main/docs/ARCHITECTURE.md#-lexicon-standards-critical)**.
 
 ---
 
@@ -12,30 +12,30 @@ Notifications use a **smart tagging system** to prevent notification spam. When 
 
 ### How Tags Work
 
-Each notification is tagged with a unique identifier combining the config entry ID, entity type, entity ID, and kid ID:
+Each notification is tagged with a unique identifier combining the config entry ID, entity type, entity ID, and assignee ID:
 
-**Multi-Instance Support**: The config entry ID is included as the first identifier to ensure notifications from different KidsChores integrations don't interfere with each other. Each identifier is truncated to 8 characters to stay within mobile notification tag limits.
+**Multi-Instance Support**: The config entry ID is included as the first identifier to ensure notifications from different ChoreOps integrations don't interfere with each other. Each identifier is truncated to 8 characters to stay within mobile notification tag limits.
 
-| Notification Type   | Tag Pattern                                            | Example                                            |
-| ------------------- | ------------------------------------------------------ | -------------------------------------------------- |
-| **Chore Approval**  | `kidschores-status-{entry_id}-{chore_id}-{kid_id}`     | `kidschores-status-abc12345-def67890-ghi01234`     |
-| **Reward Approval** | `kidschores-rewards-{entry_id}-{reward_id}-{kid_id}`   | `kidschores-rewards-abc12345-xyz78901-ghi01234`    |
-| **Overdue Chores**  | `kidschores-overdue-{entry_id}-{chore_id}-{kid_id}`    | `kidschores-overdue-abc12345-def67890-ghi01234`    |
-| **Due Soon Chores** | `kidschores-due_window-{entry_id}-{chore_id}-{kid_id}` | `kidschores-due_window-abc12345-def67890-ghi01234` |
-| **System Alerts**   | `kidschores-system-{entry_id}-{kid_id}`                | `kidschores-system-abc12345-ghi01234`              |
+| Notification Type   | Tag Pattern                                               | Example                                          |
+| ------------------- | --------------------------------------------------------- | ------------------------------------------------ |
+| **Chore Approval**  | `choreops-status-{entry_id}-{chore_id}-{assignee_id}`     | `choreops-status-abc12345-def67890-ghi01234`     |
+| **Reward Approval** | `choreops-rewards-{entry_id}-{reward_id}-{assignee_id}`   | `choreops-rewards-abc12345-xyz78901-ghi01234`    |
+| **Overdue Chores**  | `choreops-overdue-{entry_id}-{chore_id}-{assignee_id}`    | `choreops-overdue-abc12345-def67890-ghi01234`    |
+| **Due Soon Chores** | `choreops-due_window-{entry_id}-{chore_id}-{assignee_id}` | `choreops-due_window-abc12345-def67890-ghi01234` |
+| **System Alerts**   | `choreops-system-{entry_id}-{assignee_id}`                | `choreops-system-abc12345-ghi01234`              |
 
 ### Example: Multiple Chore Notifications
 
 When Zoë claims multiple chores, **each notification remains independent**:
 
-1. Zoë claims "Make Bed" (chore1) → Tag: `kidschores-status-entry123-chore1ab-zoe12345`
-2. Zoë claims "Feed Dog" (chore2) → Tag: `kidschores-status-entry123-chore2cd-zoe12345`
+1. Zoë claims "Make Bed" (chore1) → Tag: `choreops-status-entry123-chore1ab-zoe12345`
+2. Zoë claims "Feed Dog" (chore2) → Tag: `choreops-status-entry123-chore2cd-zoe12345`
 
-**Result**: Parents see **both notifications** because each chore has a unique tag.
+**Result**: Approvers see **both notifications** because each chore has a unique tag.
 
 ### Reminder Notifications
 
-When parents press "Remind in 30 min":
+When approvers press "Remind in 30 min":
 
 - A new notification is scheduled with the **same tag** as the original chore
 - After 30 minutes, the reminder **replaces** only that specific chore's notification
@@ -45,57 +45,59 @@ When parents press "Remind in 30 min":
 
 The integration automatically clears certain notifications from mobile devices to prevent stale action buttons and notification spam.
 
-**Approval/Disapproval Clearing** (Multi-Parent Support):
+**Approval/Disapproval Clearing** (Multi-Approver Support):
 
-- When **any parent** approves or disapproves a chore/reward (via **notification button OR dashboard**), the integration sends a `clear_notification` message to **all parent devices**
-- This removes the original "Chore/Reward Claimed" notification with action buttons from all parents
-- **Example**: Kid claims chore → Both parents notified → Parent 1 approves via notification button → Notification cleared from both parent devices
-- **Why**: Prevents Parent 2 from seeing stale action buttons for already-processed claims
+- When **any approver** approves or disapproves a chore/reward (via **notification button OR dashboard**), the integration sends a `clear_notification` message to **all approver devices**
+- This removes the original "Chore/Reward Claimed" notification with action buttons from all approvers
+- **Example**: Assignee claims chore → Both approvers notified → Approver 1 approves via notification button → Notification cleared from both approver devices
+- **Why**: Prevents other approvers from seeing stale action buttons for already-processed claims
 
 **Claim/Approval Path** (Due Soon notifications):
 
-- When a kid **claims** a "Chore Due Soon" notification, it's automatically replaced by "Chore Claimed" sent to parents
-- When a chore is **approved**, the "Chore Claimed" notification is cleared from all parent devices
+- When an assignee **claims** a "Chore Due Soon" notification, it's automatically replaced by "Chore Claimed" sent to approvers
+- When a chore is **approved**, the "Chore Claimed" notification is cleared from all approver devices
 
 **Which Notifications Are Auto-Cleared**:
 
-- ✅ **Chore Claimed** - Cleared when any parent approves/disapproves (any path)
-- ✅ **Reward Claimed** - Cleared when any parent approves/disapproves (any path)
-- ✅ **Chore Overdue (Kids)** - Cleared when kid claims chore OR parent approves
-- ✅ **Chore Due Soon (Kids)** - Cleared when kid claims chore OR parent approves
-- ✅ **Chore/Reward Reminder (30 min)** - Cleared when any parent approves/disapproves
-- ✅ **Chore Disapproved** - Auto-clears original parent claim notifications
+- ✅ **Chore Claimed** - Cleared when any approver approves/disapproves (any path)
+- ✅ **Reward Claimed** - Cleared when any approver approves/disapproves (any path)
+- ✅ **Chore Overdue (Assignee)** - Cleared when assignee claims chore OR approver approves
+- ✅ **Chore Due Soon (Assignee)** - Cleared when assignee claims chore OR approver approves
+- ✅ **Chore/Reward Reminder (30 min)** - Cleared when any approver approves/disapproves
+- ✅ **Chore Disapproved** - Auto-clears original approver claim notifications
 - ❌ **All other notifications** - Remain until dismissed by user
 
-### Enhanced Auto-Clearing for Kids
+### Enhanced auto-clearing for assignees
 
-The notification system now provides **comprehensive auto-clearing for kid notifications**:
+The notification system now provides **comprehensive auto-clearing for assignee notifications**:
 
 **Chore State Transitions**:
 
-- When a kid **claims** an overdue chore → Overdue notification is cleared from their device
-- When a kid **claims** a due-soon chore → Due-soon notification is cleared from their device
-- When a parent **approves** any chore → Both overdue AND due-soon notifications cleared from kid's device
-- When a parent **disapproves** a chore → Kid receives disapproval notification, parent claim notifications are cleared
+- When an assignee **claims** an overdue chore → Overdue notification is cleared from their device
+- When an assignee **claims** a due-soon chore → Due-soon notification is cleared from their device
+- When an approver **approves** any chore → Both overdue AND due-soon notifications cleared from the assignee's device
+- When an approver **disapproves** a chore → Assignee receives disapproval notification, approver claim notifications are cleared
 
-**Why This Matters**: Kids no longer see stale "Chore Overdue" or "Claim Now" notifications after they've taken action. This prevents confusion and duplicate claims.
+**Why This Matters**: Assignees no longer see stale "Chore Overdue" or "Claim Now" notifications after they've taken action. This prevents confusion and duplicate claims.
 
 ### Approval Aggregation (Chores Only)
 
-When a kid has **multiple pending chores** waiting for approval, the integration uses **smart aggregation** to reduce notification clutter for parents:
+When an assignee has **multiple pending chores** waiting for approval, the integration uses **smart aggregation** to reduce notification clutter for approvers:
 
 **How It Works**:
 
-1. Kid claims multiple chores → Each claim generates individual notifications to parents
-2. Parent approves one chore → Old notification is **cleared** and **replaced** with an updated aggregated notification:
-   - Shows: "[Kid] has **N pending** chores. Latest: [Chore Name] (X points)"
-   - Includes: Action buttons for the **most recent** pending chore
-3. Parent continues approving → Notification updates with new count and latest chore details
+1. Assignee claims multiple chores → Each claim generates individual notifications to approvers
+2. Approver approves one chore → Old notification is **cleared** and **replaced** with an updated aggregated notification:
+
+- Shows: "[Assignee] has **N pending** chores. Latest: [Chore Name] (X points)"
+- Includes: Action buttons for the **most recent** pending chore
+
+3. Approver continues approving → Notification updates with new count and latest chore details
 4. Last chore approved → No replacement notification sent (all approvals complete)
 
 **Rewards**: Do **not** use aggregation. Each reward approval sends independent notifications and clears the original claim notification.
 
-**Why This Matters**: Parents with multiple kids/chores see consolidated status updates instead of a growing list of individual notifications.
+**Why This Matters**: Approvers with multiple assignees/chores see consolidated status updates instead of a growing list of individual notifications.
 
 ---
 
@@ -104,10 +106,11 @@ When a kid has **multiple pending chores** waiting for approval, the integration
 Notifications are translated per-user using the integration's custom translation architecture:
 
 - **14 languages supported** via Crowdin (English, Spanish, Dutch, French, German, Italian, and more)
-- **Per-user preferences** - Kids and parents can use different languages
+- **Per-user preferences** - Users can use different languages
 - **Automatic fallback** to English for missing translations
 - **Translation files**: `translations_custom/{lang}_notifications.json`
 - **Translation key pattern**: `{notification_type}_{audience}` (e.g., `chore_approved_kid`, `badge_earned_parent`)
+  - These key suffixes are legacy translation identifiers and remain unchanged.
 
 ### Notification Translation Flow
 
@@ -122,7 +125,7 @@ Notifications are translated per-user using the integration's custom translation
 - Emojis preserved across all languages
 - Placeholder replacement happens after translation
 
-For complete translation architecture details (sensor entities, translation constants, Crowdin workflow), see **[ARCHITECTURE.md - Translation Architecture](https://github.com/ad-ha/kidschores-ha/blob/main/docs/ARCHITECTURE.md)**.
+For complete translation architecture details (sensor entities, translation constants, Crowdin workflow), see **[ARCHITECTURE.md - Translation Architecture](https://github.com/ccpk1/choreops/blob/main/docs/ARCHITECTURE.md)**.
 
 ---
 
@@ -149,7 +152,7 @@ TRANS_KEY_NOTIF_TITLE_CHORE_APPROVED_KID = "chore_approved_kid"
 TRANS_KEY_NOTIF_MESSAGE_CHORE_APPROVED_KID = "chore_approved_kid"
 ```
 
-For complete constant naming conventions and patterns, see **[DEVELOPMENT_STANDARDS.md - Constant Naming Standards](https://github.com/ad-ha/kidschores-ha/blob/main/docs/DEVELOPMENT_STANDARDS.md#3-constant-naming-standards)**.
+For complete constant naming conventions and patterns, see **[DEVELOPMENT_STANDARDS.md - Constant Naming Standards](https://github.com/ccpk1/choreops/blob/main/docs/DEVELOPMENT_STANDARDS.md#3-constant-naming-standards)**.
 
 ---
 
@@ -157,18 +160,18 @@ For complete constant naming conventions and patterns, see **[DEVELOPMENT_STANDA
 
 **Architecture & Design**:
 
-- **[ARCHITECTURE.md](https://github.com/ad-ha/kidschores-ha/blob/main/docs/ARCHITECTURE.md)** - Complete integration architecture
-  - [Lexicon Standards](https://github.com/ad-ha/kidschores-ha/blob/main/docs/ARCHITECTURE.md#-lexicon-standards-critical) - Item vs Entity terminology
-  - [Translation Architecture](https://github.com/ad-ha/kidschores-ha/blob/main/docs/ARCHITECTURE.md) - Translation system design
-  - [Layered Architecture](https://github.com/ad-ha/kidschores-ha/blob/main/docs/ARCHITECTURE.md#layered-architecture) - Manager/Helper/Engine/Util separation
+- **[ARCHITECTURE.md](https://github.com/ccpk1/choreops/blob/main/docs/ARCHITECTURE.md)** - Complete integration architecture
+  - [Lexicon Standards](https://github.com/ccpk1/choreops/blob/main/docs/ARCHITECTURE.md#-lexicon-standards-critical) - Item vs Entity terminology
+  - [Translation Architecture](https://github.com/ccpk1/choreops/blob/main/docs/ARCHITECTURE.md) - Translation system design
+  - [Layered Architecture](https://github.com/ccpk1/choreops/blob/main/docs/ARCHITECTURE.md#layered-architecture) - Manager/Helper/Engine/Util separation
 
 **Development Standards**:
 
-- **[DEVELOPMENT_STANDARDS.md](https://github.com/ad-ha/kidschores-ha/blob/main/docs/DEVELOPMENT_STANDARDS.md)** - Coding guidelines and patterns
-  - [Constant Naming Standards](https://github.com/ad-ha/kidschores-ha/blob/main/docs/DEVELOPMENT_STANDARDS.md#3-constant-naming-standards) - All constant prefix patterns
-  - [Localization Standards](https://github.com/ad-ha/kidschores-ha/blob/main/docs/DEVELOPMENT_STANDARDS.md#2-localization--translation-standards) - Translation file management
-  - [Data Write Standards](https://github.com/ad-ha/kidschores-ha/blob/main/docs/DEVELOPMENT_STANDARDS.md#4-data-write-standards-crud-ownership) - Manager CRUD ownership rules
+- **[DEVELOPMENT_STANDARDS.md](https://github.com/ccpk1/choreops/blob/main/docs/DEVELOPMENT_STANDARDS.md)** - Coding guidelines and patterns
+  - [Constant Naming Standards](https://github.com/ccpk1/choreops/blob/main/docs/DEVELOPMENT_STANDARDS.md#3-constant-naming-standards) - All constant prefix patterns
+  - [Localization Standards](https://github.com/ccpk1/choreops/blob/main/docs/DEVELOPMENT_STANDARDS.md#2-localization--translation-standards) - Translation file management
+  - [Data Write Standards](https://github.com/ccpk1/choreops/blob/main/docs/DEVELOPMENT_STANDARDS.md#4-data-write-standards-crud-ownership) - Manager CRUD ownership rules
 
 ---
 
-**Last Updated**: February 2026 (v0.5.0)
+**Last Updated**: February 2026 (v0.6.x)

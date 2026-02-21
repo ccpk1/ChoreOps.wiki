@@ -7,11 +7,14 @@
 > [!TIP]
 > These scenarios are designed to spark your creativity! Mix and match ideas from different families to create your perfect chore system.
 
+> [!NOTE]
+> This page intentionally uses family-friendly wording (for example, "Kids"). In setup forms and technical docs, these map to role/profile concepts such as assignees, approvers, and users.
+
 ---
 
 ## Overview
 
-Every family is different. These three mock scenarios show creative ways to use KidsChores with badges, rewards, and chore structures that match your family's style.
+Every family is different. These three mock scenarios show creative ways to use ChoreOps with badges, rewards, and chore structures that match your family's style.
 
 **What You'll See in Each Scenario**:
 
@@ -22,7 +25,7 @@ Every family is different. These three mock scenarios show creative ways to use 
 - Why this setup works
 
 > [!NOTE]
-> **Focus on Badges**: All scenarios emphasize badges as the primary motivation system. While KidsChores includes legacy Achievements and Challenges features, badges provide more powerful and flexible motivation with ongoing multipliers and better tracking. Achievements and Challenges have minimal functionality and will likely be reimagined in future versions.
+> **Focus on Badges**: All scenarios emphasize badges as the primary motivation system. While ChoreOps includes legacy Achievements and Challenges features, badges provide more powerful and flexible motivation with ongoing multipliers and better tracking. Achievements and Challenges have minimal functionality and will likely be reimagined in future versions.
 
 ---
 
@@ -245,7 +248,7 @@ Rotating themes keep system fresh:
 ## About Achievements & Challenges
 
 > [!NOTE]
-> **Legacy Features**: KidsChores includes Achievements and Challenges from earlier versions. These have minimal functionality:
+> **Legacy Features**: ChoreOps includes Achievements and Challenges from earlier versions. These have minimal functionality:
 >
 > - Achievements track single milestones (e.g., "complete 100 chores")
 > - Challenges are time-bound goals (e.g., "50 chores in 30 days")
@@ -266,7 +269,7 @@ Rotating themes keep system fresh:
 
 **Ready to set up your system?**
 
-1. **[Configuration: Kids and Parents](Configuration%3A-Kids-Parents)** - Create your family profiles
+1. **[Configuration: Users](Configuration%3A-Users)** - Create your family profiles
 2. **[Configuration: Chores](Configuration%3A-Chores)** - Set up your chores
 3. **[Configuration: Cumulative Badges](Configuration%3A-Badges-Cumulative)** - Create badge progression
 4. **[Configuration: Periodic Badges](Configuration%3A-Badges-Periodic)** - Add seasonal or maintenance badges
@@ -274,7 +277,7 @@ Rotating themes keep system fresh:
 
 **Need more inspiration?**
 
-- [Badge Gamification](Advanced%3A-Badges-Overview) - Deep dive into badge psychology and design
+- [Badges - Overview](Configuration%3A-Badges-Overview) - Badge model selection and planning
 - [Automation Examples](Examples%3A-NFC-Tags) - Advanced automation ideas
 
 ---

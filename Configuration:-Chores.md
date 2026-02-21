@@ -3,7 +3,7 @@
 **Prerequisites**: Completed [Quick Start Guide](Getting-Started%3A-Quick-Start)
 
 > [!NOTE]
-> This guide explains the standard Chore setup flow for most families. For advanced scheduling, turn-based rotation, and due-window claim controls, see [Chore Advanced Features](Configuration%3A-Chores-Advanced).
+> This guide explains the standard Chore setup flow for most families. For advanced scheduling, turn-based rotation, and due-window claim controls, see [Chore Advanced Features](Advanced%3A-Chores).
 
 ---
 
@@ -30,7 +30,7 @@ The Add/Edit Chore form is organized into three sections.
 - Description
 - Icon
 - Points
-- Assigned Kids
+- Assigned Users (assignees)
 - Completion Criteria
 
 ### Schedule
@@ -61,30 +61,30 @@ Choose how completion is tracked.
 
 ### Independent
 
-Each assigned Kid gets an independent instance of the Chore.
+Each assigned assignee gets an independent instance of the chore.
 
-- Separate claim/approval state per Kid
-- Separate due/schedule behavior per Kid when per-kid helper fields are used
+- Separate claim/approval state per assignee
+- Separate due/schedule behavior per assignee when per-assignee helper fields are used
 - Best for personal routines
 
 ### Shared (All)
 
-All assigned Kids are expected to complete within the cycle.
+All assigned assignees are expected to complete within the cycle.
 
 - Group progress can show partial completion states
 - Best for teamwork Chores
 
 ### Shared (First)
 
-One Kid completes for the group.
+One assignee completes for the group.
 
 - First successful claimer/completer wins the cycle
-- Other assigned Kids are blocked for that cycle
+- Other assigned assignees are blocked for that cycle
 - Best for “one person handles it” Chores
 
 ### Rotation Simple
 
-Strict turn order for assigned Kids.
+Strict turn order for assigned assignees.
 
 - Only the current turn-holder can claim before overdue (unless cycle override is used)
 - Turn advances in list order
@@ -137,7 +137,7 @@ Use together to control early claiming behavior.
 - `chore_due_window_offset`: defines when the due window starts
 - `chore_claim_lock_until_window`: blocks claiming before the due window opens
 
-When lock-until-window is enabled, Kids may see a waiting state until the window opens.
+When lock-until-window is enabled, assignees may see a waiting state until the window opens.
 
 ---
 
@@ -164,7 +164,7 @@ Defines when approval boundaries occur:
 - Manual
 
 > [!TIP]
-> `Upon completion` controls **when approval reset happens**. It does **not** switch recurrence to completion-time math. For recurrence that uses completion timestamp instead of due-date scheduling, use **Custom from completion** in [Chore Advanced Features](Configuration%3A-Chores-Advanced).
+> `Upon completion` controls **when approval reset happens**. It does **not** switch recurrence to completion-time math. For recurrence that uses completion timestamp instead of due-date scheduling, use **Custom from completion** in [Chore Advanced Features](Advanced%3A-Chores).
 
 ### Pending Claim Action
 
@@ -189,16 +189,16 @@ Common options include:
 - Allow steal until approval boundary (rotation only)
 
 > [!WARNING]
-> **Allow steal** is rotation-only and requires compatible rotation + approval boundary settings. See [Chore Advanced Features](Configuration%3A-Chores-Advanced) for exact compatibility.
+> **Allow steal** is rotation-only and requires compatible rotation + approval boundary settings. See [Chore Advanced Features](Advanced%3A-Chores) for exact compatibility.
 
 ---
 
-## Daily Multi and Per-Kid Helpers
+## Daily Multi and per-assignee helpers
 
 Some settings are completed in helper steps after the main form:
 
 - `daily_multi_times`
-- Per-kid fields for independent chores with multiple Kids (such as per-kid applicable days, times, and due dates)
+- Per-assignee fields for independent chores with multiple assigned users (such as per-assignee applicable days, times, and due dates)
 
 If you select a mode that needs these values, the flow routes you to the correct helper step automatically.
 
@@ -219,6 +219,6 @@ Start simple, then refine:
 ## Troubleshooting Quick Checks
 
 - Chore not visible today: check `applicable_days`, due window, and claim lock
-- Kid cannot claim: check current state and lock reason (waiting / not my turn / missed)
+- Assignee cannot claim: check current state and lock reason (waiting / not my turn / missed)
 - Daily Multi not prompting: ensure required base schedule fields are set before helper step
-- Rotation confusion: verify completion criteria is rotation mode and assigned Kids list order is correct
+- Rotation confusion: verify completion criteria is rotation mode and assigned-user order is correct
