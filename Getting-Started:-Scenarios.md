@@ -1,285 +1,213 @@
 # Quick Start Scenarios
 
-**Target Audience**: New Users Looking for Creative Setup Ideas
-**Time to Read**: 10 minutes
-**Prerequisites**: [Installation and Setup](Getting-Started%3A-Installation) complete
+**Target Audience**: Families starting gamification with kids
+**Time to Read**: 6 minutes
+**Prerequisites**: [Installation and Setup](Getting-Started%3A-Installation)
+
+> [!NOTE]
+> This page uses family wording for readability. In setup forms and technical docs, these map to assignees, approvers, and users.
+
+---
+
+## Start with this exact baseline
+
+If you are new to ChoreOps, use this setup first and avoid custom complexity for the first month.
+
+### Recommended first-month structure
+
+- **Assignees**: 1-3 kids
+- **Chores per kid**: **5-8 active chores**
+  - Plan for about **3-4 completed chores per day** per kid (about **21-28/week**)
+- **Chore point values (default recommendation)**
+  - Small chore: **50 points**
+  - Medium chore: **100 points**
+  - Big chore: **200 points**
+- **Target weekly total (before multipliers)**: typically **1,800-3,200 points per kid**
+- **Default conversion for this page**: **250 points = $1**
+  - With 1,800-3,200 points/week, this is about **$7-$13/week** before multipliers
+- **Rewards**: one cash-out reward + 2 non-cash rewards
+
+This gives clear progression without overwhelming kids or parents.
+
+---
+
+## Points best practice: tie points to real money
+
+The easiest way to keep points fair is to anchor them to a weekly max payout.
+
+### Simple setup method
+
+1. Pick your weekly max payout per kid (example: **$10/week**)
+2. Estimate max weekly points from your chore set
+3. Choose a conversion rate so max weekly points maps near your budget
+4. Add reward buttons that let kids redeem points for spending money
+
+### Option 1 (recommended for this setup): budget-aligned conversion
+
+- Conversion: **250 points = $1**
+- Use chore points: **50 / 100 / 200**
+- Good fit with multipliers and cleaner math (fewer decimal edge cases)
+- Best fit when you want roughly a **$10/week** target with ~4 chores/day
+
+### Option 2: lower scale conversion
+
+- Conversion: **20 points = $1**
+- Use chore points of lower values: **5 / 10 / 20**
+- Uses lower point value per chore, but still scales to budget
+- Many existing installations used 5 points as the default chore value
 
 > [!TIP]
-> These scenarios are designed to spark your creativity! Mix and match ideas from different families to create your perfect chore system.
+> Add cash redemption rewards such as `Cash Out $1` and `Cash Out $5` so the scale is clear and kids can directly exchange points for spending money.
 
-> [!NOTE]
-> This page intentionally uses family-friendly wording (for example, "Kids"). In setup forms and technical docs, these map to role/profile concepts such as assignees, approvers, and users.
+> [!EXAMPLE]
+> If your budget is **$10/week** and your kids complete about **4 chores/day** with the 50/100/200 model, use about **250 points = $1**.
 
----
+> [!WARNING]
+> With ~4 chores/day, weekly points can grow quickly. Always check expected weekly points against your intended payout cap before enabling cash rewards.
 
-## Overview
+### Quick weekly points reference (about 4 chores/day)
 
-Every family is different. These three mock scenarios show creative ways to use ChoreOps with badges, rewards, and chore structures that match your family's style.
+| Daily mix                  | Base points/day | Base points/week |
+| -------------------------- | --------------: | ---------------: |
+| 3 small + 1 medium         |             250 |            1,750 |
+| 2 small + 2 medium         |             300 |            2,100 |
+| 1 small + 2 medium + 1 big |             450 |            3,150 |
 
-**What You'll See in Each Scenario**:
+At **250 points = $1**, these map to approximately:
 
-- Family profile (ages, interests)
-- Badge series they use (with point multipliers)
-- Example chores with point values
-- Creative reward ideas
-- Why this setup works
-
-> [!NOTE]
-> **Focus on Badges**: All scenarios emphasize badges as the primary motivation system. While ChoreOps includes legacy Achievements and Challenges features, badges provide more powerful and flexible motivation with ongoing multipliers and better tracking. Achievements and Challenges have minimal functionality and will likely be reimagined in future versions.
-
----
-
-## Scenario 1: The Gaming Family 🎮
-
-### Family Profile
-
-**Kids**: Alex (13) and Jordan (10)
-**Interests**: Video games, technology, competition
-**Goal**: Motivate with game-inspired progression
-
-### Badge Series: XP Progression
-
-Inspired by video game leveling systems:
-
-| Badge           | Points Required | Multiplier | Theme                            |
-| --------------- | --------------- | ---------- | -------------------------------- |
-| 🟢 **Beginner** | 250 points      | 1.2x       | Level 1 - Tutorial Complete      |
-| 🔵 **Pro**      | 750 points      | 1.5x       | Level 2 - Getting Good           |
-| 🟣 **Legend**   | 1500 points     | 2.0x       | Level 3 - Elite Status           |
-| 💎 **Master**   | 3000 points     | 2.5x       | Max Level - Ultimate Achievement |
-
-**Badge Maintenance**: 30 days to maintain level (complete 1 chore per day)
-
-### Example Chores
-
-| Chore                       | Points | Frequency | Notes               |
-| --------------------------- | ------ | --------- | ------------------- |
-| **Daily Quest: Make Bed**   | 10 XP  | Daily     | Morning routine     |
-| **Side Quest: Do Dishes**   | 15 XP  | Daily     | Post-dinner         |
-| **Weekly Boss: Clean Room** | 50 XP  | Weekly    | Saturday deep clean |
-| **Rare Drop: Vacuum**       | 20 XP  | As needed | Bonus opportunity   |
-
-### Creative Rewards
-
-| Reward              | Cost    | Description                           |
-| ------------------- | ------- | ------------------------------------- |
-| **Extra Game Time** | 100 XP  | +30 minutes screen time               |
-| **Choose Dinner**   | 300 XP  | Pick family dinner this week          |
-| **New Game**        | 2000 XP | Purchase new game (with budget limit) |
-| **Skip 1 Chore**    | 400 XP  | "Get Out of Jail Free" card           |
-
-### Challenges (Optional)
-
-**Weekend Warrior**: Complete 10 chores between Friday-Sunday (Bonus: 100 XP)
-
-### Why This Works
-
-✅ **Familiar Language**: Kids understand XP, levels, and boss fights
-✅ **Clear Progression**: Visual leveling creates sense of achievement
-✅ **Ongoing Motivation**: Badge multipliers make higher levels worth maintaining
-✅ **Competitive Edge**: Siblings can compete for highest level
-
-**Why Badges Over Achievements**: Achievements would require separate tracking for each milestone. Badges provide ongoing motivation with multipliers that make every chore more valuable as they level up.
+- 1,750/week → **$7.00/week**
+- 2,100/week → **$8.40/week**
+- 3,150/week → **$12.60/week**
 
 ---
 
-## Scenario 2: The Classic Family ⭐
+## Badge strategy: start with cumulative first
 
-### Family Profile
+Use badges as your primary gamification layer, but keep it minimal.
 
-**Kids**: Emma (8), Liam (6), and Olivia (4)
-**Interests**: Arts & crafts, outdoor play, helping
-**Goal**: Simple, recognizable rewards
+### Badge 1 (required): one cumulative progression badge
 
-### Badge Series: Star Collector
+Purpose: longer-term motivation and visible growth over months.
 
-Classic progression with stars as achievements:
+For a starter setup, target about **1 month between levels** for a consistently active kid.
 
-| Badge             | Points Required | Multiplier | Visual        |
-| ----------------- | --------------- | ---------- | ------------- |
-| ⭐ **One Star**   | 200 points      | 1.2x       | Bronze tier   |
-| 🌟 **Two Star**   | 800 points      | 1.5x       | Silver tier   |
-| 💫 **Three Star** | 1500 points     | 2.0x       | Gold tier     |
-| ✨ **Super Star** | 2500 points     | 2.5x       | Platinum tier |
+Recommended starter levels (50/100/200 point model):
 
-**Badge Maintenance**: None (cumulative badges for younger kids)
+- **Bronze**: 8,000 points
+- **Silver**: 18,000 points
+- **Gold**: 30,000 points
 
-### Example Chores
+These gaps are intentionally larger at higher levels because multipliers speed up earning after each promotion.
 
-| Chore                 | Points   | Frequency | Age Appropriate |
-| --------------------- | -------- | --------- | --------------- |
-| **Make Bed**          | 5 stars  | Daily     | All ages        |
-| **Put Toys Away**     | 5 stars  | Daily     | All ages        |
-| **Set Table**         | 10 stars | Daily     | Emma, Liam      |
-| **Feed Pet**          | 10 stars | Daily     | Emma, Liam      |
-| **Help with Laundry** | 15 stars | Weekly    | Emma only       |
+### Recommended cumulative multipliers
 
-### Creative Rewards
+- Bronze: **1.10x**
+- Silver: **1.20x**
+- Gold: **1.25x**
 
-| Reward                 | Cost      | Description              |
-| ---------------------- | --------- | ------------------------ |
-| **Sticker Sheet**      | 50 stars  | Choose favorite stickers |
-| **Ice Cream Trip**     | 150 stars | Family ice cream outing  |
-| **Movie Night Choice** | 200 stars | Pick family movie        |
-| **Craft Supplies**     | 300 stars | New art supplies         |
-| **Small Toy**          | 500 stars | $10-15 toy from store    |
+Example impact (using 2,100 base points/week):
 
-### Parent Tips
+| Tier   | Multiplier | Example points/week |
+| ------ | ---------: | ------------------: |
+| Base   |      1.00x |               2,100 |
+| Bronze |      1.10x |               2,310 |
+| Silver |      1.20x |               2,520 |
+| Gold   |      1.25x |               2,625 |
 
-- **Visual Progress**: Print star charts showing progress to next badge
-- **Celebration**: Make badge ceremonies special (certificate, photo, announcement)
-- **Age Flexibility**: Younger kids earn same points but have simpler chores
+### Badge 2 (optional): one periodic mission badge
 
-### Why This Works
+Purpose: reinforce short- and medium-term behavior.
 
-✅ **Simple Concept**: Stars are universally understood by young kids
-✅ **Visual Appeal**: Easy to show progress with printed charts
-✅ **Cumulative Progress**: No stress about losing badges (good for younger kids)
-✅ **Family Unity**: All kids work toward same badge system
+Starter example:
 
-**Why Badges Over Achievements**: Achievements would expire or reset. Badges provide permanent recognition that younger kids can proudly display, with multipliers making future efforts more rewarding.
+- Weekly mission: complete 25 approved chores
+- Reset weekly
+- Award them a nominal bonus or reward (Consider impact to your max payout)
+- Keep penalties off in month one
+
+### Short- and medium-term reinforcement options
+
+- Use **cumulative maintenance payouts** for ongoing consistency incentives
+- Or use **one periodic badge** for weekly/monthly behavior targets
+- Add only one reinforcement method at first, then expand later if needed
+
+> [!WARNING]
+> Multipliers increase point earnings per week. When enabling or increasing multipliers, re-check your planned weekly max payout so real cash value does not exceed your intent.
 
 ---
 
-## Scenario 3: The Theme-Based Family 🌍
+## Why this setup works for families
 
-### Family Profile
+- Kids get quick wins from daily chores
+- Parents get predictable review/approval workload
+- Points have clear real-money meaning
+- Cumulative badges build long-term momentum without too many moving parts
 
-**Kids**: Maya (11) and Noah (9)
-**Interests**: Animals, environment, seasonal activities
-**Goal**: Connect chores to family values and interests
-
-### Badge Series: Seasonal Themes
-
-Rotating themes keep system fresh:
-
-**🌸 Spring: Growth & Gardens**
-
-- 🌱 Seedling Badge (200 points) - 1.2x
-- 🌿 Gardener Badge (600 points) - 1.5x
-- 🌻 Nature Expert (1200 points) - 2.0x
-
-**☀️ Summer: Energy & Adventure**
-
-- ⛱️ Explorer Badge (200 points) - 1.2x
-- 🏖️ Adventurer Badge (600 points) - 1.5x
-- 🏕️ Outdoor Master (1200 points) - 2.0x
-
-**🍂 Fall: Harvest & Preparation**
-
-- 🍎 Harvest Helper (200 points) - 1.2x
-- 🎃 Fall Expert (600 points) - 1.5x
-- 🦃 Preparation Pro (1200 points) - 2.0x
-
-**❄️ Winter: Cozy & Community**
-
-- ☃️ Helper Badge (200 points) - 1.2x
-- 🎄 Winter Star (600 points) - 1.5x
-- 🎁 Community Champion (1200 points) - 2.0x
-
-**Badge Maintenance**: Start fresh each season (3 months)
-
-### Example Themed Chores
-
-**Pet Care Theme (Year-Round)**:
-
-- Feed Dog (10 points, daily)
-- Walk Dog (15 points, daily)
-- Clean Litter Box (20 points, every 3 days)
-- Groom Pet (25 points, weekly)
-
-**Eco-Warrior Theme (Ongoing)**:
-
-- Sort Recycling (5 points, as needed)
-- Compost Food Scraps (5 points, as needed)
-- Turn Off Lights (5 points, checked weekly)
-- Water Plants (10 points, twice weekly)
-
-**Seasonal Rotation**:
-
-- **Spring**: Garden prep, plant seeds, weed garden
-- **Summer**: Water garden, outdoor cleanup, pool maintenance
-- **Fall**: Rake leaves, harvest garden, prepare for winter
-- **Winter**: Shovel snow, help with holiday prep, organize
-
-### Creative Rewards
-
-| Reward             | Cost        | Theme Connection             |
-| ------------------ | ----------- | ---------------------------- |
-| **Pet Store Trip** | 300 points  | Choose pet treat or toy      |
-| **Plant a Tree**   | 500 points  | Family tree-planting outing  |
-| **Zoo Visit**      | 800 points  | Learn about animals          |
-| **Camping Trip**   | 2000 points | Family outdoor adventure     |
-| **Wildlife Book**  | 200 points  | Nature/animal book of choice |
-
-### Challenges (Theme-Based)
-
-**Eco-Warrior Week**: Complete all eco-themed chores for 7 days (Bonus: 100 points + special eco badge)
-
-### Why This Works
-
-✅ **Values Connection**: Chores reinforce family values (environment, animals, seasons)
-✅ **Fresh Motivation**: Seasonal themes prevent boredom
-✅ **Educational**: Connects chores to learning about nature/environment
-✅ **Real-World Impact**: Kids see results (garden grows, pet is happy, recycling helps)
-
-**Why Badges Over Achievements**: Achievements can't rotate seasonally. Badges allow fresh starts each quarter while maintaining cumulative point progress, keeping motivation high year-round.
+Common early mistake: adding too many badges, challenges, and special rules at once.
 
 ---
 
-## Mixing and Matching
+## Example family setup (copy this exactly)
 
-**Feel free to combine elements**:
+### Chore mix per kid
 
-- Use XP language with star badges
-- Add seasonal themes to classic family setup
-- Create pet care badges in gaming family
-- Mix cumulative and periodic badges
+- Make bed (**daily**, **50**) = 350/week
+- Tidy room (**daily**, **50**) = 350/week
+- Dishes/help kitchen (**daily**, **100**) = 700/week
+- Homework/study area reset (**daily**, **50**) = 350/week
+- Laundry helper (**weekly**, **100**) = 100/week
+- One rotating deep-clean chore (**weekly**, **200**) = 200/week
 
-**Customization Tips**:
+Estimated weekly total: **~2,050 points/week** before multipliers
 
-1. **Start Simple**: Pick one badge series (3-4 badges max)
-2. **Age-Appropriate Points**: Younger kids need lower point thresholds
-3. **Family Values**: Choose themes that match your family's interests
-4. **Iterate**: Adjust points and rewards based on what motivates your kids
+### Rewards
 
----
+- Set cash-out buttons using your conversion rate (examples below)
+- If using **250 points = $1** (default here) → `Cash Out $1` = 250, `Cash Out $5` = 1250
+- **300-500 points**: non-cash family reward (movie pick, activity choice)
 
-## About Achievements & Challenges
+### Badges
 
-> [!NOTE]
-> **Legacy Features**: ChoreOps includes Achievements and Challenges from earlier versions. These have minimal functionality:
->
-> - Achievements track single milestones (e.g., "complete 100 chores")
-> - Challenges are time-bound goals (e.g., "50 chores in 30 days")
-> - Both lack the ongoing motivation and multiplier benefits of badges
-> - These features will likely be reimagined in future versions
->
-> **Current Recommendation**: Focus on badges for your primary motivation system. Badges provide:
->
-> - ✅ Ongoing multipliers (make every chore worth more)
-> - ✅ Maintenance requirements (encourage consistency)
-> - ✅ Multiple badge types (cumulative + periodic)
-> - ✅ Better tracking and visualization
-> - ✅ More flexible configuration
+- Cumulative badge: Bronze (8,000) / Silver (18,000) / Gold (30,000)
+- Optional periodic badge: weekly completion target
 
 ---
 
-## Next Steps
+## What about Achievements and Challenges?
 
-**Ready to set up your system?**
+They are available and can still be useful, but badges currently cover most family gamification needs. Achievements and Challenges likely to be re-imagined in future versions.
 
-1. **[Configuration: Users](Configuration%3A-Users)** - Create your family profiles
-2. **[Configuration: Chores](Configuration%3A-Chores)** - Set up your chores
-3. **[Configuration: Cumulative Badges](Configuration%3A-Badges-Cumulative)** - Create badge progression
-4. **[Configuration: Periodic Badges](Configuration%3A-Badges-Periodic)** - Add seasonal or maintenance badges
-5. **[Configuration: Rewards](Configuration%3A-Rewards)** - Set up your rewards
+- Use **Achievements** for milestone-style goals
+- Use **Challenges** for time-boxed campaigns
+- Start with badges first, then add these only if you need more structure
 
-**Need more inspiration?**
+See:
 
-- [Badges - Overview](Configuration%3A-Badges-Overview) - Badge model selection and planning
-- [Automation Examples](Examples%3A-NFC-Tags) - Advanced automation ideas
+- [Configuration: Achievements](Configuration%3A-Achievements)
+- [Configuration: Challenges](Configuration%3A-Challenges)
 
 ---
 
-**Last Updated**: v0.5.0 (January 2026)
+## Adult or housemate competition variant
+
+This same model works for adults/roommates too:
+
+- Keep chores at 4-6 per person
+- Keep the same conversion-first approach (for example 250 points = $1, or 50 points = $1 for higher budgets)
+- Use fewer rewards, more status-based competition
+- Keep one cumulative badge and, optionally, one periodic badge
+
+---
+
+## Next steps
+
+1. [Configuration: Users](Configuration%3A-Users)
+2. [Configuration: Chores](Configuration%3A-Chores)
+3. [Configuration: Rewards](Configuration%3A-Rewards)
+4. [Configuration: Badges overview](Configuration%3A-Badges-Overview)
+5. [Configuration: Badges - Cumulative](Configuration%3A-Badges-Cumulative)
+6. [Configuration: Badges - Periodic](Configuration%3A-Badges-Periodic)
+
+---
+
+**Last Updated**: February 2026
