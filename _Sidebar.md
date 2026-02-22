@@ -16,16 +16,15 @@
 
 **⚙️ Configuration**
 
+- [Points System](Configuration%3A-Points)
 - [Users](Configuration%3A-Users)
 - [Chores](Configuration%3A-Chores)
-- [Chores - Advanced](Advanced%3A-Chores)
 - [Rewards](Configuration%3A-Rewards)
-- [Points System](Configuration%3A-Points)
-- [Achievements](Configuration%3A-Achievements)
-- [Challenges](Configuration%3A-Challenges)
 - [Badges - Overview](Configuration%3A-Badges-Overview)
 - [Badges - Cumulative](Configuration%3A-Badges-Cumulative)
 - [Badges - Periodic](Configuration%3A-Badges-Periodic)
+- [Achievements](Configuration%3A-Achievements)
+- [Challenges](Configuration%3A-Challenges)
 - [Notifications](Configuration%3A-Notifications)
 
 **🔧 Services**
@@ -44,13 +43,14 @@
 
 - [Dashboard Integration](Advanced%3A-Dashboard)
 - [Access Control](Advanced%3A-Access-Control)
+- [Chores - Advanced](Advanced%3A-Chores)
 - [Badge Cumulative - Advanced](Advanced%3A-Badges-Cumulative)
 - [Badge Periodic - Advanced](Advanced%3A-Badges-Periodic)
 
 **📚 Technical Reference**
 
-- [Users](Technical%3A-Users)
 - [Points](Technical%3A-Points)
+- [Users](Technical%3A-Users)
 - [Entities & States](Technical%3A-Entities-States)
 - [Chores](Technical%3A-Chores)
 - [Badges](Technical%3A-Badges)

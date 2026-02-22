@@ -15,15 +15,15 @@
 
 **Core setup**: users, chores, rewards, points, badges, and notifications.
 
+- [Points System](Configuration%3A-Points) - Customize your points currency
 - [Users](Configuration%3A-Users) - Create profiles and assign user capabilities
 - [Chores](Configuration%3A-Chores) - Configure chores with scheduling and approval
 - [Rewards](Configuration%3A-Rewards) - Set up rewards users can claim
-- [Points System](Configuration%3A-Points) - Customize your points currency
-- [Achievements](Configuration%3A-Achievements) - Configure long-term personal milestones
-- [Challenges](Configuration%3A-Challenges) - Configure time-bound goals and campaigns
 - [Badges - Overview](Configuration%3A-Badges-Overview) - Choose the right badge model before setup
 - [Badges - Cumulative](Configuration%3A-Badges-Cumulative) - Progressive achievement badges
 - [Badges - Periodic](Configuration%3A-Badges-Periodic) - Daily/weekly maintenance badges
+- [Achievements](Configuration%3A-Achievements) - Configure long-term personal milestones
+- [Challenges](Configuration%3A-Challenges) - Configure time-bound goals and campaigns
 - [Notifications](Configuration%3A-Notifications) - Mobile notifications and smart alerts
 
 ## 🔧 Services & Automation
@@ -46,16 +46,16 @@
 
 - [Dashboard Integration](Advanced%3A-Dashboard) - Auto-populating UI dashboard
 - [Advanced Access Control](Advanced%3A-Access-Control) - Shared-device and kiosk mode strategy
+- [Chores - Advanced Features](Advanced%3A-Chores) - Per-user customization and complex scheduling
 - [Badge Cumulative - Advanced](Advanced%3A-Badges-Cumulative) - Advanced cumulative badge patterns
 - [Badge Periodic - Advanced](Advanced%3A-Badges-Periodic) - Advanced periodic badge patterns
-- [Chores - Advanced Features](Advanced%3A-Chores) - Per-user customization and complex scheduling
 
 ## 📚 Technical Reference
 
 **For developers and advanced users**: Entity details and implementation behavior.
 
-- [Users](Technical%3A-Users) - Role-based user entities, buttons, and attributes
 - [Points](Technical%3A-Points) - Point entities, attributes, and transaction behavior
+- [Users](Technical%3A-Users) - Role-based user entities, buttons, and attributes
 - [Entities & States](Technical%3A-Entities-States) - Complete entity documentation
 - [Chores](Technical%3A-Chores) - Entity mapping and state behavior
 - [Badges](Technical%3A-Badges) - Badge sensor details
