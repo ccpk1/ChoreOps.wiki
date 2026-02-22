@@ -21,6 +21,8 @@
 - [Chores - Advanced](Advanced%3A-Chores)
 - [Rewards](Configuration%3A-Rewards)
 - [Points System](Configuration%3A-Points)
+- [Achievements](Configuration%3A-Achievements)
+- [Challenges](Configuration%3A-Challenges)
 - [Badges - Overview](Configuration%3A-Badges-Overview)
 - [Badges - Cumulative](Configuration%3A-Badges-Cumulative)
 - [Badges - Periodic](Configuration%3A-Badges-Periodic)

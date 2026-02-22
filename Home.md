@@ -19,6 +19,8 @@
 - [Chores](Configuration%3A-Chores) - Configure chores with scheduling and approval
 - [Rewards](Configuration%3A-Rewards) - Set up rewards users can claim
 - [Points System](Configuration%3A-Points) - Customize your points currency
+- [Achievements](Configuration%3A-Achievements) - Configure long-term personal milestones
+- [Challenges](Configuration%3A-Challenges) - Configure time-bound goals and campaigns
 - [Badges - Overview](Configuration%3A-Badges-Overview) - Choose the right badge model before setup
 - [Badges - Cumulative](Configuration%3A-Badges-Cumulative) - Progressive achievement badges
 - [Badges - Periodic](Configuration%3A-Badges-Periodic) - Daily/weekly maintenance badges

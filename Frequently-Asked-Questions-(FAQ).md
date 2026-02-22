@@ -4,52 +4,104 @@ This page covers common questions about ChoreOps and the dashboard experience.
 
 ---
 
-## How does access control work in ChoreOps?
+## Is this still KidsChores? What should I know if I am migrating?
 
-ChoreOps includes access controls so only authorized users can claim chores, request rewards, or approve actions.
+ChoreOps is the evolution of KidsChores: the same core family workflows are here, with expanded features, cleaner role modeling, and improved operational tooling.
 
-### Who can do what?
+The biggest day-to-day terminology change is role-based naming:
 
-- ✅ **Kids** can claim chores and request rewards if their Home Assistant user is linked.
-- ✅ **Parents/Admins** can claim, approve, and manage chores and rewards.
-- ❌ **Unlinked users** cannot interact with ChoreOps actions.
+- **Everyone is a User** in ChoreOps.
+- Legacy **Kid** maps to **Assignee** (the person doing chores and earning/spending points).
+- Legacy **Parent** maps to **Approver** (the person approving or administering actions).
 
-### Can a kid approve their own chores?
+If you are migrating from KidsChores, use:
 
-No. Kids cannot approve their own or siblings' chores when signed in with their own Home Assistant account. Parents and Home Assistant admins have approval rights.
+- [Migration from KidsChores](Getting-Started%3A-Migration-from-KidsChores)
+- [Quick Start Guide](Getting-Started%3A-Quick-Start)
 
-See [Advanced: Access Control](Advanced%3A-Access-Control).
+---
+
+## How does access approval work in ChoreOps?
+
+ChoreOps enforces role-aware permissions for claim, redeem, approve, and disapprove actions. The user in ChoreOps needs to be associated with a Home Assistant user ID for this to work properly.
+
+Short version:
+
+- Assignees do assignee actions
+- Approvers/admin-capable users handle approval actions
+- Shared-device behavior (including kiosk mode) is configurable
+
+For the complete matrix and caveats, see:
+[Advanced: Access Control](Advanced%3A-Access-Control)
 
 ---
 
 ## Is this only for kids?
 
-No. You can use ChoreOps for any household members.
+No. ChoreOps supports any household or team-style setup where people have assigned work and optional approval workflows.
 
-- You can configure any household member in the managed profiles.
-- If an administrator is configured as a managed profile, they may be able to approve their own chores because of broader permissions.
-- For self-managed setups, consider [automatic approval guidance](Tips-&-Tricks%3A-Configure-Automatic-Approval-of-Chores).
+You can model the same household-friendly patterns as before, or use role-based workflows with different naming that fits your use case.
 
 ---
 
 ## What is the easiest way to reset or start over?
 
-You have two options:
+For most users, the preferred method is the `reset_transactional_data` service because it can reset either everything or only targeted slices of runtime data.
 
-### Option 1: Use the reset-all-data service
+### What `reset_transactional_data` can reset
 
-- ChoreOps provides a service to reset status/history while keeping core configuration.
-- This action is destructive and cannot be undone.
+- **Comprehensive reset**: reset transactional/runtime state broadly (global scope)
+- **Granular reset**: target one assignee and/or one item type (for example chores only, points only)
+- **Fine targeting**: optionally narrow by `item_name` when supported
 
-See [Reset all data service](Service%3A-Reset-All-Data).
+This lets you recover from testing mistakes or stale runtime state without always deleting and recreating all configuration.
 
-### Option 2: Remove and reinstall the integration
+See full field definitions and valid values in:
+[Services Reference](Services%3A-Reference)
 
-If you want a complete fresh start, including chore and reward definitions:
+### Example: comprehensive reset (global)
+
+```yaml
+action: choreops.reset_transactional_data
+data:
+	confirm_destructive: true
+	scope: "global"
+```
+
+### Example: granular reset (single assignee + item type)
+
+```yaml
+action: choreops.reset_transactional_data
+data:
+	confirm_destructive: true
+	scope: "kid"
+	assignee_name: "Sarah"
+	item_type: "chores"
+```
+
+> [!WARNING]
+> Reset actions are destructive and cannot be undone. Confirm your target scope before running.
+
+### Alternative: full reinstall
+
+If you want a complete clean slate, including definitions and setup state:
 
 1. Remove ChoreOps from **Settings → Devices & Services**.
 2. Restart Home Assistant.
 3. Reinstall ChoreOps and configure again.
+
+---
+
+## Can assignees approve their own chores?
+
+For users with only an assignee role, self-approval is not allowed.
+
+For users with an approver-capable role, self-approval is allowed and the approver action path always works.
+
+In practice, if a user is configured with only the assign/approve-style approver controls (for example "allow assign to" patterns), they may see only approver buttons. In that setup, the approver button flow acts as a single-step claim/complete path for that approver-capable user.
+
+Use the full policy details here:
+[Advanced: Access Control](Advanced%3A-Access-Control)
 
 ---
 
