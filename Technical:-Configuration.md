@@ -13,7 +13,6 @@ The Config Flow is linear. It assumes the user wants to set up the system from s
 **Entry Point:** `async_step_user`
 
 1.  **Data Recovery (`async_step_data_recovery`)**
-
     - **Check:** Scans `.storage` for existing data or backups.
     - **Options:**
       - _Start Fresh:_ Wipes data, creates a safety backup, proceeds to setup.
@@ -22,20 +21,18 @@ The Config Flow is linear. It assumes the user wants to set up the system from s
       - _Paste JSON:_ Manual data restoration.
 
 2.  **System Basics**
-
     - **Intro:** Welcome screen.
     - **Points Label:** Sets the currency name (e.g., "Points", "Stars", "Gold") and icon.
       - _Helper:_ `fh.build_points_schema`, `fh.validate_points_inputs`.
 
 3.  **Entity Loops (The "Count -> Define" Pattern)**
-
     - _Logic:_ The flow asks "How many [X]?", then loops that many times collecting details for [X].
-    - **Kids:**
-      - Step: `kid_count` -> `kids` (Loop).
-      - _Helper:_ `fh.build_kid_schema`.
-    - **Parents:**
-      - Step: `parent_count` -> `parents` (Loop).
-      - _Helper:_ `fh.build_parent_schema`.
+    - **Assignees:**
+      - Step: `assignee_count` -> `assignees` (Loop).
+      - _Helper:_ `fh.build_assignee_schema`.
+    - **Users (approval/assignment roles):**
+      - Step: `user_count` -> `users` (Loop).
+      - _Helper:_ `fh.build_user_schema`.
     - **Chores:**
       - Step: `chore_count` -> `chores` (Loop).
       - _Helper:_ `fh.build_chore_schema` (Populates `assigned_kids` dropdown dynamically).
@@ -43,7 +40,6 @@ The Config Flow is linear. It assumes the user wants to set up the system from s
       - Follows the exact same pattern: Ask Count -> Loop Schema -> Save to Temp Dict.
 
 4.  **Finish (`async_step_finish`)**
-
     - **Summary:** Displays a summary of all created entities.
     - **Action:** Writes all temporary data directly to `storage_manager` and creates the Config Entry.
 
@@ -63,16 +59,13 @@ The Options Flow is menu-driven.
 **Main Menu Options:**
 
 1.  **Manage General Options**
-
     - _Schema:_ `fh.build_general_options_schema`.
     - _Settings:_ Update Interval, Calendar Lookahead, Data Retention (Daily/Weekly/Monthly/Yearly), Legacy Entity Toggle, Backup Retention limits.
 
 2.  **Manage Points**
-
     - _Action:_ Edit the label and icon for points.
 
-3.  **Manage [Entity] (Kids, Chores, Rewards, etc.)**
-
+3.  **Manage [Entity] (Users, Chores, Rewards, etc.)**
     - **Step 1: Select Action** (`add`, `edit`, `delete`).
     - **Step 2 (If Add):**
       - Calls `async_step_add_[entity]`.
@@ -96,7 +89,7 @@ The Options Flow is menu-driven.
 
 Below are the specific fields managed by `flow_helpers` for each entity type. These schemas are identical in both Config and Options flows.
 
-#### **A. Kids**
+#### **A. Assignees**
 
 - **Name:** Display name.
 - **HA User:** Link to a specific Home Assistant user (for authorization).
@@ -104,30 +97,30 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
 - **Language:** Dashboard language preference.
 - **Due Date Reminders:** Toggle for 30-min warnings.
 
-#### **B. Parents**
+#### **B. User Profiles (Approver/Manager/Assignable)**
 
 - **Name:** Display name.
-- **HA User:** Link to Home Assistant user (Authorization level: Parent).
-- **Associated Kids:** Which kids this parent manages/receives notifications for.
-- **Shadow Profile:**
-  - _Allow Chores Assigned to Me:_ Creates a "Shadow Kid" entity so parents can have chores.
-  - _Enable Workflow:_ Adds Claim/Disapprove buttons for the parent.
-  - _Enable Gamification:_ Enables points/badges for the parent.
+- **HA User:** Link to Home Assistant user.
+- **Associated Assignees:** Which assignees this user can approve/manage.
+- **Role/Capability Flags:**
+  - _Allow chore assignment:_ User participates in assignment-scoped entities.
+  - _Enable chore workflow:_ Enables claim/disapprove workflow entities for this user profile.
+  - _Enable gamification:_ Enables points/badges/reward entities for this user profile.
 
 #### **C. Chores (Complex Entity)**
 
 - **Basics:** Name, Description, Icon, Labels, Points.
-- **Assignment:** Assigned Kids (Multi-select).
+- **Assignment:** Assigned Assignees (Multi-select).
 - **Logic:**
-  - _Completion Criteria:_ Independent (Per-kid), Shared (All must do it), Shared First (Race to finish).
+  - _Completion Criteria:_ Independent (Per-assignee), Shared (All must do it), Shared First (Race to finish).
   - _Approval Reset:_ At Midnight (Once/Multi), At Due Date (Once/Multi), Upon Completion.
   - _Overdue Handling:_ Mark overdue, ignore, or reset.
-  - _Auto-Approve:_ Skip parent approval step.
+  - _Auto-Approve:_ Skip approver approval step.
 - **Schedule:**
   - _Frequency:_ Daily, Weekly, Monthly, Custom, etc.
   - _Daily Multi:_ Special mode for chores done multiple times a day (requires times `08:00|14:00`).
   - _Due Date:_ Specific date/time.
-- **Per-Kid Overrides (Independent Mode):** Due dates, applicable days, and times can be customized per kid.
+- **Per-Assignee Overrides (Independent Mode):** Due dates, applicable days, and times can be customized per assignee.
 
 #### **D. Badges (Gamification)**
 
@@ -160,7 +153,7 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
 
 #### **H. General / System Options**
 
-- **Points Adjust Values:** The buttons shown to parents (e.g., `+1|-1|+5`).
+- **Points Adjust Values:** The buttons shown to approvers/managers (e.g., `+1|-1|+5`).
 - **Update Interval:** Coordinator polling frequency (default 5 min).
 - **Calendar Period:** How many days into the future to forecast (default 90).
 - **Retention:** How long to keep history (Daily/Weekly/Monthly/Yearly settings).
