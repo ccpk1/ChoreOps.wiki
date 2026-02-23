@@ -1,5 +1,3 @@
-# Technical: Entities & States
-
 **Target Audience**: Developers, automation creators, dashboard builders
 **Covers**: Cross-domain entity architecture, shared state concepts, and where to find canonical contracts
 

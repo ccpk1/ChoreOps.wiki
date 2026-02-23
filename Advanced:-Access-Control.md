@@ -1,14 +1,12 @@
-# 🔐 **Advanced: Access Control**
-
 This guide explains modern access-control patterns for **ChoreOps v0.5.x+**, including **Kiosk Mode** for shared devices.
 
 ---
 
-### ✅ Recommended Approach: Kiosk Mode (Primary)
+## ✅ Recommended Approach: Kiosk Mode (Primary)
 
 If your assignees use a shared tablet (for example, a wall-mounted dashboard), the easiest setup is **Kiosk Mode**.
 
-#### What it does
+### What it does
 
 When enabled, Kiosk Mode allows specific assignee-facing dashboard actions without requiring the logged-in HA user to match the assignee’s linked `ha_user_id`.
 
@@ -19,12 +17,12 @@ When enabled, Kiosk Mode allows specific assignee-facing dashboard actions witho
 - ❌ Approve/disapprove authorization for parent/admin actions is unchanged
 - ❌ Service-level authorization is unchanged
 
-#### Where to enable it
+### Where to enable it
 
 - Open **Options Flow → General Options**
 - Enable **"Enable Kiosk Mode for Assignee Claims"**
 
-#### Security considerations
+### Security considerations
 
 - Anyone with access to that shared device can submit assignee claims
 - If sibling buttons are visible, sibling claims (and chore-undo presses) are possible
@@ -32,16 +30,16 @@ When enabled, Kiosk Mode allows specific assignee-facing dashboard actions witho
 
 ---
 
-### 🔁 Alternative Approach: Shared Assignee User (Secondary)
+## 🔁 Alternative Approach: Shared Assignee User (Secondary)
 
 If you prefer not to use Kiosk Mode, you can still use the older shared-account pattern.
 
-#### How it works
+### How it works
 
 - Create one HA account used by kids on the shared device
 - Link that account in kid configuration where needed
 
-#### Trade-offs
+### Trade-offs
 
 - Works for basic claim flows
 - Can be harder to manage cleanly for multi-kid households
@@ -49,7 +47,7 @@ If you prefer not to use Kiosk Mode, you can still use the older shared-account 
 
 ---
 
-### 🚦 Approval rules
+## 🚦 Approval rules
 
 Regardless of Kiosk Mode:
 
@@ -60,7 +58,7 @@ Regardless of Kiosk Mode:
 
 ---
 
-### 🧩 Suggested Setup Patterns
+## 🧩 Suggested Setup Patterns
 
 **Single shared wall tablet (recommended):**
 
@@ -85,7 +83,7 @@ Regardless of Kiosk Mode:
 
 ---
 
-### Best Practices
+## Best Practices
 
 - Use Kiosk Mode only on physically trusted family devices
 - Limit what shared dashboards can display and control

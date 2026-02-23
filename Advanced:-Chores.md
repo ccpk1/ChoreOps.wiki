@@ -1,5 +1,3 @@
-# Chore Advanced Features
-
 **Prerequisites**: Familiarity with [Chore Configuration Guide](Configuration%3A-Chores)
 
 > [!NOTE]

@@ -1,6 +1,3 @@
-# ChoreOps Services Reference
-
-**Version:** v0.6.x+
 **Purpose:** User-friendly reference for all ChoreOps service actions used in automations and scripts.
 
 ---

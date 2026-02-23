@@ -1,5 +1,3 @@
-# Configuration: Periodic Badges
-
 **Prerequisites**: [Configuration: Users](Configuration%3A-Users), [Configuration: Chores](Configuration%3A-Chores)
 **Scope**: Configure recurring mission-style badges
 

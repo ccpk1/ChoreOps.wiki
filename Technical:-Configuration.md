@@ -1,4 +1,4 @@
-### 1. Architecture Overview
+## 1. Architecture Overview
 
 - **Config Flow (`config_flow.py`):** Used for initial installation and data recovery. It creates the `ConfigEntry`. It uses a sequential "Count -> Loop" pattern to batch-create entities during setup.
 - **Options Flow (`options_flow.py`):** Used for ongoing management (Configure button). It uses a "Menu -> Action" pattern to Add, Edit, or Delete specific entities one by one.
@@ -6,7 +6,7 @@
 
 ---
 
-### 2. Trace: The Config Flow (First Time Setup)
+## 2. Trace: The Config Flow (First Time Setup)
 
 The Config Flow is linear. It assumes the user wants to set up the system from scratch or restore a backup.
 
@@ -50,7 +50,7 @@ The Config Flow is linear. It assumes the user wants to set up the system from s
 
 ---
 
-### 3. Trace: The Options Flow (Ongoing Management)
+## 3. Trace: The Options Flow (Ongoing Management)
 
 The Options Flow is menu-driven.
 
@@ -85,11 +85,11 @@ The Options Flow is menu-driven.
 
 ---
 
-### 4. Managed Entities & Configuration Details
+## 4. Managed Entities & Configuration Details
 
 Below are the specific fields managed by `flow_helpers` for each entity type. These schemas are identical in both Config and Options flows.
 
-#### **A. Assignees**
+### **A. Assignees**
 
 - **Name:** Display name.
 - **HA User:** Link to a specific Home Assistant user (for authorization).
@@ -97,7 +97,7 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
 - **Language:** Dashboard language preference.
 - **Due Date Reminders:** Toggle for 30-min warnings.
 
-#### **B. User Profiles (Approver/Manager/Assignable)**
+### **B. User Profiles (Approver/Manager/Assignable)**
 
 - **Name:** Display name.
 - **HA User:** Link to Home Assistant user.
@@ -107,7 +107,7 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
   - _Enable chore workflow:_ Enables claim/disapprove workflow entities for this user profile.
   - _Enable gamification:_ Enables points/badges/reward entities for this user profile.
 
-#### **C. Chores (Complex Entity)**
+### **C. Chores (Complex Entity)**
 
 - **Basics:** Name, Description, Icon, Labels, Points.
 - **Assignment:** Assigned Assignees (Multi-select).
@@ -122,7 +122,7 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
   - _Due Date:_ Specific date/time.
 - **Per-Assignee Overrides (Independent Mode):** Due dates, applicable days, and times can be customized per assignee.
 
-#### **D. Badges (Gamification)**
+### **D. Badges (Gamification)**
 
 - **Type:** Cumulative (Lifetime points), Daily, Periodic, Achievement-Linked, Challenge-Linked, Special Occasion.
 - **Target:** Threshold (Points or Chore Count) required to earn.
@@ -132,17 +132,17 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
   - _Rules:_ Points required to keep the badge.
   - _Grace Period:_ Days allowed to recover before losing the badge.
 
-#### **E. Rewards**
+### **E. Rewards**
 
 - **Basics:** Name, Description, Icon, Labels.
 - **Cost:** Point cost to redeem.
 
-#### **F. Penalties & Bonuses**
+### **F. Penalties & Bonuses**
 
 - **Basics:** Name, Description, Icon, Labels.
 - **Value:** Point value (Penalties are stored as negative internally, displayed positive).
 
-#### **G. Achievements & Challenges**
+### **G. Achievements & Challenges**
 
 - **Achievements:** Track streaks or totals.
   - _Type:_ Chore Streak, Chore Total, Daily Minimum.
@@ -151,7 +151,7 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
   - _Dates:_ Start Date, End Date.
   - _Type:_ Total within window, Daily minimum.
 
-#### **H. General / System Options**
+### **H. General / System Options**
 
 - **Points Adjust Values:** The buttons shown to approvers/managers (e.g., `+1|-1|+5`).
 - **Update Interval:** Coordinator polling frequency (default 5 min).

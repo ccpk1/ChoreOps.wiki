@@ -1,5 +1,3 @@
-# Advanced: Dashboard
-
 **Target audience**: Power users and maintainers
 **Prerequisites**: ChoreOps installed and at least one generated dashboard
 **Related**: [Getting started: Dashboard generation](Getting-Started%3A-Dashboard-Generation)

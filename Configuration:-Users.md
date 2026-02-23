@@ -1,5 +1,3 @@
-# Configuration: Users
-
 This guide covers role-based user setup in ChoreOps. Use it to create user profiles, assign capabilities, and control approvals.
 
 > [!NOTE]

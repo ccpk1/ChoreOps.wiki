@@ -1,5 +1,3 @@
-# Configuration: Badges overview
-
 Use this page to choose the right badge model before configuring details.
 
 ---

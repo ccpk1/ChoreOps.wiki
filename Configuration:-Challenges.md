@@ -1,5 +1,3 @@
-# Configuration: Challenges
-
 **Prerequisites**: [Configuration: Users](Configuration%3A-Users), [Configuration: Chores](Configuration%3A-Chores), [Configuration: Points](Configuration%3A-Points)
 **Scope**: Configure time-bound assignee or group goals
 
@@ -33,30 +31,30 @@ Use challenges when you want:
 
 ### Basic fields
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| **Name** | Yes | Unique challenge name |
-| **Description** | No | Optional context or rules |
-| **Labels** | No | Optional organization tags |
-| **Icon** | No | Material Design icon |
+| Field           | Required | Notes                      |
+| --------------- | -------- | -------------------------- |
+| **Name**        | Yes      | Unique challenge name      |
+| **Description** | No       | Optional context or rules  |
+| **Labels**      | No       | Optional organization tags |
+| **Icon**        | No       | Material Design icon       |
 
 ### Assignment and scope
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| **Assigned Assignees** | Yes | Who participates in the challenge |
-| **Selected Chore** | No | Leave blank to count qualifying activity across chores |
+| Field                  | Required | Notes                                                  |
+| ---------------------- | -------- | ------------------------------------------------------ |
+| **Assigned Assignees** | Yes      | Who participates in the challenge                      |
+| **Selected Chore**     | No       | Leave blank to count qualifying activity across chores |
 
 ### Goal and timeframe
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| **Type** | Yes | Challenge behavior model |
-| **Criteria** | Yes | What is counted toward progress |
-| **Target Value** | Yes | Completion threshold |
-| **Reward Points** | Yes | Points granted on completion |
-| **Start Date** | Yes | Challenge start time |
-| **End Date** | Yes | Challenge end time |
+| Field             | Required | Notes                           |
+| ----------------- | -------- | ------------------------------- |
+| **Type**          | Yes      | Challenge behavior model        |
+| **Criteria**      | Yes      | What is counted toward progress |
+| **Target Value**  | Yes      | Completion threshold            |
+| **Reward Points** | Yes      | Points granted on completion    |
+| **Start Date**    | Yes      | Challenge start time            |
+| **End Date**      | Yes      | Challenge end time              |
 
 ---
 

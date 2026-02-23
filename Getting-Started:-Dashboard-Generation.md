@@ -1,5 +1,3 @@
-# Dashboard generation
-
 Create a ready-to-use Lovelace dashboard from ChoreOps Options with no manual card wiring.
 
 ## Overview

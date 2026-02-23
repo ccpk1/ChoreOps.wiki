@@ -1,5 +1,3 @@
-# Advanced Mechanics: Cumulative Ranks
-
 This guide details the logic behind **Cumulative Badges**. Unlike standard rewards, this system functions as an automated "RPG Leveling" engine. It manages status, applies global buffs (multipliers), and enforces activity requirements to prevent stagnation.
 
 ## The Core Concept: The Ladder

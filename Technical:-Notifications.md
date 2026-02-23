@@ -1,5 +1,3 @@
-# Technical: Notifications
-
 This document provides technical details about the ChoreOps notification system architecture for developers and advanced users.
 
 > **Terminology**: This document uses terms like "chore ID", "assignee ID", and "entity ID". For precise definitions of Item vs Entity, Internal ID, and Domain Item terminology, see **[ARCHITECTURE.md - Lexicon Standards](https://github.com/ccpk1/choreops/blob/main/docs/ARCHITECTURE.md#-lexicon-standards-critical)**.

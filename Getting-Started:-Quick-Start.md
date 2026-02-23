@@ -1,5 +1,3 @@
-# Quick Start Guide
-
 Walk through creating your first assignee user, approver user, and chore to understand the basic ChoreOps workflow.
 
 > [!NOTE]

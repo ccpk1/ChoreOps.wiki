@@ -1,5 +1,3 @@
-# Chore Configuration Guide
-
 **Prerequisites**: Completed [Quick Start Guide](Getting-Started%3A-Quick-Start)
 
 > [!NOTE]

@@ -1,5 +1,3 @@
-# Configuration: Points
-
 The points system is your household currency in ChoreOps. Users earn points from approved activity and spend points on rewards.
 
 > [!TIP]

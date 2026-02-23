@@ -1,5 +1,3 @@
-# Technical: Users
-
 **Target Audience**: Developers, automation builders, advanced dashboard users
 **Covers**: User-scoped entity naming, role/capability mapping, sensors, buttons, and core attributes
 

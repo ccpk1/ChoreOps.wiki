@@ -1,5 +1,3 @@
-# Configuration: Notifications
-
 ChoreOps sends Home Assistant mobile notifications to keep assignees and approvers informed about chore, reward, and points activity.
 
 ---

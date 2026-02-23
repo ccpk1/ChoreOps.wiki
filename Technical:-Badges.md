@@ -1,5 +1,3 @@
-# Technical: Badges
-
 This page is the canonical reference for badge-related sensor contracts.
 
 ---

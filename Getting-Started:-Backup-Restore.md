@@ -1,5 +1,3 @@
-# Backup and Restore Reference
-
 **ChoreOps includes a sophisticated custom backup and recovery system** that protects your data and makes recovery from mistakes simple and fast. This guide explains how to use these built-in data protection features.
 
 > [!WARNING]

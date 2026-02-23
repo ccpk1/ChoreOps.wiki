@@ -1,5 +1,3 @@
-# Technical: Points
-
 **Target Audience**: Developers, automation builders, power users
 **Covers**: Point entity naming, sensors/buttons, attributes, and behavior details
 

@@ -1,5 +1,3 @@
-# Technical: Dashboard generation
-
 **Target audience**: Developers and advanced maintainers
 **Covers**: Generator contract, view model behavior, overwrite semantics, and diagnostics
 

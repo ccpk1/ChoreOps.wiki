@@ -1,5 +1,3 @@
-# Quick Start Scenarios
-
 **Target Audience**: Families starting gamification with kids
 **Time to Read**: 6 minutes
 **Prerequisites**: [Installation and Setup](Getting-Started%3A-Installation)

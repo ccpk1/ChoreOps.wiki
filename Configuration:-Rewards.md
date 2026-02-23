@@ -1,5 +1,3 @@
-# Configuration: Rewards
-
 Rewards are items that assignees can claim by spending their earned points.
 
 > [!TIP]

@@ -1,5 +1,3 @@
-# 🛠 **ChoreOps troubleshooting guide**
-
 ## **Why Thorough Troubleshooting Matters**
 
 Providing detailed information when troubleshooting an issue is essential. A structured approach helps you identify the root cause faster and helps maintainers assist more efficiently. Since ChoreOps is community-driven, sharing relevant details in your first report reduces back-and-forth and leads to quicker resolutions.

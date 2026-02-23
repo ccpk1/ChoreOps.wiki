@@ -1,5 +1,3 @@
-# Migration from KidsChores
-
 Use this guide if you are moving from the legacy KidsChores integration to ChoreOps.
 
 > [!NOTE]

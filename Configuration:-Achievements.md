@@ -1,5 +1,3 @@
-# Configuration: Achievements
-
 **Prerequisites**: [Configuration: Users](Configuration%3A-Users), [Configuration: Chores](Configuration%3A-Chores), [Configuration: Points](Configuration%3A-Points)
 **Scope**: Configure long-term assignee milestones
 
@@ -33,28 +31,28 @@ Use achievements when you want:
 
 ### Basic fields
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| **Name** | Yes | Unique achievement name |
-| **Description** | No | Optional context for the goal |
-| **Labels** | No | Optional organization tags |
-| **Icon** | No | Material Design icon |
+| Field           | Required | Notes                         |
+| --------------- | -------- | ----------------------------- |
+| **Name**        | Yes      | Unique achievement name       |
+| **Description** | No       | Optional context for the goal |
+| **Labels**      | No       | Optional organization tags    |
+| **Icon**        | No       | Material Design icon          |
 
 ### Assignment and scope
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| **Assigned Assignees** | Yes | Who can progress this achievement |
-| **Selected Chore** | No | Leave blank to count qualifying activity across all chores |
+| Field                  | Required | Notes                                                      |
+| ---------------------- | -------- | ---------------------------------------------------------- |
+| **Assigned Assignees** | Yes      | Who can progress this achievement                          |
+| **Selected Chore**     | No       | Leave blank to count qualifying activity across all chores |
 
 ### Goal definition
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| **Type** | Yes | Goal behavior model (for example streak or completion mode) |
-| **Criteria** | Yes | What is counted toward progress |
-| **Target Value** | Yes | Milestone threshold |
-| **Reward Points** | Yes | Points granted on completion |
+| Field             | Required | Notes                                                       |
+| ----------------- | -------- | ----------------------------------------------------------- |
+| **Type**          | Yes      | Goal behavior model (for example streak or completion mode) |
+| **Criteria**      | Yes      | What is counted toward progress                             |
+| **Target Value**  | Yes      | Milestone threshold                                         |
+| **Reward Points** | Yes      | Points granted on completion                                |
 
 ---
 

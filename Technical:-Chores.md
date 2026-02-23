@@ -1,5 +1,3 @@
-# Technical: Chores
-
 **Audience**: automation builders, dashboard authors, and developer-mode users.
 
 > [!IMPORTANT]

@@ -1,5 +1,3 @@
-# Configuration: Cumulative Badges
-
 **Prerequisites**: [Configuration: Points](Configuration%3A-Points), user profiles with gamification enabled
 **Scope**: Set up long-term rank progression badges
 

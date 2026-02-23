@@ -1,5 +1,3 @@
-# Advanced Mechanics: Missions & Contracts
-
 This guide details the **Periodic Badge** engine (Daily, Weekly, Periodic). Unlike Ranks, these are parallel missions used to enforce habits ("Clean Room").
 
 ## The Core Concept: The Scope

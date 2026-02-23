@@ -1,5 +1,3 @@
-# 📌 Tips & Tricks: Use NFC Tag to Mark Chore Claimed
-
 **Note:** This is **NOT** a built-in feature of ChoreOps but rather a **manual configuration** that has been tested and confirmed to work with the system.
 
 Using NFC tags, kids can **quickly mark chores as claimed** in the ChoreOps system without opening the dashboard. They do need a device that can read NFC tags and has the Home Assistant Companion App installed. This can be useful for **recurring tasks like feeding pets or cleaning up**.

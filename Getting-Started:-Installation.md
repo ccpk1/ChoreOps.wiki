@@ -1,5 +1,3 @@
-# Installation and Setup
-
 Get ChoreOps up and running in your Home Assistant instance. This guide covers fresh installations for v0.5.0+.
 
 > [!TIP]

@@ -1,4 +1,4 @@
-### 💡 **Tips & Tricks: Automatically Apply a Penalty for Overdue Chore**
+## 💡 **Tips & Tricks: Automatically Apply a Penalty for Overdue Chore**
 
 Want to enforce responsibility when a chore isn't completed on time? **Set up an automation** to apply a penalty whenever a chore becomes **Overdue**.
 

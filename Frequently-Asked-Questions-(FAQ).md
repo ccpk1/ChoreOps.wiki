@@ -1,5 +1,3 @@
-# Frequently asked questions (FAQ)
-
 This page covers common questions about ChoreOps and the dashboard experience.
 
 ---
