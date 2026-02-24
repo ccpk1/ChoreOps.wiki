@@ -50,6 +50,34 @@ Badge multipliers apply to earned points from chores and bonuses. Multipliers do
 
 ---
 
+## Bonuses and penalties
+
+Bonuses and penalties are optional point adjustments you can apply for behavior outside normal chore completion.
+
+### Where to configure them
+
+Path: **Settings** → **Devices & Services** → **ChoreOps** → **Configure**
+
+- **Manage Bonus**: Create named positive point adjustments
+- **Manage Penalty**: Create named negative point adjustments
+
+You can then apply them from UI actions or services.
+
+### How they affect points
+
+- **Bonus** adds points to the assignee balance
+- **Penalty** deducts points from the assignee balance
+- Penalties can push balances below zero
+- Badge multipliers do not affect bonus earnings, and do not change penalty deductions
+
+### Recommended usage patterns
+
+- Use bonuses for discretionary recognition (helping sibling, extra initiative)
+- Use penalties sparingly and predictably
+- Prefer clear, predefined amounts over frequent ad-hoc adjustments
+
+---
+
 ## User setup requirements
 
 To participate in points, configure the user with:
@@ -83,6 +111,7 @@ Approver/admin-only users can still review and approve, but they do not get a us
 
 ## Related documentation
 
+- [Configuration: General options](Configuration%3A-General-Options)
 - [Configuration: Users](Configuration%3A-Users)
 - [Configuration: Chores](Configuration%3A-Chores)
 - [Configuration: Rewards](Configuration%3A-Rewards)

@@ -15,6 +15,7 @@
 
 **Core setup**: users, chores, rewards, points, badges, and notifications.
 
+- [General Options](Configuration%3A-General-Options) - System-wide settings, retention, kiosk mode, and backup actions
 - [Points System](Configuration%3A-Points) - Customize your points currency
 - [Users](Configuration%3A-Users) - Create profiles and assign user capabilities
 - [Chores](Configuration%3A-Chores) - Configure chores with scheduling and approval

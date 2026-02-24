@@ -16,7 +16,8 @@
 
 **⚙️ Configuration**
 
-- [Points System](Configuration%3A-Points)
+- [General Options](Configuration%3A-General-Options)
+- [Points](Configuration%3A-Points)
 - [Users](Configuration%3A-Users)
 - [Chores](Configuration%3A-Chores)
 - [Rewards](Configuration%3A-Rewards)

@@ -114,6 +114,34 @@ Entity pattern examples:
 
 ---
 
+## Service actions (points-related)
+
+Use these `choreops` service actions when automating point-affecting workflows.
+
+### Direct point-affecting services
+
+- `choreops.approve_chore` (adds points; optional override)
+- `choreops.approve_reward` (deducts reward cost; optional override)
+- `choreops.apply_bonus` (adds configured bonus points)
+- `choreops.apply_penalty` (deducts configured penalty points)
+
+### Supporting workflow services
+
+- `choreops.claim_chore`
+- `choreops.disapprove_chore`
+- `choreops.redeem_reward`
+- `choreops.disapprove_reward`
+
+### Data reset service
+
+- `choreops.reset_transactional_data` (can reset points-related runtime totals based on scope/item type)
+
+For full field schemas and examples, see:
+
+- [Services: Reference](Services%3A-Reference)
+
+---
+
 ## Optional extra entities
 
 When **Show Extra Entities** is enabled, point-related helper sensors can be exposed separately. Most installations can rely on `sensor.<user>_choreops_points` attributes instead of enabling all extra sensors.
@@ -132,6 +160,7 @@ When **Show Extra Entities** is enabled, point-related helper sensors can be exp
 
 - [Configuration: Points](Configuration%3A-Points)
 - [Configuration: Users](Configuration%3A-Users)
+- [Services: Reference](Services%3A-Reference)
 - [Technical: Users](Technical%3A-Users)
 - [Technical: Entities & States](Technical%3A-Entities-States)
 
