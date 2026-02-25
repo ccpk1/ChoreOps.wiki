@@ -72,8 +72,8 @@ data:
 action: choreops.reset_transactional_data
 data:
 	confirm_destructive: true
-	scope: "kid"
-	assignee_name: "Sarah"
+	scope: "user"
+	user_name: "Sarah"
 	item_type: "chores"
 ```
 

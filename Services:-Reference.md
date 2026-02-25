@@ -9,9 +9,32 @@ ChoreOps currently provides **24 service actions** in the `choreops` domain.
 > [!NOTE]
 > **Role field names are part of the API contract**:
 >
-> - Use `assignee_name` for the profile doing/receiving the action.
+> - Use `user_name` for the profile doing/receiving the action.
 > - Use `approver_name` for the profile approving/administering the action.
-> - Some legacy enum values still use `"kid"` (for example `scope: "kid"` in reset services). Keep those literal values as-is.
+> - Use `scope: "user"` when targeting one specific user in reset services.
+
+### Targeting a specific ChoreOps instance
+
+All service actions support optional target fields:
+
+- `config_entry_id` (canonical, recommended for automations)
+- `config_entry_title` (convenience when titles are unique)
+
+Routing behavior:
+
+- If `config_entry_id` is provided, the service routes to that exact loaded instance.
+- If omitted and exactly one ChoreOps instance is loaded, it auto-routes.
+- If omitted and multiple instances are loaded, the call fails with an actionable ambiguity error.
+
+Example with explicit instance targeting:
+
+```yaml
+action: choreops.claim_chore
+data:
+  config_entry_id: "0123456789abcdef0123456789abcdef"
+  user_name: "Sarah"
+  chore_name: "Make Bed"
+```
 
 ---
 
@@ -19,62 +42,62 @@ ChoreOps currently provides **24 service actions** in the `choreops` domain.
 
 ### `choreops.claim_chore`
 
-- **Required**: `assignee_name`, `chore_name`
+- **Required**: `user_name`, `chore_name`
 - **Purpose**: Mark a chore as claimed.
 
 ```yaml
 action: choreops.claim_chore
 data:
-  assignee_name: "Sarah"
+  user_name: "Sarah"
   chore_name: "Make Bed"
 ```
 
 ### `choreops.approve_chore`
 
-- **Required**: `approver_name`, `assignee_name`, `chore_name`
+- **Required**: `approver_name`, `user_name`, `chore_name`
 - **Optional**: `points_awarded`
 - **Purpose**: Approve chore completion and award points.
 
 ### `choreops.disapprove_chore`
 
-- **Required**: `approver_name`, `assignee_name`, `chore_name`
+- **Required**: `approver_name`, `user_name`, `chore_name`
 - **Purpose**: Reject completion and return to pending.
 
 ### `choreops.redeem_reward`
 
-- **Required**: `approver_name`, `assignee_name`, `reward_name`
+- **Required**: `approver_name`, `user_name`, `reward_name`
 - **Purpose**: Submit reward redemption for review.
 
 ### `choreops.approve_reward`
 
-- **Required**: `approver_name`, `assignee_name`, `reward_name`
+- **Required**: `approver_name`, `user_name`, `reward_name`
 - **Optional**: `cost_override`
 - **Purpose**: Approve reward and deduct points.
 
 ### `choreops.disapprove_reward`
 
-- **Required**: `approver_name`, `assignee_name`, `reward_name`
+- **Required**: `approver_name`, `user_name`, `reward_name`
 - **Purpose**: Reject reward redemption.
 
 ### `choreops.apply_penalty`
 
-- **Required**: `approver_name`, `assignee_name`, `penalty_name`
+- **Required**: `approver_name`, `user_name`, `penalty_name`
 - **Purpose**: Apply a configured penalty.
 
 ### `choreops.apply_bonus`
 
-- **Required**: `approver_name`, `assignee_name`, `bonus_name`
+- **Required**: `approver_name`, `user_name`, `bonus_name`
 - **Purpose**: Apply a configured bonus.
 
 ### `choreops.generate_activity_report`
 
-- **Optional**: `assignee_name`, `report_language`, `report_title`, `notify_service`, `output_format`
+- **Optional**: `user_name`, `report_language`, `report_title`, `notify_service`, `output_format`
 - **Purpose**: Return a 7-day markdown/HTML activity report (response-first service).
 
 ```yaml
 action: choreops.generate_activity_report
 data:
-  assignee_name: "Alex"
+  user_name: "Alex"
   output_format: "both"
 response_variable: report_response
 ```
@@ -86,18 +109,18 @@ response_variable: report_response
 ### `choreops.set_chore_due_date`
 
 - **Required**: `chore_name`
-- **Optional**: `due_date`, `assignee_name`, `assignee_id`
+- **Optional**: `due_date`, `user_name`, `user_id`
 - **Purpose**: Set/clear due date, optionally scoped to one assignee when supported.
 
 ### `choreops.skip_chore_due_date`
 
 - **Required**: one of `chore_id` or `chore_name`
-- **Optional**: `assignee_name`, `assignee_id`, `mark_as_missed`
+- **Optional**: `user_name`, `user_id`, `mark_as_missed`
 - **Purpose**: Advance a recurring chore to the next due slot.
 
 ### `choreops.reset_overdue_chores`
 
-- **Optional**: `chore_id`, `chore_name`, `assignee_name`
+- **Optional**: `chore_id`, `chore_name`, `user_name`
 - **Purpose**: Reset overdue chores back to pending and reschedule.
 
 ### `choreops.reset_chores_to_pending_state`
@@ -108,13 +131,13 @@ response_variable: report_response
 ### `choreops.reset_transactional_data`
 
 - **Required**: `confirm_destructive: true`
-- **Optional**: `scope`, `assignee_name`, `item_type`, `item_name`
+- **Optional**: `scope`, `user_name`, `item_type`, `item_name`
 - **Purpose**: Reset transactional/runtime data with optional targeting.
 
 **Valid scope values**:
 
 - `"global"` (all profiles)
-- `"kid"` (legacy enum value; still required by contract)
+- `"user"` (single profile)
 
 **Valid item_type values**:
 
@@ -124,14 +147,14 @@ response_variable: report_response
 action: choreops.reset_transactional_data
 data:
   confirm_destructive: true
-  scope: "kid"
-  assignee_name: "Sarah"
+  scope: "user"
+  user_name: "Sarah"
   item_type: "chores"
 ```
 
 ### `choreops.remove_awarded_badges`
 
-- **Optional**: `assignee_name`, `badge_name`
+- **Optional**: `user_name`, `badge_name`
 - **Purpose**: Remove badge awards globally or for one assignee.
 
 ---
@@ -161,7 +184,7 @@ data:
 
 ### `choreops.create_chore`
 
-- **Required**: `name`, `assigned_kids`
+- **Required**: `name`, `assigned_user_names`
 - **Optional**: `points`, `description`, `icon`, `labels`, `frequency`, `applicable_days`, `completion_criteria`, `approval_reset_type`, `pending_claims`, `overdue_handling`, `chore_claim_lock_until_window`, `auto_approve`, `due_date`, `due_window_offset`, `due_reminder_offset`
 - **Returns**: `chore_id`
 
@@ -185,7 +208,7 @@ data:
 
 ### `choreops.set_rotation_turn`
 
-- **Required**: one of `chore_id` or `chore_name`, and one of `assignee_id` or `assignee_name`
+- **Required**: one of `chore_id` or `chore_name`, and one of `user_id` or `user_name`
 - **Purpose**: Set who has the current turn in a rotation chore.
 
 ### `choreops.reset_rotation`
@@ -208,7 +231,7 @@ data:
 action: choreops.approve_chore
 data:
   approver_name: "Mom"
-  assignee_name: "Alex"
+  user_name: "Alex"
   chore_name: "Wash Dishes"
   points_awarded: 6
 ```
@@ -219,7 +242,7 @@ data:
 action: choreops.approve_reward
 data:
   approver_name: "Dad"
-  assignee_name: "Sarah"
+  user_name: "Sarah"
   reward_name: "Movie Night"
   cost_override: 0
 ```
@@ -230,7 +253,7 @@ data:
 action: choreops.skip_chore_due_date
 data:
   chore_name: "Daily Reading"
-  assignee_name: "Sarah"
+  user_name: "Sarah"
   mark_as_missed: true
 ```
 
