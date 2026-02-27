@@ -22,6 +22,10 @@ Before installing ChoreOps, ensure you have:
 
 HACS provides automatic updates and easier management of custom integrations.
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ccpk1&repository=choreops&category=integration)
+
+Prefer to add it manually in HACS? Follow the steps below.
+
 1. **Ensure HACS is installed.** If you haven't yet installed HACS, follow the [HACS installation guide](https://hacs.xyz/docs/installation/manual).
 2. In Home Assistant, navigate to **HACS**.
 3. Click the three-dot menu in the top-right corner and select **"Custom repositories"**.
