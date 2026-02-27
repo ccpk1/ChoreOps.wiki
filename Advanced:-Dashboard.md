@@ -6,16 +6,14 @@
 
 ## Overview
 
-In the legacy KidsChores model, users often copied YAML templates manually (copy/paste/find/replace).
-
 In ChoreOps, dashboard generation is built into Options Flow. You can:
 
 - Generate dashboards from UI options
-- Choose profile/style and admin layout in the generator
+- Choose template IDs and admin layout in the generator
 - Update/rebuild without re-pasting full template files
 
 > [!NOTE]
-> Available profile/style choices are shown in the generator UI. This page avoids hardcoded profile lists so maintenance stays low when profiles change.
+> Available template choices are shown in the generator UI. This page avoids hardcoded lists so maintenance stays low when templates evolve.
 
 ---
 
@@ -29,7 +27,7 @@ Install required frontend cards from **HACS → Frontend**.
 - [Mini Graph Card](https://github.com/kalkih/mini-graph-card)
 
 > [!NOTE]
-> This is the single maintained prerequisite list for dashboard generation docs. Other dashboard pages should link here instead of duplicating card lists.
+> The generator validates dependencies from template metadata. Missing recommended cards warn; missing required cards open a confirmation step before continuing.
 
 ---
 
@@ -76,7 +74,7 @@ Use generated cards as reusable modules:
 
 - Copy a chore card from generated view A
 - Paste into a family overview, room-specific page, or parent dashboard
-- Keep entity references aligned with the target assignee/profile
+- Keep entity references aligned with the target assignee/template context
 
 ### 2) Split chores by label with minimal effort
 
@@ -112,14 +110,6 @@ Generator updates/rebuilds can overwrite generated dashboard content.
 
 ---
 
-## Legacy template knowledge still helps
-
-Many practical card-level tuning ideas from the legacy dashboard project are still relevant (especially around preference options and filters), because generated dashboards are still entity-driven and template-friendly.
-
-Use legacy docs as optional inspiration, while treating ChoreOps generator docs as the source of truth for current flows.
-
----
-
 ## Troubleshooting quick checks
 
 Before card-level dashboard troubleshooting, run the integration preflight checks first:
@@ -133,7 +123,7 @@ Before card-level dashboard troubleshooting, run the integration preflight check
 
 ### Card copied to another view shows no data
 
-- Verify assignee/profile entity references
+- Verify assignee/template entity references
 - Verify label/filter options match real data labels
 
 ### Custom sorting/filtering disappeared

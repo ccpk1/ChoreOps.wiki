@@ -12,7 +12,7 @@ The generator builds dashboards from ChoreOps entities and supports:
 - Update and rebuild flows without manual YAML setup
 
 > [!NOTE]
-> Available dashboard profiles/styles are shown directly in the generator UI. This page intentionally does not list profile names so docs stay current as profiles evolve.
+> Available dashboard templates are shown directly in the generator UI. This page intentionally does not list template IDs so docs stay current as templates evolve.
 
 ## Prerequisites
 
@@ -21,14 +21,17 @@ Install required frontend cards from **HACS → Frontend** before generating das
 The canonical dependency list (with repository links, including the required **Custom Button Card by RomRider**) is maintained in:
 [Advanced: Dashboard → Frontend prerequisites](Advanced%3A-Dashboard#frontend-prerequisites-canonical-list)
 
-If dependencies are missing, generation can still complete, but Lovelace cards may show frontend errors.
+If dependencies are missing:
+
+- missing recommended dependencies show a warning,
+- missing required dependencies open a confirmation step before continuing.
 
 ## Create a dashboard
 
 1. Open **Manage Dashboard**
 2. Select **Create Dashboard**
 3. Set a dashboard name
-4. Select profiles/assignees and admin layout options
+4. Select templates/assignees and admin layout options
 5. Select **Submit**
 
 Home Assistant adds the generated dashboard to the sidebar.
@@ -72,7 +75,7 @@ Before troubleshooting dashboard layout/render issues, first confirm core ChoreO
 ### Dashboard missing in sidebar
 
 - Check dashboard name/path conflicts
-- Ensure at least one assignee/profile is selected
+- Ensure at least one assignee/template is selected
 - Check Home Assistant logs for create/update errors
 
 ### Expected admin views missing

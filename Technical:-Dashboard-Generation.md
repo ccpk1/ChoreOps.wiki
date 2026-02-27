@@ -7,8 +7,6 @@
 
 This page is the technical contract for ChoreOps dashboard generation.
 
-Terminology exception note: wiki pages may intentionally retain legacy `KidsChores` references where they are used for migration/history context.
-
 Use it to:
 
 - Understand create/update/delete behavior
@@ -26,6 +24,32 @@ Dashboard generation is managed through ChoreOps Options Flow:
 - `Manage Dashboard` → `Delete Dashboard`
 
 The generator writes/updates Lovelace dashboard definitions via Home Assistant dashboard APIs.
+
+---
+
+## Technical update workflow (dashboard repo)
+
+Use this workflow for template/registry updates.
+
+1. Update canonical assets in `choreops-dashboards`:
+   - `dashboard_registry.json`
+   - `templates/`
+   - `translations/`
+   - `preferences/`
+2. In `choreops`, mirror assets into vendored runtime:
+   - `python utils/sync_dashboard_assets.py`
+3. Verify parity gate locally:
+   - `python utils/sync_dashboard_assets.py --check`
+4. Run integration validation gates before merge:
+   - `./utils/quick_lint.sh --fix`
+   - targeted dashboard tests
+
+Authoritative references:
+
+- [Dashboard template guide (repo)](https://github.com/ccpk1/choreops/blob/main/docs/DASHBOARD_TEMPLATE_GUIDE.md)
+- [Dashboard registry gap remediation plan (repo)](https://github.com/ccpk1/choreops/blob/main/docs/in-process/DASHBOARD_REGISTRY_GENERATION_SUP_GAP_REMEDIATION_PLAN.md)
+- [Dashboard registry architecture standards (repo)](https://github.com/ccpk1/choreops/blob/main/docs/in-process/DASHBOARD_REGISTRY_GENERATION_SUP_ARCH_STANDARDS.md)
+- [Dashboard repo README](https://github.com/ccpk1/ChoreOps-Dashboards/blob/main/README.md)
 
 ---
 
@@ -63,7 +87,10 @@ Generated dashboards rely on frontend cards documented in the canonical prerequi
 
 - [Advanced: Dashboard → Frontend prerequisites (canonical list)](Advanced%3A-Dashboard#frontend-prerequisites-canonical-list)
 
-If dependencies are missing, generation may succeed but Lovelace renders card errors.
+Dependency handling is template-driven:
+
+- missing recommended dependencies warn and allow continue,
+- missing required dependencies trigger a confirmation step before continuing.
 
 ---
 
@@ -144,9 +171,7 @@ Generator rework includes dedupe/idempotent handling for historical duplicate pa
 
 ## Implementation context
 
-For historical implementation detail of the granular generator rework, see:
-
-- [Dashboard generator granular rework completed](https://github.com/ccpk1/choreops/blob/main/docs/completed/legacy-kidschores/DASHBOARD_GENERATOR_GRANULAR_REWORK_COMPLETED.md)
+Implementation details are tracked in the in-repo dashboard initiative documents.
 
 ---
 
