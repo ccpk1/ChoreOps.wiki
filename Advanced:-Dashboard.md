@@ -27,7 +27,7 @@ Install required frontend cards from **HACS → Frontend**.
 - [Mini Graph Card](https://github.com/kalkih/mini-graph-card)
 
 > [!NOTE]
-> The generator validates dependencies from template metadata. Missing recommended cards warn; missing required cards open a confirmation step before continuing.
+> The generator validates dependencies from template metadata. Missing recommended cards warn; missing required cards require explicit acknowledgment to continue. In the review step, section headings remain plain and each missing card row is prefixed with `❌`.
 
 ---
 

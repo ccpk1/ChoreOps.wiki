@@ -16,15 +16,26 @@ The generator builds dashboards from ChoreOps entities and supports:
 
 ## Prerequisites
 
-Install required frontend cards from **HACS → Frontend** before generating dashboards.
+Before you generate a dashboard, install the required frontend cards in **HACS → Frontend**.
 
-The canonical dependency list (with repository links, including the required **Custom Button Card by RomRider**) is maintained in:
+The full, up-to-date list (with repository links, including the required **Custom Button Card by RomRider**) is here:
 [Advanced: Dashboard → Frontend prerequisites](Advanced%3A-Dashboard#frontend-prerequisites-canonical-list)
 
-If dependencies are missing:
+If some cards are missing:
 
-- missing recommended dependencies show a warning,
-- missing required dependencies open a confirmation step before continuing.
+- Missing recommended cards show a warning.
+- Missing required cards show a confirmation step before you continue.
+- Both dependency sections still show, and each missing card row starts with `❌`.
+
+## Release selection behavior
+
+In Step 1, use the **Dashboard Template Version** dropdown to choose where templates come from:
+
+- **Current installed**: Uses the templates already installed with your ChoreOps setup.
+- **Latest stable** or **Latest compatible (recommended)**: Checks the dashboard repository for newer templates that may include fixes or new features.
+- A specific version tag (if shown): Uses that exact release.
+
+Before building, ChoreOps prepares the selected templates. If an online version cannot be prepared, you are returned to Step 1 with a clear error so you can choose another option.
 
 ## Create a dashboard
 

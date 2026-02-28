@@ -25,6 +25,21 @@ Dashboard generation is managed through ChoreOps Options Flow:
 
 The generator writes/updates Lovelace dashboard definitions via Home Assistant dashboard APIs.
 
+## Release execution contract
+
+Dashboard release handling is flow-scoped and deterministic:
+
+1. Step 1 resolves release mode to one concrete `effective_release_ref`.
+2. Step 1 prepares release assets (registry, templates, translations, preferences).
+3. Prepared assets are applied to local vendored runtime dashboard paths.
+4. Step 3 executes with the prepared release context (no dynamic re-resolution).
+
+Mode behavior:
+
+- Explicit release tag: strict pin
+- Latest stable/latest compatible: resolve once, then pin
+- Current installed: use local registry `release_version`
+
 ---
 
 ## Technical update workflow (dashboard repo)
@@ -90,6 +105,7 @@ Generated dashboards rely on frontend cards documented in the canonical prerequi
 Dependency handling is template-driven:
 
 - missing recommended dependencies warn and allow continue,
+- each missing dependency row is prefixed with `❌`,
 - missing required dependencies trigger a confirmation step before continuing.
 
 ---
