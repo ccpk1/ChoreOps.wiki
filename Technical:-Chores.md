@@ -151,15 +151,53 @@ Chore state is determined by the interaction of **five configuration drivers**:
 
 **State Formula**: `State = f(CompletionCriteria, Frequency, ApprovalResetType, PendingClaimAction, OverdueHandling)`
 
-### Chore state source-of-truth matrix (Phase 5)
+### Chore State quick reference
 
-| Storage key                 | State                                                                                                        | Persisted? | Classification      | Notes                                                                                       |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------- | ------------------- | ------------------------------------------------------------------------------------------- |
-| `DATA_KID_CHORE_DATA_STATE` | `pending`, `claimed`, `approved`, `overdue`, `missed`                                                        | ✅ Yes     | Workflow checkpoint | Kid-level source-of-truth states written by manager transitions/boundaries                  |
-| `DATA_KID_CHORE_DATA_STATE` | `due`, `waiting`, `not_my_turn`, `completed_by_other`                                                        | ❌ No      | Derived/display     | Resolved at runtime via `resolve_kid_chore_state()` + `get_chore_status_context()`          |
-| `DATA_CHORE_STATE`          | `pending`, `claimed`, `approved`, `overdue`, `claimed_in_part`, `approved_in_part`, `independent`, `unknown` | ✅ Yes     | Aggregate snapshot  | Derived from per-kid persisted states in `_update_global_state()` and stored for fast reads |
+Use this as the practical interpretation of chore status in dashboards and sensors.
 
-**Guardrail**: Manager write paths must normalize non-persisted kid-level states to `pending` before storage write. Display-only states must be emitted only in runtime status context/sensor views.
+#### Per-user status (what each assignee sees)
+
+These states are assignee-specific and can differ between users for the same chore:
+
+- `pending`
+- `due`
+- `waiting`
+- `claimed`
+- `overdue`
+- `missed`
+- `not_my_turn`
+- `completed`
+- `completed_by_other`
+
+Notes:
+
+- `completed` is the display state for approved work in the current period.
+- `completed_by_other` is a blocker display state for non-actor assignees in first-claimer modes.
+
+#### Global status (shared/global chore summary)
+
+These states summarize the chore across all assigned users:
+
+- `pending`
+- `due`
+- `waiting`
+- `claimed`
+- `completed`
+- `completed_in_part`
+- `overdue`
+- `missed`
+- `independent`
+- `claimed_in_part`
+
+Important mapping rule:
+
+- Persisted partial state `approved_in_part` is published as global UI state `completed_in_part`.
+
+How to reason about mismatches:
+
+- Stored workflow state tracks checkpoints (`approved`, `approved_in_part`).
+- Display state is user-facing projection (`completed`, `completed_in_part`).
+- This means stored and displayed labels can intentionally differ while still representing the same lifecycle outcome.
 
 ### Processing Boundaries
 
