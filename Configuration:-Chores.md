@@ -31,6 +31,11 @@ The Add/Edit Chore form is organized into three sections.
 - Assigned Users
 - Completion Criteria
 
+#### Points default source
+
+- If you do not enter a custom points value, ChoreOps uses **Default Points per Chore** from [Configuration: Points](Configuration%3A-Points).
+- The value must be a whole number greater than `0`.
+
 ### Schedule
 
 - Frequency

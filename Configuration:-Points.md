@@ -11,12 +11,19 @@ The points system is your household currency in ChoreOps. Users earn points from
 
 Path: **Settings** → **Devices & Services** → **ChoreOps** → **Configure** → **Manage Points**
 
-| Field            | Required | Default            | Purpose                                            |
-| ---------------- | -------- | ------------------ | -------------------------------------------------- |
-| **Points label** | ✅       | `Points`           | Display name such as `Stars`, `Coins`, or `Tokens` |
-| **Points icon**  | Optional | `mdi:star-outline` | Icon used in dashboard cards and entities          |
+| Field                          | Required | Default            | Purpose                                            |
+| ------------------------------ | -------- | ------------------ | -------------------------------------------------- |
+| **Points label**               | ✅       | `Points`           | Display name such as `Stars`, `Coins`, or `Tokens` |
+| **Points icon**                | Optional | `mdi:star-outline` | Icon used in dashboard cards and entities          |
+| **Default points per chore**   | ✅       | `5`                | Starting points value for new chores               |
 
 Changing these values updates display text/icon only. User balances and history are preserved.
+
+### Default points per chore behavior
+
+- Applies to new chores when you do not set a custom chore points value
+- Existing chores keep their stored points value until edited
+- Value must be a whole number greater than `0`
 
 ### Manual adjustment values
 
