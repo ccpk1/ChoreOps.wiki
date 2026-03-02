@@ -12,6 +12,10 @@ This guide covers role-based user setup in ChoreOps. Use it to create user profi
 3. Select **Manage User**
 4. Choose **Add**, **Edit**, or **Delete**
 
+> [!TIP]
+> **Best Practice**: Create **Assignee Users** (the ones doing chores) _before_ creating **Approver Users** (Parents).
+> When creating an Approver, you can select which Assignees they are responsible for. If the Assignees don't exist yet, you'll have to edit the Approver later to add them.
+
 ---
 
 ## User form sections

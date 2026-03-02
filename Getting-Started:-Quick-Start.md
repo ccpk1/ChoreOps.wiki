@@ -16,6 +16,10 @@ Walk through creating your first assignee user, approver user, and chore to unde
 
 ## What You'll Do
 
+> [!TIP]
+> **Order Matters**: Always create your **Assignee Users** (Kids) *first*, then create your **Approver Users** (Parents).
+> This allows you to immediately select which assignees the approver is responsible for during the creation process. If you create the approver first, you'll have to go back and edit them later to add the association.
+
 By the end of this guide, you'll have:
 
 - ✅ Created your first assignee user
