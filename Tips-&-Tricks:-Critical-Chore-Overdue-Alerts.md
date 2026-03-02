@@ -71,10 +71,10 @@ template:
   - binary_sensor:
       - name: "Cat Fed Chore Alert Active"
         state: >
-          {{ is_state('sensor.kc_kidname1_chore_status_feed_cat_am', 'overdue') or is_state('sensor.kc_kidname2_chore_status_feed_cat_pm', 'overdue') }}
+          {{ is_state('sensor.sarah_chore_status_feed_cat_am', 'overdue') or is_state('sensor.jack_chore_status_feed_cat_pm', 'overdue') }}
       - name: "Cat Litter Cleaned Chore Alert Active"
         state: >
-          {{ is_state('sensor.kc_kidname1_chore_status_clean_litter_pm', 'overdue') or is_state('sensor.kc_kidname2_chore_status_clean_litter_am', 'overdue') }}
+          {{ is_state('sensor.jack_chore_status_clean_litter_pm', 'overdue') or is_state('sensor.sarah_chore_status_clean_litter_am', 'overdue') }}
       - name: "Cat Chore Alert Active"
         state: >
           {{
@@ -95,10 +95,10 @@ alert:
     title: "Warning - Cat Chores Not Completed"
     message: >
       {% set chore_sensors = {
-        'sensor.kc_kidname1_chore_status_feed_cat_am': 'Kidname1 needs to feed the cat.',
-        'sensor.kc_kidname2_chore_status_feed_cat_pm': 'Kidname2 needs to feed the cat.',
-        'sensor.kc_kidname2_chore_status_clean_litter_am': 'Kidname2 needs to clean the litter box.',
-        'sensor.kc_kidname1_chore_status_clean_litter_pm': 'Kidname1 needs to clean the litter box.'
+        'sensor.sarah_chore_status_feed_cat_am': 'Sarah needs to feed the cat.',
+        'sensor.jack_chore_status_feed_cat_pm': 'Jack needs to feed the cat.',
+        'sensor.sarah_chore_status_clean_litter_am': 'Sarah needs to clean the litter box.',
+        'sensor.jack_chore_status_clean_litter_pm': 'Jack needs to clean the litter box.'
       } %}
 
       {% set ns = namespace(overdue_messages=[]) %}
@@ -115,17 +115,17 @@ alert:
       {% endif %}
     done_message: "Willow is feeling loved again as of {{ as_timestamp(states.binary_sensor.cat_chore_alert_active.last_changed) | timestamp_custom('%A %I:%M%p (%d-%b-%Y)') }}"
     notifiers:
-      - KIDS_Warning
+      - ASSIGNEE_Warning
 ```
 
 Example notify group to be place in configuration.yaml
 
 ```
 notify:
-  - name: KIDS_Warning
+  - name: ASSIGNEE_Warning
     platform: group
     services:
-      - service: mobile_app_kidname1_phone
-      - service: mobile_app_kidname2_phone
+      - service: mobile_app_phone_1
+      - service: mobile_app_phone_2
 
 ```

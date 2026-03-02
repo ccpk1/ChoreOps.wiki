@@ -92,14 +92,14 @@ Represents badge metadata/configuration and aggregate earned count.
 - `associated_achievement`
 - `associated_challenge`
 
-### Legacy attribute keys still present
+### Assignment attribute keys
 
-Some assignment/earned list keys still use legacy names in runtime attributes:
+The integration exposes the following attribution keys in the badge sensor attributes:
 
-- `kids_assigned`
-- `kids_earned`
+- `assigned_user_ids` (List of user UUIDs assigned to this badge)
+- `earned_by` (List of user UUIDs who have earned this badge)
 
-Treat these as literal schema keys until integration internals are renamed.
+These keys are used for dashboard filtering and assignment tracking.
 
 ---
 

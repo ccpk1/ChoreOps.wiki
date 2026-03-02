@@ -135,11 +135,23 @@ Think in three lanes:
 
 Controls when the approval boundary fires:
 
-- Once per day
-- Multiple times per day
+- At Midnight Once per day
+- At Midnight Multiple times per day
 - At due date (single or multi)
 - Upon completion
 - Manual reset only
+
+> [!NOTE]
+> Midnight approval reset types (`at_midnight_once`, `at_midnight_multi`) are due-boundary gated.
+> At midnight, a chore is eligible for reset only when:
+>
+> - the chore has no due date, or
+> - the current time is at/after the due boundary.
+>
+> If the due time is later that same day, a just-after-midnight scan can skip the reset and keep the chore approved.
+
+> [!TIP]
+> No due date means midnight reset remains eligible for `at_midnight_*` behavior.
 
 In plain terms: after a chore is approved, this setting controls when it becomes pending/claimable again.
 

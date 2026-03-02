@@ -25,6 +25,11 @@ Migration is designed to be non-destructive for legacy files:
 > [!WARNING]
 > Side-by-side operation is useful during transition, but avoid long-term dual operation unless you understand the implications of maintaining two independent data stores.
 
+### Challenges migrated to periodic badges
+
+> [!NOTE]
+> During migration, existing Challenge records are converted to equivalent Periodic Badge tracking to preserve intent and progress behavior where possible. They will be returning in a future release completely reimagined from their original implementation in KidsChores
+
 ---
 
 ## How to migrate

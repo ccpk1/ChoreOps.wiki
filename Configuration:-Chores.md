@@ -28,7 +28,7 @@ The Add/Edit Chore form is organized into three sections.
 - Description
 - Icon
 - Points
-- Assigned Users (assignees)
+- Assigned Users
 - Completion Criteria
 
 ### Schedule
@@ -160,6 +160,19 @@ Defines when approval boundaries occur:
 - At due date (single or multi)
 - Upon completion (resets approval state immediately after completion; then reschedules using the chore's normal recurrence rules based on due-date/schedule logic)
 - Manual
+
+> [!NOTE]
+> Midnight reset types (`at_midnight_once`, `at_midnight_multi`) are **due-boundary gated**.
+> The midnight boundary only resets approved chores when the due boundary has started:
+>
+> - chore has **no due date**, or
+> - current time is **at/after** due date.
+>
+> Example: if due time is 8:00 PM, a 12:05 AM midnight pass will not reset that chore yet.
+> It remains approved until a later midnight cycle after that due boundary has been reached.
+
+> [!TIP]
+> If a chore has no due date, midnight reset types are still eligible and will reset at midnight.
 
 > [!TIP]
 > `Upon completion` controls **when approval reset happens**. It does **not** switch recurrence to completion-time math. For recurrence that uses completion timestamp instead of due-date scheduling, use **Custom from completion** in [Chore Advanced Features](Advanced%3A-Chores).

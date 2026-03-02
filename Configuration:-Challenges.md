@@ -1,3 +1,6 @@
+> [!WARNING]
+> Challenges will be made available in future update.
+
 **Prerequisites**: [Configuration: Users](Configuration%3A-Users), [Configuration: Chores](Configuration%3A-Chores), [Configuration: Points](Configuration%3A-Points)
 **Scope**: Configure time-bound assignee or group goals
 
@@ -18,7 +21,10 @@ Use challenges when you want:
 
 ---
 
-## Create a challenge
+## Legacy configuration reference
+
+> [!NOTE]
+> Challenges are currently unavailable for new setup in this release. The steps below are retained as legacy reference for existing installs and migration context.
 
 1. Go to **Settings** → **Devices & Services** → **ChoreOps** → **Configure**
 2. Select **Manage Challenge**

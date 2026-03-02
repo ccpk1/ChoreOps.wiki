@@ -14,7 +14,7 @@ When enabled, Kiosk Mode allows specific assignee-facing dashboard actions witho
 - ✅ Assignee reward **redeem/request** button can be used from shared dashboard sessions
 - ✅ Assignee chore **disapprove** can act as **undo** from an anonymous kiosk session when the chore is currently claimed
 - ❌ Assignee reward **disapprove** still requires assignee identity match (or approver authorization path)
-- ❌ Approve/disapprove authorization for parent/admin actions is unchanged
+- ❌ Approve/disapprove authorization for approver/admin actions is unchanged
 - ❌ Service-level authorization is unchanged
 
 ### Where to enable it
@@ -36,13 +36,13 @@ If you prefer not to use Kiosk Mode, you can still use the older shared-account 
 
 ### How it works
 
-- Create one HA account used by kids on the shared device
-- Link that account in kid configuration where needed
+- Create one HA account used by assignees on the shared device
+- Link that account in user configuration where needed
 
 ### Trade-offs
 
 - Works for basic claim flows
-- Can be harder to manage cleanly for multi-kid households
+- Can be harder to manage cleanly for multi-user households
 - Also increases risk of sibling claims when all buttons are visible
 
 ---
@@ -51,7 +51,7 @@ If you prefer not to use Kiosk Mode, you can still use the older shared-account 
 
 Regardless of Kiosk Mode:
 
-- ✅ Parent/Admin users can approve and disapprove chores/rewards
+- ✅ Approver/Admin users can approve and disapprove chores/rewards
 - ⚠️ Assignees can disapprove their own claimed items as undo
 - ⚠️ With Kiosk Mode enabled, anonymous chore disapprove can trigger assignee undo for that button target
 - ❌ Assignees cannot approve their own or sibling items
@@ -64,30 +64,30 @@ Regardless of Kiosk Mode:
 
 - Use Kiosk Mode
 - Restrict dashboard to assignee claim/redeem/undo cards only
-- Keep approver/admin cards on parent-only dashboards/devices
+- Keep approver/admin cards on approver-only dashboards/devices
 
 **Mixed personal devices + one family tablet:**
 
-- Keep normal kid-user linking for personal devices
+- Keep normal user-linking for personal devices
 - Enable Kiosk Mode for convenience on the family tablet
-- Preserve parent-only access for approvals/services
+- Preserve approver-only access for approvals/services
 
 ---
 
 ### 🔍 Quick Comparison
 
-| Approach            | Setup effort | Shared-device usability | Security control                     |
-| ------------------- | ------------ | ----------------------- | ------------------------------------ |
-| **Kiosk Mode**      | Low          | High                    | Medium (device trust required)       |
-| **Shared Kid User** | Medium       | Medium                  | Medium (account visibility required) |
+| Approach        | Setup effort | Shared-device usability | Security control                     |
+| --------------- | ------------ | ----------------------- | ------------------------------------ |
+| **Kiosk Mode**  | Low          | High                    | Medium (device trust required)       |
+| **Shared User** | Medium       | Medium                  | Medium (account visibility required) |
 
 ---
 
 ## Best Practices
 
-- Use Kiosk Mode only on physically trusted family devices
+- Use Kiosk Mode only on physically trusted devices
 - Limit what shared dashboards can display and control
-- Keep parent/service access on separate accounts and views
-- Prefer unique kid accounts when practical
+- Keep approver/service access on separate accounts and views
+- Prefer unique user accounts when practical
 
 For legacy behavior notes, see [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29).

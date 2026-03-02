@@ -35,7 +35,7 @@ triggers: [] # Define your own trigger, such as running daily or weekly
 conditions: []
 actions:
   - target:
-      entity_id: calendar.parent_name # CHANGE: Set to your calendar entity
+      entity_id: calendar.family # CHANGE: Set to your calendar entity
     data:
       start_date_time: "{{ now().isoformat() }}"
       end_date_time: "{{ (now() + timedelta(days=21)).isoformat() }}" # CHANGE: Adjust lookahead period if needed

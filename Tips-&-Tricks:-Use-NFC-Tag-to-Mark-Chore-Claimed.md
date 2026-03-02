@@ -1,6 +1,6 @@
 **Note:** This is **NOT** a built-in feature of ChoreOps but rather a **manual configuration** that has been tested and confirmed to work with the system.
 
-Using NFC tags, kids can **quickly mark chores as claimed** in the ChoreOps system without opening the dashboard. They do need a device that can read NFC tags and has the Home Assistant Companion App installed. This can be useful for **recurring tasks like feeding pets or cleaning up**.
+Using NFC tags, assignees can **quickly mark chores as claimed** in the ChoreOps system without opening the dashboard. They do need a device that can read NFC tags and has the Home Assistant Companion App installed. This can be useful for **recurring tasks like feeding pets or cleaning up**.
 
 ---
 
@@ -29,10 +29,10 @@ template:
       - name: NFC Last Scan By
         state: >
           {% set user_map = {
-            "9999999953eb45019c0f3e0811111111": "Kidname1",
-            "9999999953eb45019c0f3e0822222222": "Kidname2",
-            "9999999953eb45019c0f3e0833333333": "Parent1",
-            "9999999953eb45019c0f3e0844444444": "Parent2"
+            "9999999953eb45019c0f3e0811111111": "Sarah",
+            "9999999953eb45019c0f3e0822222222": "Jack",
+            "9999999953eb45019c0f3e0833333333": "Mom",
+            "9999999953eb45019c0f3e0844444444": "Dad"
           } %}
           {% set user_id = trigger.event.context.user_id %}
           {{ user_map.get(user_id, 'unknown') }}

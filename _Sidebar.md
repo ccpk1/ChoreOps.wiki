@@ -58,6 +58,7 @@
 - [Configuration Detail](Technical%3A-Configuration)
 - [Dashboard Generation](Technical%3A-Dashboard-Generation)
 - [Notifications](Technical%3A-Notifications)
+- [Weekly Activity Reports](Technical%3A-Weekly-Activity-Reports)
 
 **👩‍🔧 Troubleshooting**
 

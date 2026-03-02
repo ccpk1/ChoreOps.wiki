@@ -206,7 +206,7 @@ Chore state changes occur at two distinct boundaries:
 #### 1. User Action Boundary (Synchronous, Locked)
 
 - **Triggers**: claim, approve, disapprove, undo actions
-- **Protection**: asyncio.Lock per (kid_id, chore_id) prevents race conditions
+- **Protection**: asyncio.Lock per (assignee_id, chore_id) prevents race conditions
 - **Processing**: Immediate state transition via ChoreEngine
 - **Location**: `chore_manager.py` `_claim_chore_locked()`, `_approve_chore_locked()`, etc.
 
@@ -221,7 +221,7 @@ Chore state changes occur at two distinct boundaries:
 
 **Invariant 1: Single State Per Tick**
 
-- Each (kid_id, chore_id) pair modified at most once per pipeline run
+- Each (assignee_id, chore_id) pair modified at most once per pipeline run
 - Enforced by: Set-based exclusion (Phase 1) + debug tracking (Phase 4)
 - Debug flag: `const.DEBUG_PIPELINE_GUARDS`
 

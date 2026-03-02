@@ -32,6 +32,7 @@
 **Integrate with Home Assistant**: Services, examples, and workflows.
 
 - [Services Reference](Services%3A-Reference) - Complete service documentation
+- [Weekly Activity Reports](Technical%3A-Weekly-Activity-Reports) - Generate 7-day summaries and automate email delivery
 
 ## 💡 Tips & Tricks
 

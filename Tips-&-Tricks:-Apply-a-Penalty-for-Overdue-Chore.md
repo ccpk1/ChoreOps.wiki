@@ -16,6 +16,6 @@ Want to enforce responsibility when a chore isn't completed on time? **Set up an
 📝 **Step 3:** Specify the **penalty name** (must match a penalty already set in your configuration).
 
 💡 **Why This is Useful?**
-✅ Encourages kids to complete chores on time.
+✅ Encourages users to complete chores on time.
 ✅ Fully automated—no need to manually apply penalties.
 ✅ Works seamlessly with existing chore tracking in Home Assistant.
