@@ -4,7 +4,7 @@
 
 ## Service Overview
 
-ChoreOps currently provides **24 service actions** in the `choreops` domain.
+ChoreOps currently provides **25 service actions** in the `choreops` domain.
 
 > [!NOTE]
 > **Role field names are part of the API contract**:
@@ -88,6 +88,28 @@ data:
 
 - **Required**: `approver_name`, `user_name`, `bonus_name`
 - **Purpose**: Apply a configured bonus.
+
+### `choreops.manual_adjust_points`
+
+- **Required**: `amount`, `reason`, and one of `user_id` or `user_name`
+- **Optional**: `approver_name`
+- **Purpose**: Apply a signed manual points adjustment and record the reason in ledger history.
+
+Rules:
+
+- `amount` must be a signed whole number and cannot be `0`
+- positive amount adds points
+- negative amount deducts points
+- `reason` is stored as ledger `item_name`
+
+```yaml
+action: choreops.manual_adjust_points
+data:
+  config_entry_id: "0123456789abcdef0123456789abcdef"
+  user_name: "Sarah"
+  amount: -10
+  reason: "Missed check-in"
+```
 
 ### `choreops.generate_activity_report`
 
@@ -245,6 +267,16 @@ data:
   user_name: "Sarah"
   reward_name: "Movie Night"
   cost_override: 0
+```
+
+### Manual points adjustment
+
+```yaml
+action: choreops.manual_adjust_points
+data:
+  user_id: "018f1c2a-1234-4f8a-9b6d-123456789abc"
+  amount: 15
+  reason: "Proactive help"
 ```
 
 ### Skip recurring chore due date
