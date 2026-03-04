@@ -56,6 +56,17 @@ Example timeline for a chore due at `5:00 PM` with common defaults:
 - `4:30 PM` → Chore Reminder
 - `5:00 PM` → Chore Overdue (if still incomplete)
 
+### Rotation overdue with steal available
+
+When a Chore uses **rotation** and overdue handling is set to **allow steal**:
+
+- The current turn holder still receives a normal overdue message
+- Other assignees can receive a special overdue message that clearly says the Chore is available to steal
+- Approver overdue messaging and action buttons stay the same
+
+> [!NOTE]
+> This special message is only used for overdue rotation chores with steal enabled.
+
 ---
 
 ## Action buttons
@@ -150,4 +161,4 @@ To receive actionable notifications:
 
 ---
 
-**Last Updated**: February 2026 (role-based user model)
+**Last Updated**: March 2026 (overdue steal-available messaging)

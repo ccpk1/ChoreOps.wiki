@@ -97,6 +97,30 @@ When an assignee has **multiple pending chores** waiting for approval, the integ
 
 **Why This Matters**: Approvers with multiple assignees/chores see consolidated status updates instead of a growing list of individual notifications.
 
+### Overdue routing contract (rotation + allow steal)
+
+Overdue notification routing is payload-driven to keep manager boundaries clean and avoid duplicate attempts.
+
+**Emit contract (ChoreManager)**:
+
+- Emits one overdue event per assignee target
+- Includes `user_id` as the single notification target
+- Includes `overdue_message_type` with values:
+  - `default`
+  - `steal_available`
+
+**Consume contract (NotificationManager)**:
+
+- Sends overdue notifications only to payload `user_id` (no rotation fan-out)
+- Selects assignee overdue message key strictly from `overdue_message_type`
+- Falls back to the default overdue assignee message when the field is missing or unknown
+- Keeps approver overdue message/action behavior unchanged
+
+**Mode behavior**:
+
+- Rotation + allow-steal may emit `steal_available` for non-turn assignees
+- Independent / Shared (All) / Shared (First) continue using `default`
+
 ---
 
 ## Translation System
@@ -172,4 +196,4 @@ For complete constant naming conventions and patterns, see **[DEVELOPMENT_STANDA
 
 ---
 
-**Last Updated**: February 2026 (v0.6.x)
+**Last Updated**: March 2026 (payload-driven overdue steal routing)
