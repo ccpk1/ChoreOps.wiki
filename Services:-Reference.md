@@ -4,7 +4,7 @@
 
 ## Service Overview
 
-ChoreOps currently provides **25 service actions** in the `choreops` domain.
+ChoreOps currently provides **26 service actions** in the `choreops` domain.
 
 > [!NOTE]
 > **Role field names are part of the API contract**:
@@ -178,6 +178,28 @@ data:
 
 - **Optional**: `user_name`, `badge_name`
 - **Purpose**: Remove badge awards globally or for one assignee.
+
+### `choreops.manage_ui_control`
+
+- **Required**: `ui_control_action`, and one of `user_id` or `user_name`
+- **Optional**: `key`, `value`
+- **Purpose**: Create, update, or remove a persisted per-user dashboard UI control value.
+
+Rules:
+
+- Valid actions are `create`, `update`, and `remove`
+- `key` uses slash-delimited paths such as `gamification/rewards/header_collapse`
+- `value` is used for `create` and `update`
+- A blank `key` is allowed only with `remove`, which clears all stored UI preferences for the targeted user
+
+```yaml
+action: choreops.manage_ui_control
+data:
+  user_name: "Sarah"
+  ui_control_action: "create"
+  key: "gamification/rewards/header_collapse"
+  value: true
+```
 
 ---
 
