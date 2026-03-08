@@ -1,10 +1,13 @@
 Use this page to choose the right badge model before configuring details.
 
+> [!NOTE]
+> ChoreOps may use more kid-friendly dashboard wording for badge families. In dashboards and examples, **Rank Badges** map to **Cumulative Badges**, and **Quest Badges** map to **Periodic Badges**. Home Assistant configuration screens still use the original setup terms.
+
 ---
 
 ## Badge models
 
-### Cumulative badges (ranks)
+### Cumulative badges (Rank badges)
 
 Best for long-term progression.
 
@@ -12,7 +15,7 @@ Best for long-term progression.
 - Supports multiplier-based progression boosts
 - Can include maintenance windows for ongoing rank health
 
-### Periodic and daily badges (missions)
+### Periodic and daily badges (Quest badges)
 
 Best for short-cycle habits and accountability.
 
@@ -54,8 +57,8 @@ Choose **Special/Linked** when:
 
 ### Pattern 1: Rank + mission stack
 
-- Use cumulative badges for long-term status
-- Use periodic badges for weekly habit pressure
+- Use cumulative badges for long-term status and rank identity
+- Use periodic badges for weekly habit pressure and quest loops
 
 ### Pattern 2: Strict accountability mission
 
@@ -88,12 +91,12 @@ Choose **Special/Linked** when:
 
 ## Related docs
 
-- [Configuration: Cumulative Badges](Configuration%3A-Badges-Cumulative)
-- [Configuration: Periodic Badges](Configuration%3A-Badges-Periodic)
-- [Advanced: Cumulative Badges](Advanced%3A-Badges-Cumulative)
-- [Advanced: Periodic Badges](Advanced%3A-Badges-Periodic)
+- [Configuration: Cumulative Badges (Rank badges)](Configuration%3A-Badges-Cumulative)
+- [Configuration: Periodic Badges (Quest badges)](Configuration%3A-Badges-Periodic)
+- [Advanced: Cumulative Badges (Rank badges)](Advanced%3A-Badges-Cumulative)
+- [Advanced: Periodic Badges (Quest badges)](Advanced%3A-Badges-Periodic)
 - [Technical: Badges](Technical%3A-Badges)
 
 ---
 
-**Last Updated**: February 2026 (moved from Advanced to Configuration)
+**Last Updated**: March 2026 (dashboard terminology bridge for Rank and Quest badge wording)

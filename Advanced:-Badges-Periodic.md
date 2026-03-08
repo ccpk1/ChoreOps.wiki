@@ -1,4 +1,4 @@
-This guide details the **Periodic Badge** engine (Daily, Weekly, Periodic). Unlike Ranks, these are parallel missions used to enforce habits ("Clean Room").
+This guide details the **Periodic Badge** engine (Daily, Weekly, Periodic). In kid-facing dashboard language, this same family may be shown as **Quest Badges** or **Quests**. Unlike Ranks, these are parallel missions used to enforce habits ("Clean Room").
 
 ## The Core Concept: The Scope
 
@@ -64,7 +64,7 @@ Quick compatibility guide:
 - **`shared_first`**: high trap risk
 - **`rotation_simple` / `rotation_smart`**: high trap risk unless turn cadence fits the badge window
 
-### 5. Special Occasions
+### 5. Special occasions
 
 Special Occasion badges are simply Periodic badges with a duration of exactly 24 hours.
 
@@ -75,10 +75,10 @@ Special Occasion badges are simply Periodic badges with a duration of exactly 24
 
 ## Related docs
 
-- [Configuration: Periodic Badges](Configuration%3A-Badges-Periodic)
+- [Configuration: Periodic Badges (Quest badges)](Configuration%3A-Badges-Periodic)
 - [Configuration: Badges overview](Configuration%3A-Badges-Overview)
 - [Technical: Badges](Technical%3A-Badges)
 
 ---
 
-**Last Updated**: February 2026 (terminology and boundary alignment)
+**Last Updated**: March 2026 (dashboard terminology bridge for Quest badge wording)

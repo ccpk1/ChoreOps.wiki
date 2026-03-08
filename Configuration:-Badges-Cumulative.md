@@ -1,6 +1,9 @@
 **Prerequisites**: [Configuration: Points](Configuration%3A-Points), user profiles with gamification enabled
 **Scope**: Set up long-term rank progression badges
 
+> [!NOTE]
+> In kid-facing dashboard wording, these may be presented as **Rank Badges** or simply **Ranks**. In Home Assistant configuration screens, the setup flow still uses **Cumulative Badge** terminology.
+
 ---
 
 ## Overview
@@ -14,7 +17,7 @@ Use them when you want:
 - Optional maintenance requirements to keep higher tiers active
 
 > [!TIP]
-> Cumulative badges are best for long-term motivation. Use periodic/daily badges for short-cycle missions.
+> Cumulative badges are best for long-term motivation. In dashboard language, think of them as **Rank Badges**. Use periodic/daily badges for short-cycle missions or **Quest Badges**.
 
 ---
 
@@ -125,11 +128,11 @@ Keep early tiers motivating, but leave enough spacing for meaningful progression
 
 ## Related docs
 
-- [Configuration: Periodic Badges](Configuration%3A-Badges-Periodic)
+- [Configuration: Periodic Badges (Quest badges)](Configuration%3A-Badges-Periodic)
 - [Configuration: Badges overview](Configuration%3A-Badges-Overview)
-- [Advanced: Cumulative Badges](Advanced%3A-Badges-Cumulative)
+- [Advanced: Cumulative Badges (Rank badges)](Advanced%3A-Badges-Cumulative)
 - [Technical: Badges](Technical%3A-Badges)
 
 ---
 
-**Last Updated**: February 2026 (config/technical boundary cleanup)
+**Last Updated**: March 2026 (dashboard terminology bridge for Rank badge wording)

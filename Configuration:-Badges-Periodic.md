@@ -1,6 +1,9 @@
 **Prerequisites**: [Configuration: Users](Configuration%3A-Users), [Configuration: Chores](Configuration%3A-Chores)
 **Scope**: Configure recurring mission-style badges
 
+> [!NOTE]
+> In kid-facing dashboard wording, these may be presented as **Quest Badges** or simply **Quests**. In Home Assistant configuration screens, the setup flow still uses **Periodic Badge** and **Daily Badge** terminology.
+
 ---
 
 ## Overview
@@ -17,7 +20,7 @@ Use them when you want:
 - Scope-limited tracking via selected chores
 
 > [!TIP]
-> Daily badges and special occasion badges are a special short-cycle variant of periodic behavior.
+> Daily badges and special occasion badges are a special short-cycle variant of periodic behavior. In dashboard language, this badge family works well as **Quest Badges**.
 
 ---
 
@@ -168,11 +171,11 @@ Daily badges use a simplified reset model and typically do not expose full sched
 
 ## Related docs
 
-- [Configuration: Cumulative Badges](Configuration%3A-Badges-Cumulative)
+- [Configuration: Cumulative Badges (Rank badges)](Configuration%3A-Badges-Cumulative)
 - [Configuration: Badges overview](Configuration%3A-Badges-Overview)
-- [Advanced: Periodic Badges](Advanced%3A-Badges-Periodic)
+- [Advanced: Periodic Badges (Quest badges)](Advanced%3A-Badges-Periodic)
 - [Technical: Badges](Technical%3A-Badges)
 
 ---
 
-**Last Updated**: February 2026 (config/technical boundary cleanup)
+**Last Updated**: March 2026 (dashboard terminology bridge for Quest badge wording)

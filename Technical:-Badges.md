@@ -1,5 +1,8 @@
 This page is the canonical reference for badge-related sensor contracts.
 
+> [!NOTE]
+> Dashboard surfaces may use kid-friendly labels such as **Ranks** for cumulative badge status and **Quests** for periodic badge progress. The runtime sensor contracts and configuration types still use **cumulative** and **periodic** terminology.
+
 ---
 
 ## Sensor families
@@ -106,7 +109,7 @@ These keys are used for dashboard filtering and assignment tracking.
 ## Dashboard consumption pattern
 
 - **Level/rank views** read badge status sensor fields.
-- **Mission/progress lists** read badge progress sensor fields.
+- **Quest/progress lists** read badge progress sensor fields.
 - **Catalog/admin views** read badge definition sensor fields.
 
 ---
@@ -122,11 +125,11 @@ These keys are used for dashboard filtering and assignment tracking.
 ## Related docs
 
 - [Configuration: Badges overview](Configuration%3A-Badges-Overview)
-- [Configuration: Cumulative Badges](Configuration%3A-Badges-Cumulative)
-- [Configuration: Periodic Badges](Configuration%3A-Badges-Periodic)
-- [Advanced: Cumulative Badges](Advanced%3A-Badges-Cumulative)
-- [Advanced: Periodic Badges](Advanced%3A-Badges-Periodic)
+- [Configuration: Cumulative Badges (Rank badges)](Configuration%3A-Badges-Cumulative)
+- [Configuration: Periodic Badges (Quest badges)](Configuration%3A-Badges-Periodic)
+- [Advanced: Cumulative Badges (Rank badges)](Advanced%3A-Badges-Cumulative)
+- [Advanced: Periodic Badges (Quest badges)](Advanced%3A-Badges-Periodic)
 
 ---
 
-**Last Updated**: February 2026 (sensor naming + terminology correction)
+**Last Updated**: March 2026 (dashboard terminology bridge for Rank and Quest badge wording)

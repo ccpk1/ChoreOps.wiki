@@ -1,4 +1,4 @@
-This guide details the logic behind **Cumulative Badges**. Unlike standard rewards, this system functions as an automated "RPG Leveling" engine. It manages status, applies global buffs (multipliers), and enforces activity requirements to prevent stagnation.
+This guide details the logic behind **Cumulative Badges**. In kid-facing dashboard language, this same family may be shown as **Rank Badges** or **Ranks**. Unlike standard rewards, this system functions as an automated "RPG Leveling" engine. It manages status, applies global buffs (multipliers), and enforces activity requirements to prevent stagnation.
 
 ## The Core Concept: The Ladder
 
@@ -45,7 +45,7 @@ The Grace Period is a safety buffer. It allows a profile to keep its Rank and Mu
   - **Buff Loss:** The multiplier is downgraded.
   - **Wipe:** `Cycle Points` are reset to 0. Points earned during the failed Grace period do not carry over.
 
-> ℹ️ **Strategy Tip: The Infinite Loot Loop**
+> ℹ️ **Strategy Tip: The Infinite loot loop**
 > Cumulative Badges re-trigger their awards (Rewards/Bonuses) **every time** a maintenance cycle completes successfully.
 >
 > - **Risk:** If you attach a high-value Reward (e.g., "$10 Cash") to a badge with a "Daily" maintenance cycle, the profile will earn $10 _every day_ it meets the maintenance goal.
@@ -55,10 +55,10 @@ The Grace Period is a safety buffer. It allows a profile to keep its Rank and Mu
 
 ## Related docs
 
-- [Configuration: Cumulative Badges](Configuration%3A-Badges-Cumulative)
+- [Configuration: Cumulative Badges (Rank badges)](Configuration%3A-Badges-Cumulative)
 - [Configuration: Badges overview](Configuration%3A-Badges-Overview)
 - [Technical: Badges](Technical%3A-Badges)
 
 ---
 
-**Last Updated**: February 2026 (terminology and boundary alignment)
+**Last Updated**: March 2026 (dashboard terminology bridge for Rank badge wording)
