@@ -14,13 +14,24 @@ Each notification is tagged with a unique identifier combining the config entry 
 
 **Multi-Instance Support**: The config entry ID is included as the first identifier to ensure notifications from different ChoreOps integrations don't interfere with each other. Each identifier is truncated to 8 characters to stay within mobile notification tag limits.
 
-| Notification Type   | Tag Pattern                                               | Example                                          |
-| ------------------- | --------------------------------------------------------- | ------------------------------------------------ |
-| **Chore Approval**  | `choreops-status-{entry_id}-{chore_id}-{assignee_id}`     | `choreops-status-abc12345-def67890-ghi01234`     |
-| **Reward Approval** | `choreops-rewards-{entry_id}-{reward_id}-{assignee_id}`   | `choreops-rewards-abc12345-xyz78901-ghi01234`    |
-| **Overdue Chores**  | `choreops-overdue-{entry_id}-{chore_id}-{assignee_id}`    | `choreops-overdue-abc12345-def67890-ghi01234`    |
-| **Due Soon Chores** | `choreops-due_window-{entry_id}-{chore_id}-{assignee_id}` | `choreops-due_window-abc12345-def67890-ghi01234` |
-| **System Alerts**   | `choreops-system-{entry_id}-{assignee_id}`                | `choreops-system-abc12345-ghi01234`              |
+| Notification Type             | Tag Pattern                                             | Example                                       |
+| ----------------------------- | ------------------------------------------------------- | --------------------------------------------- |
+| **Chore Approval**            | `choreops-status-{entry_id}-{chore_id}-{assignee_id}`   | `choreops-status-abc12345-def67890-ghi01234`  |
+| **Reward Approval**           | `choreops-rewards-{entry_id}-{reward_id}-{assignee_id}` | `choreops-rewards-abc12345-xyz78901-ghi01234` |
+| **Assignee Due State Family** | `choreops-status-{entry_id}-{chore_id}-{assignee_id}`   | `choreops-status-abc12345-def67890-ghi01234`  |
+| **System Alerts**             | `choreops-system-{entry_id}-{assignee_id}`              | `choreops-system-abc12345-ghi01234`           |
+
+The assignee due-state family covers:
+
+- due window
+- due reminder
+- overdue
+
+Those three states now share one canonical mobile identity per chore and assignee. The transport behavior is intentional:
+
+- **Replace**: a newer due-state notification is sent on the same canonical tag so it replaces the older one
+- **Clear**: when the due-state prompt is no longer valid, that canonical tag is explicitly cleared
+- **Compatibility clear**: legacy `due_window` and `overdue` tags are also cleared to remove stale notifications created by older builds
 
 ### Example: Multiple Chore Notifications
 
@@ -39,6 +50,8 @@ When approvers press "Remind in 30 min":
 - After 30 minutes, the reminder **replaces** only that specific chore's notification
 - Other chore notifications remain untouched
 
+For assignee due timing, this means a reminder replaces the earlier due-window prompt rather than stacking with it.
+
 ### Automatic Notification Clearing
 
 The integration automatically clears certain notifications from mobile devices to prevent stale action buttons and notification spam.
@@ -50,17 +63,18 @@ The integration automatically clears certain notifications from mobile devices t
 - **Example**: Assignee claims chore → Both approvers notified → Approver 1 approves via notification button → Notification cleared from both approver devices
 - **Why**: Prevents other approvers from seeing stale action buttons for already-processed claims
 
-**Claim/Approval Path** (Due Soon notifications):
+**Claim/Approval Path** (Assignee transient due-state notifications):
 
-- When an assignee **claims** a "Chore Due Soon" notification, it's automatically replaced by "Chore Claimed" sent to approvers
-- When a chore is **approved**, the "Chore Claimed" notification is cleared from all approver devices
+- When an assignee **claims** a due-window, reminder, or overdue notification, the assignee transient notification family is cleared from their device
+- When a chore is **approved**, the assignee transient family is cleared and the approver claim workflow notification is cleared from approver devices
 
 **Which Notifications Are Auto-Cleared**:
 
 - ✅ **Chore Claimed** - Cleared when any approver approves/disapproves (any path)
 - ✅ **Reward Claimed** - Cleared when any approver approves/disapproves (any path)
-- ✅ **Chore Overdue (Assignee)** - Cleared when assignee claims chore OR approver approves
-- ✅ **Chore Due Soon (Assignee)** - Cleared when assignee claims chore OR approver approves
+- ✅ **Chore Due Window (Assignee)** - Replaced by reminder or overdue; cleared when invalidated
+- ✅ **Chore Reminder (Assignee)** - Replaced by overdue; cleared when invalidated
+- ✅ **Chore Overdue (Assignee)** - Replaces earlier due-state prompts; cleared when invalidated
 - ✅ **Chore/Reward Reminder (30 min)** - Cleared when any approver approves/disapproves
 - ✅ **Chore Disapproved** - Auto-clears original approver claim notifications
 - ❌ **All other notifications** - Remain until dismissed by user
@@ -71,12 +85,12 @@ The notification system now provides **comprehensive auto-clearing for assignee 
 
 **Chore State Transitions**:
 
-- When an assignee **claims** an overdue chore → Overdue notification is cleared from their device
-- When an assignee **claims** a due-soon chore → Due-soon notification is cleared from their device
-- When an approver **approves** any chore → Both overdue AND due-soon notifications cleared from the assignee's device
+- When an assignee **claims** a chore → The canonical due-state family is cleared from their device
+- When an approver **approves** any chore → The canonical due-state family is cleared from the assignee's device
 - When an approver **disapproves** a chore → Assignee receives disapproval notification, approver claim notifications are cleared
+- When a chore is **reset or deleted** → Invalidated transient prompts are cleared from devices
 
-**Why This Matters**: Assignees no longer see stale "Chore Overdue" or "Claim Now" notifications after they've taken action. This prevents confusion and duplicate claims.
+**Why This Matters**: Assignees no longer see stale due-window, reminder, or overdue action prompts after the chore state changes. This prevents confusion and duplicate claims.
 
 ### Approval Aggregation (Chores Only)
 

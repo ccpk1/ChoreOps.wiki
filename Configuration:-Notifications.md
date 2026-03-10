@@ -21,7 +21,7 @@ You can control notifications at two levels:
 | Event             | Typical recipient   | Action buttons                                    | Auto-clear |
 | ----------------- | ------------------- | ------------------------------------------------- | ---------- |
 | Chore Claimed     | Approver            | Approve / Disapprove / Remind                     | Yes        |
-| Chore Approved    | Assignee            | No                                                | Yes        |
+| Chore Approved    | Assignee            | No                                                | No         |
 | Chore Disapproved | Assignee            | No                                                | Yes        |
 | Chore Now Due     | Assignee            | Claim                                             | Yes        |
 | Chore Reminder    | Assignee            | Claim                                             | Yes        |
@@ -50,11 +50,19 @@ Chore due timing uses separate notification moments:
 - **Chore Reminder**: sent before the due time
 - **Chore Overdue**: sent after the due time passes
 
+For one chore and one assignee, these three messages behave as one collapsing notification family:
+
+- **Chore Reminder** replaces **Chore Now Due**
+- **Chore Overdue** replaces either earlier transient message
+- only the latest valid transient state should remain on the device
+
 Example timeline for a chore due at `5:00 PM` with common defaults:
 
 - `4:00 PM` → Chore Now Due
 - `4:30 PM` → Chore Reminder
 - `5:00 PM` → Chore Overdue (if still incomplete)
+
+If the chore is claimed, approved, missed, reset, skipped, or deleted, stale transient due-state prompts are cleared so outdated action buttons do not remain on the device.
 
 ### Rotation overdue with steal available
 
@@ -149,6 +157,11 @@ To receive actionable notifications:
 
 - Confirm notification came from Companion App (not browser push)
 - Update Companion App to a recent version
+
+### Why did one due message replace another?
+
+- This is expected for chore due timing
+- Chore Now Due, Chore Reminder, and Chore Overdue are designed to collapse to the newest valid message for that chore
 
 ---
 
