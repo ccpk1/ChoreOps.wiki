@@ -1,6 +1,6 @@
 <p align="left">
 	<a href="Home">
-		<img src="https://raw.githubusercontent.com/ccpk1/choreops/main/branding/header_logo_trans.png" alt="ChoreOps" height="60" />
+		<img src="https://raw.githubusercontent.com/ccpk1/choreops/main/docs/assets/logo.png" alt="ChoreOps" height="60" />
 	</a>
 </p>
 
