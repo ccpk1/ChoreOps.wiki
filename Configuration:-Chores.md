@@ -126,12 +126,25 @@ Common options:
 
 Sets the due boundary used by reminder, due-window, overdue, and approval-boundary behavior.
 
+> [!IMPORTANT]
+> Only `None` and `Daily` can omit a due date in the supported scheduling contract.
+> `Weekly`, `Biweekly`, `Monthly`, `Custom interval`, `Custom from completion`, and `Daily Multi` should always have a due date.
+>
+> If you want a recurring chore that repeats but should never become late, keep a due date and set **Overdue Handling** to **Never overdue**.
+
+> [!NOTE]
+> Older installs may already contain recurring chores without due dates from earlier releases.
+> Those legacy chores can still load, but the recommended fix is to edit the chore and add a due date so recurrence and calendar behavior stay predictable.
+
 ### Applicable Days
 
 Optional day filter for when a Chore is active.
 
 - Leave blank to allow all days
 - Use day restrictions only when needed
+
+For no-due-date `Daily` chores, applicable days act as weekday gating.
+For recurrence types that require a due date, applicable days refine the dated schedule rather than replace the due date.
 
 ### Due Window and Claim Lock
 
