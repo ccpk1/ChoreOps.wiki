@@ -54,7 +54,7 @@ You are looking for that user's ChoreOps dashboard helper sensor.
 Use this setup block as your base pattern for one user:
 
 ```jinja
-{% set helper = 'sensor.kc_ava_dashboard_helper' %}
+{% set helper = 'sensor.ava_choreops_ui_dashboard_helper' %}
 {% set chores = state_attr(helper, 'chores') or [] %}
 {% set rewards = state_attr(helper, 'rewards') or [] %}
 {% set pending = state_attr(helper, 'pending_approvals') or {} %}
@@ -141,7 +141,7 @@ template:
   - sensor:
       - name: "Ava pending approvals count"
         state: >
-          {% set helper = 'sensor.kc_ava_dashboard_helper' %}
+          {% set helper = 'sensor.ava_choreops_ui_dashboard_helper' %}
           {% set chores = state_attr(helper, 'chores') or [] %}
           {% set rewards = state_attr(helper, 'rewards') or [] %}
           {% set pending = state_attr(helper, 'pending_approvals') or {} %}
@@ -239,9 +239,9 @@ If you prefer a more explicit template, or you want to control exactly which hel
 
 ```jinja
 {% set helpers = [
-  'sensor.kc_ava_dashboard_helper',
-  'sensor.kc_ben_dashboard_helper',
-  'sensor.kc_liam_dashboard_helper'
+  'sensor.ava_choreops_ui_dashboard_helper',
+  'sensor.ben_choreops_ui_dashboard_helper',
+  'sensor.liam_choreops_ui_dashboard_helper'
 ] %}
 {% set ns = namespace(
   chores=[],
@@ -269,9 +269,9 @@ template:
       - name: "Household pending approvals count"
         state: >
           {% set helpers = [
-            'sensor.kc_ava_dashboard_helper',
-            'sensor.kc_ben_dashboard_helper',
-            'sensor.kc_liam_dashboard_helper'
+            'sensor.ava_choreops_ui_dashboard_helper',
+            'sensor.ben_choreops_ui_dashboard_helper',
+            'sensor.liam_choreops_ui_dashboard_helper'
           ] %}
           {% set ns = namespace(pending_chores=[], pending_rewards=[]) %}
 
