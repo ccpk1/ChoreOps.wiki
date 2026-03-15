@@ -162,13 +162,13 @@ This file contains all stored information, including **chore statuses, assignmen
 
 ## **6️⃣ Check for Common Causes of Errors**
 
-| **Issue**                         | **Potential Causes & Fixes**                                                                    |
-| --------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **Dashboard UI not updating**     | Try a **hard refresh** (`Ctrl + Shift + R`). If using the **HA app**, force close and reopen.   |
+| **Issue**                                      | **Potential Causes & Fixes**                                                                       |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Dashboard UI not updating**                  | Try a **hard refresh** (`Ctrl + Shift + R`). If using the **HA app**, force close and reopen.      |
 | **Dashboard cards fail or render incorrectly** | Update frontend dependencies such as **button-card** in HACS, then reload the page and test again. |
-| **Chores not marking as overdue** | Ensure **valid due dates** are set and chores apply to the correct days.                        |
-| **`str` or other errors in logs** | Check for **challenges missing start/end dates**—this is a known cause of system-wide failures. |
-| **Incorrect point balances**      | Verify the **relevant sensors and attributes** in Developer Tools.                              |
+| **Chores not marking as overdue**              | Ensure **valid due dates** are set and chores apply to the correct days.                           |
+| **`str` or other errors in logs**              | Check for **challenges missing start/end dates**—this is a known cause of system-wide failures.    |
+| **Incorrect point balances**                   | Verify the **relevant sensors and attributes** in Developer Tools.                                 |
 
 ---
 
