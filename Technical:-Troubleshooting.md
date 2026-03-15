@@ -34,6 +34,12 @@ Before diving into troubleshooting, **review existing resources** to see if your
 - The dashboard generator and templates are part of the main ChoreOps repository.
 - Updating ChoreOps updates both integration behavior and dashboard template logic.
 
+🔹 **Dashboard Dependency Update:**
+
+- If the issue affects dashboards, generated views, or custom cards, update dashboard dependencies such as **button-card** to the newest available version as well.
+- In HACS, review **Frontend** and update any ChoreOps-related dashboard dependencies before continuing.
+- After updating frontend dependencies, reload the browser tab or do a hard refresh so the new card assets are actually loaded.
+
 If you're running an outdated version, **update first** and see if your issue is resolved before proceeding.
 
 ---
@@ -159,6 +165,7 @@ This file contains all stored information, including **chore statuses, assignmen
 | **Issue**                         | **Potential Causes & Fixes**                                                                    |
 | --------------------------------- | ----------------------------------------------------------------------------------------------- |
 | **Dashboard UI not updating**     | Try a **hard refresh** (`Ctrl + Shift + R`). If using the **HA app**, force close and reopen.   |
+| **Dashboard cards fail or render incorrectly** | Update frontend dependencies such as **button-card** in HACS, then reload the page and test again. |
 | **Chores not marking as overdue** | Ensure **valid due dates** are set and chores apply to the correct days.                        |
 | **`str` or other errors in logs** | Check for **challenges missing start/end dates**—this is a known cause of system-wide failures. |
 | **Incorrect point balances**      | Verify the **relevant sensors and attributes** in Developer Tools.                              |
