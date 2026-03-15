@@ -36,6 +36,7 @@
 
 ## 💡 Tips & Tricks
 
+- [Template Cookbook for Chores, Rewards, and Approvals](Tips-&-Tricks%3A-Template-Cookbook-for-Chores,-Rewards,-and-Approvals)
 - [Configure Automatic Approval of Chores](Tips-&-Tricks%3A-Configure-Automatic-Approval-of-Chores) - Approval automation patterns
 - [Use Calendar Events to Set Chore Due Dates](Tips-&-Tricks%3A-Use-Calendar-Events-to-Set-Chore-Due-Dates) - Calendar-triggered scheduling tactics
 - [Use NFC Tags to Mark Chores Claimed](Tips-&-Tricks%3A-Use-NFC-Tag-to-Mark-Chore-Claimed) - Fast claim flow patterns
