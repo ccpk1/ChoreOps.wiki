@@ -1,4 +1,11 @@
-This guide explains modern access-control patterns for **ChoreOps v0.5.x+**, including **Kiosk Mode** for shared devices.
+This guide explains modern access-control patterns for **ChoreOps v1.0.x+**, including **Kiosk Mode** for shared devices.
+
+---
+
+> [!WARNING]
+> ChoreOps does enforce access control. If users are not linked to matching Home Assistant users, and Kiosk Mode is not enabled for shared-device assignee actions, you should expect authorization issues.
+>
+> This matters most on shared devices such as wall tablets, where multiple people may be using the same Home Assistant session.
 
 ---
 
@@ -28,8 +35,6 @@ When enabled, Kiosk Mode allows specific assignee-facing dashboard actions witho
 - If sibling buttons are visible, sibling claims (and chore-undo presses) are possible
 - Keep approver/admin dashboards and services separated from shared assignee devices
 
----
-
 ## 🔁 Alternative Approach: Shared Assignee User (Secondary)
 
 If you prefer not to use Kiosk Mode, you can still use the older shared-account pattern.
@@ -44,8 +49,6 @@ If you prefer not to use Kiosk Mode, you can still use the older shared-account 
 - Works for basic claim flows
 - Can be harder to manage cleanly for multi-user households
 - Also increases risk of sibling claims when all buttons are visible
-
----
 
 ## 🚦 Approval rules
 
@@ -89,5 +92,23 @@ Regardless of Kiosk Mode:
 - Limit what shared dashboards can display and control
 - Keep approver/service access on separate accounts and views
 - Prefer unique user accounts when practical
+
+---
+
+## Basic troubleshooting
+
+If claim, redeem, or authorization errors appear in the Home Assistant UI:
+
+1. Confirm the ChoreOps user is linked to the correct Home Assistant user for personal-device use.
+2. If the dashboard is on a shared device like a wall tablet, enable Kiosk Mode for assignee claim and redeem convenience.
+3. If Kiosk Mode is intentionally off on a shared device, expect assignee authorization problems unless the active Home Assistant session matches the linked user.
+4. Verify the action matches the role. Kiosk Mode helps with assignee actions on shared devices, but it does not grant approver or admin permissions.
+5. If the issue still does not make sense, review [Getting Started: Quick Start](Getting-Started%3A-Quick-Start), [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29), and [Technical: Troubleshooting](Technical%3A-Troubleshooting).
+
+## Which document should I read next?
+
+- Need the minimum setup path: [Getting Started: Quick Start](Getting-Started%3A-Quick-Start)
+- Need fast troubleshooting for common access problems: [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29)
+- Need the broader technical troubleshooting flow: [Technical: Troubleshooting](Technical%3A-Troubleshooting)
 
 For legacy behavior notes, see [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29).

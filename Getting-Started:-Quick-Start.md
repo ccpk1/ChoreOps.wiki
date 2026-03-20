@@ -12,12 +12,20 @@ Walk through creating your first assignee user, approver user, and chore to unde
 >
 > For complete permission rules and kiosk details, see [Advanced: Access Control](Advanced%3A-Access-Control).
 
+> [!WARNING]
+> **Before you test claim or redeem buttons, decide how the dashboard will be used:**
+>
+> - If each person uses their own Home Assistant account, link that ChoreOps user to the matching **Home Assistant User** field.
+> - If you use a shared wall tablet or family dashboard session, enable **Kiosk Mode** for assignee claim and redeem convenience.
+>
+> If you skip both, claim or redeem button presses may show visible authorization or claiming errors in the UI. See [Advanced: Access Control](Advanced%3A-Access-Control) and [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29).
+
 ---
 
 ## What You'll Do
 
 > [!TIP]
-> **Order Matters**: Always create your **Assignee Users** (Kids) *first*, then create your **Approver Users** (Parents).
+> **Order Matters**: Always create your **Assignee Users** (Kids) _first_, then create your **Approver Users** (Parents).
 > This allows you to immediately select which assignees the approver is responsible for during the creation process. If you create the approver first, you'll have to go back and edit them later to add the association.
 
 By the end of this guide, you'll have:
@@ -34,6 +42,9 @@ By the end of this guide, you'll have:
 ## Step 1: Create Your First Assignee User
 
 Assignee users earn points by completing chores.
+
+> [!TIP]
+> If this user will press claim or redeem buttons from a personal device, set the optional **Home Assistant User** link now. If this user will mainly use a shared tablet, review [Advanced: Access Control](Advanced%3A-Access-Control) before deciding whether to enable Kiosk Mode instead.
 
 **Required field:**
 
@@ -100,6 +111,9 @@ Search for your assignee name (for example, `Sarah`) to see the entities created
 - **Points sensor**: Shows the current points balance
 - **Chore status sensor**: Shows chore state (`pending`, `claimed`, `approved`, `overdue`) and statistics
 - **Chore buttons**: Claim, approve, and disapprove buttons
+
+> [!NOTE]
+> If pressing a claim button now shows an authorization or claiming error in the Home Assistant UI, that is usually an access-control configuration issue rather than a broken button. Check [Advanced: Access Control](Advanced%3A-Access-Control) first, then review [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29) for the quick troubleshooting path.
 
 > [!TIP]
 > Do not rely on hardcoded entity IDs. Home Assistant generates entity IDs from your names and existing registry state. Always copy the exact entity IDs from **Developer Tools**.

@@ -2,6 +2,26 @@ This page covers common questions about ChoreOps and the dashboard experience.
 
 ---
 
+## Why do I see claiming or authorization errors when pressing buttons?
+
+Most of the time, this means ChoreOps is correctly enforcing access rules for the current Home Assistant session.
+
+Check these first:
+
+- **Personal device setup**: make sure the ChoreOps user is linked to the matching Home Assistant user account.
+- **Shared tablet setup**: if assignees use a shared dashboard session, enable Kiosk Mode for assignee claim and redeem actions.
+- **Approver action**: kiosk mode does not grant approver or admin privileges, so approval buttons still require the right role.
+- **Dashboard generator warning**: if the generator warned that selected users were unlinked while kiosk mode was off, fix that warning instead of ignoring it unless the limitation is intentional.
+
+Read these next:
+
+- [Getting Started: Quick Start](Getting-Started%3A-Quick-Start)
+- [Advanced: Access Control](Advanced%3A-Access-Control)
+
+If the setup looks correct and the error still does not make sense, continue with [Technical: Troubleshooting](Technical%3A-Troubleshooting).
+
+---
+
 ## Is this still KidsChores? What should I know if I am migrating?
 
 ChoreOps is the evolution of KidsChores: the same core family workflows are here, with expanded features, cleaner role modeling, and improved operational tooling.
