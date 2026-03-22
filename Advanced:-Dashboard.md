@@ -55,6 +55,31 @@ Because data is entity-driven, you can remix cards into other dashboards, tabs, 
 
 For contracts and troubleshooting, see [Technical: Dashboard generation](Technical%3A-Dashboard-Generation).
 
+## Card portability
+
+Most generated cards can be copied and pasted into other dashboards and views. They are intended to be self-contained building blocks.
+
+The main exceptions are:
+
+- The full Chores card in the Chores templates
+- The Chores card in the Gamification template
+
+Those two chores cards are not fully self-contained. They rely on shared template code that lives at the dashboard level, outside the individual card or view. If you copy only the visible kid view or card into another dashboard, the chores section can lose those shared definitions and show a configuration error.
+
+### Three practical options
+
+If you want to move or reuse one of those two advanced chores cards, use one of these approaches:
+
+1. Use the dashboard generator to create the full dashboard first, then make your custom changes there.
+	You can generate multiple dashboards with different names if you want separate layouts.
+2. Use the Chores Essential template instead.
+	It has fewer features, but it is much easier to place into an existing dashboard and rearrange with drag-and-drop.
+3. If you want to move the Standard or Gamification chores version into another dashboard, open the raw dashboard editor and copy the shared template definitions too, not just the visible card or view.
+	Those shared pieces are required for the chores card to work.
+
+> [!TIP]
+> For most other cards, simple copy/paste is still the right approach.
+
 ### Localization choice for custom dashboards
 
 Generated templates use a translation sensor to render localized dashboard terms across languages.
@@ -63,6 +88,34 @@ Generated templates use a translation sensor to render localized dashboard terms
 - If your custom dashboard is single-language only, you can hardcode your own strings and wording
 
 Hardcoded labels are valid for personal layouts, but they will not auto-localize if users/languages change later.
+
+---
+
+## Advanced preferences before generation
+
+Before generating dashboards, the final review screen shows links to template preference details. These preferences are additional customizations that can be applied with a quick dashboard edit and are more advanced than what the UI exposes.
+
+Think of `pref_*` options as an extra tuning layer after generation. They are used for additional sorting, filtering, layout, and display customization.
+
+Examples of what preferences can help with:
+
+- Sorting or filtering chores differently
+- Hiding completed or blocked items
+- Grouping by labels instead of time buckets
+- Adjusting columns or layout behavior in supported templates
+- Tuning how sections display after the dashboard has been generated
+
+> [!NOTE]
+> The generator UI covers the common setup path. The linked preference docs cover the more advanced manual adjustments you can make afterward.
+
+### Recommended workflow
+
+1. Go through the dashboard generator as usual.
+2. On the final review screen, open the linked preference guide for the template you selected.
+3. Generate the dashboard.
+4. Make only the quick manual `pref_*` edits you actually need.
+
+This is especially useful when the built-in UI gets you close, but you want a little more control over sorting, filtering, or layout behavior.
 
 ---
 
@@ -75,6 +128,8 @@ Use generated cards as reusable modules:
 - Copy a chore card from generated view A
 - Paste into a family overview, room-specific page, or parent dashboard
 - Keep entity references aligned with the target assignee/template context
+
+For most cards, that is all you need. For the full Chores card and the Gamification chores card, use one of the three portability options above.
 
 ### 2) Split chores by label with minimal effort
 
@@ -141,4 +196,4 @@ Before card-level dashboard troubleshooting, run the integration preflight check
 
 ---
 
-**Last Updated**: February 2026
+**Last Updated**: March 2026
