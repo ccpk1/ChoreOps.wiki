@@ -91,9 +91,9 @@ Hardcoded labels are valid for personal layouts, but they will not auto-localize
 
 ---
 
-## Advanced preferences before generation
+## Advanced customization preferences
 
-Before generating dashboards, the final review screen shows links to template preference details. These preferences are additional customizations that can be applied with a quick dashboard edit and are more advanced than what the UI exposes.
+Before generating dashboards, the final review screen shows links to template preference details. These preferences are additional customizations that can be applied with a quick dashboard edit after dashboards are generated and are more advanced than what the UI exposes.
 
 Think of `pref_*` options as an extra tuning layer after generation. They are used for additional sorting, filtering, layout, and display customization.
 
