@@ -15,7 +15,7 @@ Path: **Settings** → **Devices & Services** → **ChoreOps** → **Configure**
 | ------------------------------ | -------- | ------------------ | -------------------------------------------------- |
 | **Points label**               | ✅       | `Points`           | Display name such as `Stars`, `Coins`, or `Tokens` |
 | **Points icon**                | Optional | `mdi:star-outline` | Icon used in dashboard cards and entities          |
-| **Default points per chore**   | ✅       | `5`                | Starting points value for new chores               |
+| **Default points per chore**   | ✅       | `5.0`              | Starting points value for new chores               |
 
 Changing these values updates display text/icon only. User balances and history are preserved.
 
@@ -23,7 +23,7 @@ Changing these values updates display text/icon only. User balances and history 
 
 - Applies to new chores when you do not set a custom chore points value
 - Existing chores keep their stored points value until edited
-- Value must be a whole number greater than `0`
+- Value must be greater than `0` and may include up to `2` decimal places
 
 ### Manual adjustment values
 
@@ -43,13 +43,14 @@ These values define the quick add/subtract point buttons available for users wit
 
 - Approved chores add points using each chore's configured value
 - Approved bonuses add points using the bonus value
-- Manual `+` buttons add exactly the configured amount
+- Manual `+` buttons add exactly the configured amount, including decimal values
 
 ### Spending points
 
 - Approved rewards deduct reward cost
 - Penalty actions deduct penalty value
 - Balances can go below zero when penalties are applied
+- Manual service adjustments can also add or deduct decimal values directly
 
 ### Multipliers
 

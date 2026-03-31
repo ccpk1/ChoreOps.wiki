@@ -97,7 +97,7 @@ data:
 
 Rules:
 
-- `amount` must be a signed whole number and cannot be `0`
+- `amount` must be a signed number with at most 2 decimal places and cannot be `0`
 - positive amount adds points
 - negative amount deducts points
 - `reason` is stored as ledger `item_name`
@@ -107,7 +107,7 @@ action: choreops.manual_adjust_points
 data:
   config_entry_id: "0123456789abcdef0123456789abcdef"
   user_name: "Sarah"
-  amount: -10
+  amount: -10.5
   reason: "Missed check-in"
 ```
 
