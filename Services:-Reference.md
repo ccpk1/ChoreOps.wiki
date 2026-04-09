@@ -238,6 +238,12 @@ data:
 - **Optional**: same mutable fields as create (except immutable model constraints)
 - **Returns**: `chore_id`
 
+> [!NOTE]
+> For rotation chores, the order of names you provide in `assigned_user_names`
+> is preserved and becomes the rotation order. If you also want the new first
+> person to become the active turn immediately, follow `update_chore` with
+> `choreops.set_rotation_turn` or `choreops.reset_rotation`.
+
 > [!WARNING]
 > `completion_criteria` is immutable after creation. To change it, create a new chore item.
 
