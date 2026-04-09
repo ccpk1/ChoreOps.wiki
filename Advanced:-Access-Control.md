@@ -54,11 +54,19 @@ If you prefer not to use Kiosk Mode, you can still use the older shared-account 
 
 Regardless of Kiosk Mode:
 
-- ✅ Admin users can approve and disapprove chores/rewards across all assignees
+- ✅ Admin users can approve and disapprove chores/rewards across all assignees when the admin approval option is enabled
 - ✅ Non-admin approvers can approve and disapprove chores/rewards only for assignees explicitly linked in their `associated_user_ids`
 - ⚠️ Assignees can disapprove their own claimed items as undo
 - ⚠️ With Kiosk Mode enabled, anonymous chore disapprove can trigger assignee undo for that button target
 - ❌ Assignees cannot approve their own or sibling items
+
+### Admin approval option
+
+In **Options Flow → General Options**, ChoreOps now includes **Allow Home Assistant Admin Accounts to Approve**.
+
+- Default: enabled
+- Enabled: Home Assistant admins keep the legacy behavior and can approve any assignee without an explicit approver link
+- Disabled: Home Assistant admin accounts cannot use approval actions just because they are Home Assistant admins
 
 ### Linked approver scope
 
@@ -72,7 +80,7 @@ This means a non-admin user with approval capability is no longer treated as a g
 > [!IMPORTANT]
 > Potential breaking change: if your setup previously relied on a non-admin approver having `can_approve` enabled without specific assignee links, that user will no longer be able to approve anyone until you add the intended assignee links in the Users configuration.
 
-Home Assistant admins still keep the existing global approval override unless and until the integration's future admin-approval option is changed.
+If you disable the admin approval option, Home Assistant admin accounts will no longer be able to approve chores or rewards through ChoreOps until you re-enable that option.
 
 ---
 
@@ -119,7 +127,8 @@ If claim, redeem, or authorization errors appear in the Home Assistant UI:
 3. If Kiosk Mode is intentionally off on a shared device, expect assignee authorization problems unless the active Home Assistant session matches the linked user.
 4. Verify the action matches the role. Kiosk Mode helps with assignee actions on shared devices, but it does not grant approver or admin permissions.
 5. For non-admin approvers, confirm the target assignee is explicitly linked to that approver in the Users configuration.
-6. If the issue still does not make sense, review [Getting Started: Quick Start](Getting-Started%3A-Quick-Start), [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29), and [Technical: Troubleshooting](Technical%3A-Troubleshooting).
+6. If admin approvals unexpectedly fail, check whether **Allow Home Assistant Admin Accounts to Approve** is disabled in General Options.
+7. If the issue still does not make sense, review [Getting Started: Quick Start](Getting-Started%3A-Quick-Start), [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29), and [Technical: Troubleshooting](Technical%3A-Troubleshooting).
 
 ## Which document should I read next?
 
