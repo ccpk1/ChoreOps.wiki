@@ -54,10 +54,25 @@ If you prefer not to use Kiosk Mode, you can still use the older shared-account 
 
 Regardless of Kiosk Mode:
 
-- ✅ Approver/Admin users can approve and disapprove chores/rewards
+- ✅ Admin users can approve and disapprove chores/rewards across all assignees
+- ✅ Non-admin approvers can approve and disapprove chores/rewards only for assignees explicitly linked in their `associated_user_ids`
 - ⚠️ Assignees can disapprove their own claimed items as undo
 - ⚠️ With Kiosk Mode enabled, anonymous chore disapprove can trigger assignee undo for that button target
 - ❌ Assignees cannot approve their own or sibling items
+
+### Linked approver scope
+
+For non-admin approval actions, ChoreOps now requires both of the following:
+
+- The acting user record must have `can_approve = true`
+- The target assignee must appear in that approver's associated assignee list
+
+This means a non-admin user with approval capability is no longer treated as a global approver by default.
+
+> [!IMPORTANT]
+> Potential breaking change: if your setup previously relied on a non-admin approver having `can_approve` enabled without specific assignee links, that user will no longer be able to approve anyone until you add the intended assignee links in the Users configuration.
+
+Home Assistant admins still keep the existing global approval override unless and until the integration's future admin-approval option is changed.
 
 ---
 
@@ -103,7 +118,8 @@ If claim, redeem, or authorization errors appear in the Home Assistant UI:
 2. If the dashboard is on a shared device like a wall tablet, enable Kiosk Mode for assignee claim and redeem convenience.
 3. If Kiosk Mode is intentionally off on a shared device, expect assignee authorization problems unless the active Home Assistant session matches the linked user.
 4. Verify the action matches the role. Kiosk Mode helps with assignee actions on shared devices, but it does not grant approver or admin permissions.
-5. If the issue still does not make sense, review [Getting Started: Quick Start](Getting-Started%3A-Quick-Start), [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29), and [Technical: Troubleshooting](Technical%3A-Troubleshooting).
+5. For non-admin approvers, confirm the target assignee is explicitly linked to that approver in the Users configuration.
+6. If the issue still does not make sense, review [Getting Started: Quick Start](Getting-Started%3A-Quick-Start), [Frequently asked questions (FAQ)](Frequently-Asked-Questions-%28FAQ%29), and [Technical: Troubleshooting](Technical%3A-Troubleshooting).
 
 ## Which document should I read next?
 
