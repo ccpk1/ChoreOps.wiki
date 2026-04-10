@@ -4,7 +4,7 @@
 
 ## Service Overview
 
-ChoreOps currently provides **26 service actions** in the `choreops` domain.
+ChoreOps currently provides **27 service actions** in the `choreops` domain.
 
 > [!NOTE]
 > **Role field names are part of the API contract**:
@@ -139,6 +139,35 @@ response_variable: report_response
 - **Required**: one of `chore_id` or `chore_name`
 - **Optional**: `user_name`, `user_id`, `mark_as_missed`
 - **Purpose**: Advance a recurring chore to the next due slot.
+
+### `choreops.reschedule_chores_after`
+
+- **Required**: `after`
+- **Optional**: `chore_ids`, `chore_names`, `user_ids`, `user_names`, `reschedule_shared`, `skip_non_recurring`
+- **Purpose**: Move one or more chores so their next due date lands after a boundary date and time.
+
+Rules:
+
+- `chore_ids` takes precedence over `chore_names`
+- `user_ids` takes precedence over `user_names`
+- recurring chores advance to the next scheduled occurrence after the boundary
+- non-recurring chores move to the boundary unless `skip_non_recurring: true`
+- shared and rotation chores are skipped unless `reschedule_shared: true`
+- chores already after the boundary, or chores in claimed/approved in-flight states, are skipped and reported in the response payload
+- this is a response-capable service and returns `updated` and `skipped` details
+
+```yaml
+action: choreops.reschedule_chores_after
+data:
+  after: "2026-07-14T18:00:00Z"
+  chore_names:
+    - "Take Out Trash"
+    - "Feed Cat"
+  user_names:
+    - "Alex"
+  skip_non_recurring: true
+response_variable: reschedule_result
+```
 
 ### `choreops.reset_overdue_chores`
 
@@ -315,6 +344,19 @@ data:
   chore_name: "Daily Reading"
   user_name: "Sarah"
   mark_as_missed: true
+```
+
+### Reschedule chores after a return date
+
+```yaml
+action: choreops.reschedule_chores_after
+data:
+  after: "2026-07-21T18:00:00Z"
+  chore_ids:
+    - "018f1c2a-1234-4f8a-9b6d-123456789abc"
+  reschedule_shared: true
+  skip_non_recurring: true
+response_variable: reschedule_result
 ```
 
 ---
