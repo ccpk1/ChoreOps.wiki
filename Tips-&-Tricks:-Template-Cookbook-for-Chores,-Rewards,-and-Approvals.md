@@ -49,9 +49,38 @@ Go to **Developer Tools** → **States** and search for:
 
 You are looking for that user's ChoreOps dashboard helper sensor.
 
-#### **Single-helper setup block**
+#### **Recommended single-helper setup block**
 
-Use this setup block as your base pattern for one user:
+Use this setup block as your default pattern for one user if you want the template
+to stay dynamic as chore counts grow:
+
+```jinja
+{% set helper = 'sensor.ava_choreops_ui_dashboard_helper' %}
+{% set dashboard_helpers = state_attr(helper, 'dashboard_helpers') or {} %}
+{% set ns = namespace(chores=(state_attr(helper, 'chores') or [])) %}
+{% for chore_helper in dashboard_helpers.get('chore_helper_eids', []) %}
+  {% set ns.chores = ns.chores + (state_attr(chore_helper, 'chores') or []) %}
+{% endfor %}
+{% set chores = ns.chores %}
+{% set rewards = state_attr(helper, 'rewards') or [] %}
+{% set pending = state_attr(helper, 'pending_approvals') or {} %}
+{% set pending_chores = pending.get('chores', []) %}
+{% set pending_rewards = pending.get('rewards', []) %}
+```
+
+Once you have that block, the only thing you usually change is the final formula.
+
+Why this is the recommended pattern:
+
+- Below the shard threshold, `dashboard_helpers.chore_helper_eids` is just `[]`, so
+  this behaves the same as the older inline-only pattern.
+- Above the shard threshold, ChoreOps may split the chore list across helper
+  shards, and this pattern keeps returning the full merged chore list.
+
+#### **Simpler inline-only setup block for small households**
+
+If you know the user will stay relatively small and you want the shortest possible
+template, the older setup still works:
 
 ```jinja
 {% set helper = 'sensor.ava_choreops_ui_dashboard_helper' %}
@@ -62,7 +91,11 @@ Use this setup block as your base pattern for one user:
 {% set pending_rewards = pending.get('rewards', []) %}
 ```
 
-Once you have that block, the only thing you usually change is the final formula.
+That version is simpler, and it does work while the helper stays inline-only. The
+tradeoff is that once a user gets to roughly 40 assigned chores, the helper will
+often be large enough to split, and the inline-only pattern can stop seeing the
+full chore list. Use the recommended dynamic pattern above for anything meant to
+keep working as households scale.
 
 #### **Common formulas for one helper**
 
@@ -142,7 +175,12 @@ template:
       - name: "Ava pending approvals count"
         state: >
           {% set helper = 'sensor.ava_choreops_ui_dashboard_helper' %}
-          {% set chores = state_attr(helper, 'chores') or [] %}
+          {% set dashboard_helpers = state_attr(helper, 'dashboard_helpers') or {} %}
+          {% set ns = namespace(chores=(state_attr(helper, 'chores') or [])) %}
+          {% for chore_helper in dashboard_helpers.get('chore_helper_eids', []) %}
+            {% set ns.chores = ns.chores + (state_attr(chore_helper, 'chores') or []) %}
+          {% endfor %}
+          {% set chores = ns.chores %}
           {% set rewards = state_attr(helper, 'rewards') or [] %}
           {% set pending = state_attr(helper, 'pending_approvals') or {} %}
           {% set pending_chores = pending.get('chores', []) %}
@@ -194,12 +232,20 @@ Use this setup block to collect all user dashboard helpers for one ChoreOps inst
 
 {% for helper in helpers %}
   {% set pending = state_attr(helper, 'pending_approvals') or {} %}
-  {% set ns.chores = ns.chores + (state_attr(helper, 'chores') or []) %}
+  {% set dashboard_helpers = state_attr(helper, 'dashboard_helpers') or {} %}
+  {% set helper_ns = namespace(chores=(state_attr(helper, 'chores') or [])) %}
+  {% for chore_helper in dashboard_helpers.get('chore_helper_eids', []) %}
+    {% set helper_ns.chores = helper_ns.chores + (state_attr(chore_helper, 'chores') or []) %}
+  {% endfor %}
+  {% set ns.chores = ns.chores + helper_ns.chores %}
   {% set ns.rewards = ns.rewards + (state_attr(helper, 'rewards') or []) %}
   {% set ns.pending_chores = ns.pending_chores + (pending.get('chores', [])) %}
   {% set ns.pending_rewards = ns.pending_rewards + (pending.get('rewards', [])) %}
 {% endfor %}
 ```
+
+This is the safe multi-user pattern because each helper contributes its inline
+chores plus any shard-backed chores before the household totals are calculated.
 
 Now you can reuse the same formulas across all users.
 
@@ -252,7 +298,12 @@ If you prefer a more explicit template, or you want to control exactly which hel
 
 {% for helper in helpers %}
   {% set pending = state_attr(helper, 'pending_approvals') or {} %}
-  {% set ns.chores = ns.chores + (state_attr(helper, 'chores') or []) %}
+  {% set dashboard_helpers = state_attr(helper, 'dashboard_helpers') or {} %}
+  {% set helper_ns = namespace(chores=(state_attr(helper, 'chores') or [])) %}
+  {% for chore_helper in dashboard_helpers.get('chore_helper_eids', []) %}
+    {% set helper_ns.chores = helper_ns.chores + (state_attr(chore_helper, 'chores') or []) %}
+  {% endfor %}
+  {% set ns.chores = ns.chores + helper_ns.chores %}
   {% set ns.rewards = ns.rewards + (state_attr(helper, 'rewards') or []) %}
   {% set ns.pending_chores = ns.pending_chores + (pending.get('chores', [])) %}
   {% set ns.pending_rewards = ns.pending_rewards + (pending.get('rewards', [])) %}
@@ -260,6 +311,11 @@ If you prefer a more explicit template, or you want to control exactly which hel
 ```
 
 The formulas are exactly the same as in the dynamic example above. Only the helper lookup changes.
+
+If you intentionally want the simpler legacy version for a smaller household, you
+can replace the shard merge block with `state_attr(helper, 'chores') or []`. That
+shortcut is easier to read, but it is not the version to publish when you want the
+template to survive helper splitting.
 
 #### **Example: full multi-user template sensor**
 
