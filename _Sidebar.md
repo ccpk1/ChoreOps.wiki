@@ -35,6 +35,7 @@
 **💡 Tips & Tricks**
 
 - [Template Cookbook for Chores, Rewards, and Approvals](Tips-&-Tricks%3A-Template-Cookbook-for-Chores,-Rewards,-and-Approvals)
+- [Bulk Chore Updates via Scripts](Tips-&-Tricks%3A-Bulk-Updating-Chores-via-Scripts)
 - [Auto-Approve Chores](Tips-&-Tricks%3A-Configure-Automatic-Approval-of-Chores)
 - [Calendar Event Due Dates](Tips-&-Tricks%3A-Use-Calendar-Events-to-Set-Chore-Due-Dates)
 - [NFC Claim Workflow](Tips-&-Tricks%3A-Use-NFC-Tag-to-Mark-Chore-Claimed)

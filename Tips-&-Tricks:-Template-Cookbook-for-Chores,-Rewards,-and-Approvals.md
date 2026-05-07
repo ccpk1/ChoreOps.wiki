@@ -14,6 +14,9 @@
 >
 > Those patterns still work, but they force Home Assistant to evaluate a much larger group of entities than necessary. ChoreOps dashboard helpers exist so templates can read the data they need directly, or at least get a direct pointer to it.
 
+> [!TIP]
+> If your goal is to bulk modify chore fields with a Home Assistant script instead of reading chore data in templates, see [Bulk Updating Chores via Scripts](Tips-&-Tricks%3A-Bulk-Updating-Chores-via-Scripts).
+
 ---
 
 ### **📌 Why use a dashboard helper?**

@@ -267,6 +267,9 @@ data:
 - **Optional**: same mutable fields as create (except immutable model constraints)
 - **Returns**: `chore_id`
 
+> [!TIP]
+> If you want to apply the same update across many chores with Home Assistant scripts, see [Bulk Updating Chores via Scripts](Tips-&-Tricks%3A-Bulk-Updating-Chores-via-Scripts).
+
 > [!NOTE]
 > For rotation chores, the order of names you provide in `assigned_user_names`
 > is preserved and becomes the rotation order. If you also want the new first
