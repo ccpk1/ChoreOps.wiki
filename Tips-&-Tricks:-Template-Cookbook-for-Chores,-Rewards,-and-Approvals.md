@@ -80,10 +80,10 @@ Why this is the recommended pattern:
 - Above the shard threshold, ChoreOps may split the chore list across helper
   shards, and this pattern keeps returning the full merged chore list.
 
-#### **Simpler inline-only setup block for small households**
+#### **Simpler inline-only setup block for lower per-user chore counts**
 
-If you know the user will stay relatively small and you want the shortest possible
-template, the older setup still works:
+If you know the user will stay below the higher per-user chore-count range and
+you want the shortest possible template, the older setup still works:
 
 ```jinja
 {% set helper = 'sensor.ava_choreops_ui_dashboard_helper' %}
@@ -98,7 +98,7 @@ That version is simpler, and it does work while the helper stays inline-only. Th
 tradeoff is that once a user gets to roughly 40 assigned chores, the helper will
 often be large enough to split, and the inline-only pattern can stop seeing the
 full chore list. Use the recommended dynamic pattern above for anything meant to
-keep working as households scale.
+keep working as per-user chore counts scale.
 
 #### **Common formulas for one helper**
 
@@ -315,10 +315,11 @@ If you prefer a more explicit template, or you want to control exactly which hel
 
 The formulas are exactly the same as in the dynamic example above. Only the helper lookup changes.
 
-If you intentionally want the simpler legacy version for a smaller household, you
-can replace the shard merge block with `state_attr(helper, 'chores') or []`. That
-shortcut is easier to read, but it is not the version to publish when you want the
-template to survive helper splitting.
+If you intentionally want the simpler legacy version for users who will stay
+below the higher per-user chore-count range, you can replace the shard merge
+block with `state_attr(helper, 'chores') or []`. That shortcut is easier to
+read, but it is not the version to publish when you want the template to survive
+helper splitting.
 
 #### **Example: full multi-user template sensor**
 
