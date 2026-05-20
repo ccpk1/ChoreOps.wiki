@@ -42,6 +42,7 @@
 - [Use NFC Tags to Mark Chores Claimed](Tips-&-Tricks%3A-Use-NFC-Tag-to-Mark-Chore-Claimed) - Fast claim flow patterns
 - [Apply Penalties for Overdue Chores](Tips-&-Tricks%3A-Apply-a-Penalty-for-Overdue-Chore) - Accountability automation
 - [Critical Chore Overdue Alerts](Tips-&-Tricks%3A-Critical-Chore-Overdue-Alerts) - Escalating alert design
+- [Send ChoreOps Alerts to ntfy](Tips-&-Tricks%3A-Send-ChoreOps-Alerts-to-ntfy) - External ntfy alert forwarding pattern
 
 ## 📖 Advanced Topics
 

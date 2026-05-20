@@ -41,6 +41,7 @@
 - [NFC Claim Workflow](Tips-&-Tricks%3A-Use-NFC-Tag-to-Mark-Chore-Claimed)
 - [Overdue Penalty Automation](Tips-&-Tricks%3A-Apply-a-Penalty-for-Overdue-Chore)
 - [Critical Overdue Alerts](Tips-&-Tricks%3A-Critical-Chore-Overdue-Alerts)
+- [Send ChoreOps Alerts to ntfy](Tips-&-Tricks%3A-Send-ChoreOps-Alerts-to-ntfy)
 
 **📖 Advanced Topics**
 
