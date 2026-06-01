@@ -105,6 +105,29 @@ Leave the notification service blank to disable direct notifications for that pr
 
 ---
 
+## Configure notification tap URL
+
+When a push notification is tapped, the Home Assistant Companion App opens your last-viewed screen by default. You can set a custom destination per user so tapping a notification navigates directly to the relevant dashboard.
+
+Two URL fields are available in each user's **Admin and approval options** section:
+
+| Field | Purpose | Example |
+|-------|---------|---------|
+| **Notification tap URL** | Used for notifications about the user's own activity (chore approved, badge earned, points awarded) | `/lovelace/my-chores` |
+| **Approval notification tap URL** | Used for approval-request notifications (chore or reward claimed, needs review). Only shown when **Can approve** is enabled. | `/lovelace/approval-center` |
+
+1. Go to **Settings** → **Devices & Services** → **ChoreOps** → **Configure**
+2. Open **Manage User** → **Edit** a user profile
+3. In the **Admin and approval options** section, enter the dashboard URL relative to your Home Assistant instance (e.g., `/lovelace/0`) or an absolute URL
+4. Leave blank for the default Companion App behavior (opens last screen)
+
+> [!TIP]
+> - A user who is both an assignee and an approver can set different URLs for each role
+> - Relative paths like `/lovelace/approval-dashboard` work with the Companion App
+> - Action buttons in notifications are unaffected — the tap URL is only used when tapping the notification body itself
+
+---
+
 ## Configure per-chore reminder behavior
 
 1. Open **Manage Chore** in the ChoreOps config flow
@@ -174,4 +197,4 @@ To receive actionable notifications:
 
 ---
 
-**Last Updated**: March 2026 (overdue steal-available messaging)
+**Last Updated**: June 2026 (notification tap URL per user)

@@ -210,4 +210,48 @@ For complete constant naming conventions and patterns, see **[DEVELOPMENT_STANDA
 
 ---
 
-**Last Updated**: March 2026 (payload-driven overdue steal routing)
+## Notification Click Action (Deep Linking)
+
+Notifications can include a `clickAction` key in the payload to control where the user lands when tapping the notification body. This is passed through to the Home Assistant Companion App as-is.
+
+### Per-User Configuration
+
+Two optional per-user fields are stored in the user's data record and injected into mobile notification payloads:
+
+| Constant | Storage Key | Applied To |
+|----------|-------------|------------|
+| `DATA_USER_NOTIF_CLICK_URL` | `notif_click_url` | Assignee-directed notifications (approved, disapproved, badge earned, etc.) |
+| `DATA_USER_NOTIF_APPROVE_CLICK_URL` | `notif_approve_click_url` | Approver-directed notifications (chore/reward claimed, needs review) |
+
+### Implementation
+
+The `clickAction` value is added to `final_extra_data` in `NotificationManager` before the payload is sent. Extra data is merged into the `data` dict of the Home Assistant notify service call, which the Companion App interprets as notification payload properties.
+
+**Assignee path** (`notify_assignee()`):
+```python
+notif_click_url = str(
+    assignee_info.get(const.DATA_USER_NOTIF_CLICK_URL, const.SENTINEL_EMPTY)
+)
+if notif_click_url:
+    final_extra_data["clickAction"] = notif_click_url
+```
+
+**Approver path** (`notify_approvers_translated()`, `notify_approvers()`, `broadcast_to_all_approvers()`):
+```python
+notif_click_url = str(
+    approver_info.get(const.DATA_USER_NOTIF_APPROVE_CLICK_URL, const.SENTINEL_EMPTY)
+)
+if notif_click_url:
+    final_extra_data["clickAction"] = notif_click_url
+```
+
+### Behavior
+
+- Each recipient's own URL is used (assignee URL for assignee notifications, approver URL for approver notifications)
+- Empty string = no clickAction added → Companion App default behavior (opens last screen)
+- The field is an optional `TextSelector` of type `URL` in the options flow, placed in the identity profile section (general URL) and admin/approval section (approval URL)
+- No migration required — empty-string default is fully backward compatible
+
+---
+
+**Last Updated**: June 2026 (notification clickAction deep linking)
