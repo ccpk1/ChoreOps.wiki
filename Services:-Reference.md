@@ -237,19 +237,49 @@ data:
 ### `choreops.create_reward`
 
 - **Required**: `name`, `cost`
-- **Optional**: `description`, `icon`, `labels`
+- **Optional**: `description`, `icon`, `labels`, `assigned_user_names`
 - **Returns**: `reward_id`
+
+> [!TIP]
+> Use `assigned_user_names` to specify which users can see and claim this
+> reward. Pass user display names (e.g. `["Zoë", "Max!"]`). Use `["*"]`
+> for all users. Defaults to all users if omitted.
 
 ### `choreops.update_reward`
 
 - **Required**: one of `id` or `name` to identify target
-- **Optional**: `cost`, `description`, `icon`, `labels`
+- **Optional**: `cost`, `description`, `icon`, `labels`, `assigned_user_names`
 - **Returns**: `reward_id`
+
+> [!TIP]
+> Use `assigned_user_names` to change which users can see and claim a
+> reward. Pass user display names (e.g. `["Zoë", "Max!"]`). Use `["*"]`
+> for all users. **To remove all assigned users**, pass an empty list
+> by including the field with no value:
+> ```yaml
+> action: choreops.update_reward
+> data:
+>   name: "Arcade Hour"
+>   assigned_user_names:
+> ```
+> Omit the field entirely to leave current assignments unchanged.
 
 ### `choreops.delete_reward`
 
 - **Required**: one of `id` or `name`
 - **Returns**: deleted reward confirmation
+
+> [!NOTE]
+> **Services bypass assignment gating.** The `redeem_reward`,
+> `approve_reward`, and `disapprove_reward` services work regardless of
+> whether a user is assigned to the reward. This is intentional — it
+> allows administrators to create "hidden" rewards that are not surfaced
+> in dashboards or as entities, but can still be applied at their
+> discretion via automations or scripts.
+>
+> Assignment only controls which **entities** (status sensors and
+> claim/approve/disapprove buttons) are created. The backend still
+> tracks unassigned reward transactions in statistics and point history.
 
 ---
 

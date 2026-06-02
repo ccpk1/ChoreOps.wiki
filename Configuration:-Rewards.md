@@ -1,7 +1,7 @@
 Rewards are items that assignees can claim by spending their earned points.
 
 > [!TIP]
-> **Universal rewards**: All assignees can claim any reward (no per-user reward assignment needed). Workflow: claim → approve/disapprove.
+> **Per-user assignment**: Rewards can be assigned to specific users. By default, all gamified users see every reward. Use the "Assigned to" field when creating or editing a reward to restrict which users can view and claim it.
 
 ---
 
@@ -25,6 +25,7 @@ Rewards are items that assignees can claim by spending their earned points.
 | **Description**   | Text          | ○        | Empty              | Optional notes.                                 |
 | **Reward Labels** | Label (multi) | ○        | None               | Tags for organization (e.g., "treats", "toys"). |
 | **Icon**          | Icon          | ○        | `mdi:gift-outline` | Icon for entities.                              |
+| **Assigned to**   | User (multi)  | ○        | All gamified users | Users who can see and claim this reward.        |
 
 > [!TIP]
 > **Labels help organize**: Use labels like `"screen_time"`, `"treats"`, `"physical_items"` for dashboard filtering.
@@ -47,7 +48,14 @@ Rewards are items that assignees can claim by spending their earned points.
 
 ## Entities Created
 
-Each reward creates entities per eligible assignee profile:
+Each reward creates entities only for its assigned users:
+
+- **Default**: All gamified users are assigned and receive entities
+- **Custom**: Only users selected in the "Assigned to" field receive entities
+- **None**: If all users are removed, no reward entities are created
+
+> [!NOTE]
+> Changing assignments via Edit Reward or the `update_reward` service immediately updates which users see the reward. Removing a user removes their reward entities (sensors and buttons).
 
 - **Status sensor** (for example `sensor.<user>_choreops_reward_status_<name>`)
 - **Claim button** for assignees
@@ -66,7 +74,7 @@ For the full attribute contract, use the technical references below.
 
 ## Managing Rewards
 
-**Edit a Reward**: Configure → Manage Reward → Edit Reward.
+**Edit a Reward**: Configure → Manage Reward → Edit Reward. You can change which users are assigned. Remove users to remove their reward entities.
 
 **Delete a Reward**: Configure → Manage Reward → Delete Reward.
 
@@ -85,9 +93,9 @@ Assignee and approver notifications are sent when rewards are claimed, approved,
 
 | Issue                                    | Solution                                      |
 | ---------------------------------------- | --------------------------------------------- |
-| User can't claim reward                  | Check user has enough points (Cost ≤ Balance) |
+| User can't claim reward                  | Check user has enough points and is assigned to the reward |
 | "A reward with this name already exists" | Choose a unique reward name                   |
-| Reward entities missing                  | Reload integration after adding reward        |
+| Reward entities missing                  | Check user is assigned to the reward; reload integration after changes |
 | Points not refunded on disapproval       | Check coordinator logs for storage issues     |
 
 ---
@@ -102,4 +110,4 @@ Assignee and approver notifications are sent when rewards are claimed, approved,
 
 ---
 
-**Last Updated**: February 2026 (role-based user model)
+**Last Updated**: June 2026 (per-user reward assignment)
