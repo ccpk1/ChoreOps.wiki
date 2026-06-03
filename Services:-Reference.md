@@ -294,8 +294,49 @@ data:
 ### `choreops.update_chore`
 
 - **Required**: one of `id` or `name` to identify target
-- **Optional**: same mutable fields as create (except immutable model constraints)
+- **Optional**: same mutable fields as create (except immutable model constraints),
+  plus `assignment_action`
 - **Returns**: `chore_id`
+
+**`assigned_user_names`** accepts:
+
+| Value | Behavior |
+|---|---|
+| `["Alice"]` | Replaces the assignee list with these names |
+| `["*"]` | Assigns every gamification-enabled user |
+| `[]` | Removes all assignees |
+
+**`assignment_action`** controls merge behavior:
+
+| Value | Behavior |
+|---|---|
+| `replace` | Replace the list entirely (default) |
+| `add` | Append the listed users (deduplicated) |
+| `remove` | Remove the listed users |
+
+Examples:
+
+```yaml
+# Add Sarah without removing existing assignees
+action: choreops.update_chore
+data:
+  name: "Take Out Trash"
+  assigned_user_names: ["Sarah"]
+  assignment_action: "add"
+
+# Remove Alex while keeping others
+action: choreops.update_chore
+data:
+  name: "Take Out Trash"
+  assigned_user_names: ["Alex"]
+  assignment_action: "remove"
+
+# Assign everyone at once
+action: choreops.update_chore
+data:
+  name: "Family Dinner Prep"
+  assigned_user_names: ["*"]
+```
 
 > [!TIP]
 > If you want to apply the same update across many chores with Home Assistant scripts, see [Bulk Updating Chores via Scripts](Tips-&-Tricks%3A-Bulk-Updating-Chores-via-Scripts).

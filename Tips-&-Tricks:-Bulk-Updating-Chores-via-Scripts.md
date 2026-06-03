@@ -9,7 +9,7 @@ This is an advanced pattern. It can be very effective, but it also makes it easy
 >
 > - Test with one chore first. Use **Developer Tools** -> **Actions** to manually run `choreops.update_chore` for a single chore until the payload is exactly what you want.
 > - Create a backup before your first bulk run. See [Backup & Restore](Getting-Started%3A-Backup-Restore).
-> - `choreops.update_chore` updates only the fields you provide, but any field you do provide is applied exactly as sent. For example, if you send `assigned_user_names`, that assignment list is replaced with exactly the names in your payload.
+> - `choreops.update_chore` updates only the fields you provide, but any field you do provide is applied exactly as sent. For example, `assigned_user_names` with `assignment_action: "replace"` (the default) replaces the list entirely. Use `assignment_action: "add"` or `"remove"` to merge with existing assignees instead.
 > - Validation still applies. If a bulk run does not produce the results you expect, check your Home Assistant logs for service call failures.
 > - For large or long-lived automations, `id` is a safer identifier than `name`. The examples below use `name` because it is easier to read, but `id` is less fragile if names ever change.
 
