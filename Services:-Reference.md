@@ -338,6 +338,12 @@ data:
   assigned_user_names: ["*"]
 ```
 
+> [!NOTE]
+> **Due date auto-generation**: When `add` or `replace` assigns a user to an
+> independent chore with a recurring frequency (weekly, monthly, etc.), a due date
+> is automatically generated using the chore's schedule starting from now.
+> Frequencies `none` and `daily` are exempt — they do not require due dates.
+
 > [!TIP]
 > If you want to apply the same update across many chores with Home Assistant scripts, see [Bulk Updating Chores via Scripts](Tips-&-Tricks%3A-Bulk-Updating-Chores-via-Scripts).
 
