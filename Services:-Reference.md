@@ -143,14 +143,15 @@ response_variable: report_response
 ### `choreops.reschedule_chores_after`
 
 - **Required**: `after`
-- **Optional**: `chore_ids`, `chore_names`, `user_ids`, `user_names`, `reschedule_shared`, `skip_non_recurring`
+- **Optional**: `chore_ids`, `chore_names`, `user_ids`, `user_names`, `reschedule_shared`, `skip_non_recurring`, `allow_long_recurrences`, `allow_long_recurrences`
 - **Purpose**: Move one or more chores so their next due date lands after a boundary date and time.
 
 Rules:
 
 - `chore_ids` takes precedence over `chore_names`
 - `user_ids` takes precedence over `user_names`
-- recurring chores advance to the next scheduled occurrence after the boundary
+- recurring chores with an interval of 2 weeks or less advance to the next scheduled occurrence after the boundary
+- monthly, quarterly, yearly, and other long-interval recurrences are skipped unless `allow_long_recurrences: true`
 - non-recurring chores move to the boundary unless `skip_non_recurring: true`
 - shared and rotation chores are skipped unless `reschedule_shared: true`
 - chores already after the boundary, or chores in claimed/approved in-flight states, are skipped and reported in the response payload
