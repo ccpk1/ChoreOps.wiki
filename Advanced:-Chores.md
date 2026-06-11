@@ -252,6 +252,54 @@ Assignees can encounter these valid blocked states:
 
 ---
 
+## 7) Pausing Chore Processing
+
+ChoreOps supports temporarily pausing chore processing for a user. While paused:
+
+- All chores show **Paused** status instead of their normal FSM state
+- No overdue/missed penalties accumulate
+- Rotation advances past the paused user
+- Existing claims survive and can still be approved
+- The `can_claim` action gate returns `false`
+
+### Pause scopes
+
+| Scope | Level | Description | Status |
+|-------|-------|-------------|--------|
+| **User pause** | User | All chores paused for a specific user. The user's `chores_paused` flag controls this. | ✅ **Implemented** |
+| **Global chore pause** | Chore | A single chore paused for all assignees. Architectural hook only. | 🔮 Future |
+| **Chore×User pause** | Chore+User | A single chore paused for one specific user. Architectural hook only. | 🔮 Future |
+
+### Automatic unpause
+
+If a return date (`paused_until`) is set, the system auto-clears the pause flag at the first midnight after that date passes. Without a return date, the pause is indefinite and must be manually cleared.
+
+### Rotation behavior when paused
+
+- The paused user's turn is skipped during rotation advancement
+- If **all** assignees are paused, rotation freezes at the current position (no infinite loop)
+- On unpause, the user re-enters at the back of the rotation line
+
+### What the admin should do before unpausing
+
+1. **Push Chores Forward** — move recurring chore due dates past the return date so the user doesn't immediately see overdue chores
+2. **Review rotation position** — the user may have lost their turn; use `set_rotation_turn` if needed
+3. **Clear persistent notifications** — stale overdue/missed notifications from before the pause remain visible
+
+### Gamification impact during pause
+
+- **Streaks**: Always break on the first midnight with no completion — no chores were done on those days
+- **Cumulative badges**: May demote if the pause is long enough to miss a maintenance threshold
+- **Time-limited challenges**: The clock keeps ticking — deadlines do not pause
+- **Points**: No penalties accumulate during the pause (neither deductions nor missed-chore penalties)
+
+### See also
+
+- `Services:-Reference.md` — `choreops.pause_user_chores` service documentation
+- `Configuration:-Users.md` — Chore pause field in user configuration
+
+---
+
 ## High-Value Patterns
 
 ### Pattern A: Split-week independent household

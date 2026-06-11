@@ -38,6 +38,7 @@ The current options flow uses three sections.
 | **Can be assigned** (`allow_chore_assignment`)   | Optional                              | Allows chores to be assigned to this user profile. Creates user-assignee chore tracking and action entities. |
 | **Workflow enabled** (`enable_chore_workflow`)   | Optional (requires "Can be assigned") | Enables claim/disapprove workflow actions.                                                                   |
 | **Gamification enabled** (`enable_gamification`) | Optional (requires "Can be assigned") | Enables points, rewards, and gamification participation for this assignee profile.                           |
+| **Chore pause** (`chores_paused`)               | Optional (requires "Can be assigned") | Pauses all chore processing for this user. No overdue/missed accumulation while paused. Rotation advances past them. See [Advanced: Chores](../Advanced:-Chores) for full details. |
 
 ### 3) Admin and approval
 
