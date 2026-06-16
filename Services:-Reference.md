@@ -143,7 +143,7 @@ response_variable: report_response
 ### `choreops.reschedule_chores_after`
 
 - **Required**: `after`
-- **Optional**: `chore_ids`, `chore_names`, `user_ids`, `user_names`, `reschedule_shared`, `skip_non_recurring`, `allow_long_recurrences`, `allow_long_recurrences`
+- **Optional**: `chore_ids`, `chore_names`, `user_ids`, `user_names`, `reschedule_independent`, `reschedule_primary_standby`, `reschedule_shared`, `skip_non_recurring`, `allow_long_recurrences`
 - **Purpose**: Move one or more chores so their next due date lands after a boundary date and time.
 
 Rules:
@@ -153,7 +153,10 @@ Rules:
 - recurring chores with an interval of 2 weeks or less advance to the next scheduled occurrence after the boundary
 - monthly, quarterly, yearly, and other long-interval recurrences are skipped unless `allow_long_recurrences: true`
 - non-recurring chores move to the boundary unless `skip_non_recurring: true`
-- shared and rotation chores are skipped unless `reschedule_shared: true`
+- chore-type filter toggles (all default false for backward compatibility):
+  - `reschedule_independent` — shift independent (per-assignee) chores
+  - `reschedule_primary_standby` — shift primary-standby chores
+  - `reschedule_shared` — shift shared and rotation chores
 - chores already after the boundary, or chores in claimed/approved in-flight states, are skipped and reported in the response payload
 - this is a response-capable service and returns `updated` and `skipped` details
 
@@ -166,6 +169,9 @@ data:
     - "Feed Cat"
   user_names:
     - "Alex"
+  reschedule_independent: true
+  reschedule_primary_standby: false
+  reschedule_shared: false
   skip_non_recurring: true
 response_variable: reschedule_result
 ```
@@ -380,6 +386,29 @@ data:
 
 - **Required**: one of `chore_id` or `chore_name`
 - **Purpose**: Temporarily allow any assigned profile to claim regardless of turn.
+
+### `choreops.pause_user_chores`
+
+- **Required**: `user_name`
+- **Optional**: `paused` (boolean), `paused_until` (datetime), `unpause_action` (string)
+- **Purpose**: Pause or unpause chore processing for a user.
+
+When `paused: true`:
+- All chores show **Paused** status
+- No overdue/missed penalties accumulate
+- Rotation advances past the paused user
+- Existing claims survive and can still be approved
+
+When `paused: false` (unpause) with optional `unpause_action`:
+- `unpause` (default) — unpause only, no shift
+- `unpause_shift_independent` — unpause + shift past-due independent chores to now
+- `unpause_shift_all_primary` — unpause + shift past-due independent and primary-standby chores
+- `unpause_shift_all` — unpause + shift all past-due chores
+
+> [!TIP]
+> Using `unpause_action` combines the unpause and reschedule-into-a-single-step rather than requiring separate calls to `pause_user_chores` followed by `reschedule_chores_after`. The shift behavior uses the same internal logic as the `reschedule_independent`, `reschedule_primary_standby`, and `reschedule_shared` toggles.
+
+If `paused_until` is set, the system auto-clears the pause at the first midnight after that date passes.
 
 ---
 

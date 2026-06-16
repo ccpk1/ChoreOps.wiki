@@ -13,6 +13,7 @@
 - [Quick Start Scenarios](Getting-Started%3A-Scenarios)
 - [Dashboard Generation](Getting-Started%3A-Dashboard-Generation)
 - [Backup & Restore](Getting-Started%3A-Backup-Restore)
+- [OpsCenter](Getting-Started%3A-OpsCenter)
 
 **⚙️ Configuration**
 

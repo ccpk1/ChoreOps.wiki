@@ -75,6 +75,14 @@ When a Chore uses **rotation** and overdue handling is set to **allow steal**:
 > [!NOTE]
 > This special message is only used for overdue rotation chores with steal enabled.
 
+### Primary-standby overdue with standby needed
+
+When a Chore uses **Primary & Standby** and a standby's `standby_claim_mode` is **Anytime** or **On Overdue**:
+
+- The primary (turn holder) receives a normal overdue message
+- Standbys receive a special notification that the chore is overdue and available to claim
+- `manual_only` standbys receive no overdue notification (admin intervention required)
+
 ---
 
 ## Action buttons

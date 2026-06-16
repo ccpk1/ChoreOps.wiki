@@ -10,6 +10,7 @@
 - [Quick Start Scenarios](Getting-Started%3A-Scenarios) - Creative family setup ideas
 - [Dashboard Generation](Getting-Started%3A-Dashboard-Generation) - Use a pre-built auto-populating dashboard
 - [Backup and Restore Reference](Getting-Started%3A-Backup-Restore) - Protect your data
+- [OpsCenter](Getting-Started%3A-OpsCenter) - Navigate the admin dashboard for user, chore, and economy management
 
 ## ⚙️ Configuration
 

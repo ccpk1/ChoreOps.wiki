@@ -70,6 +70,22 @@ Each assigned assignee gets an independent instance of the chore.
 - Separate due/schedule behavior per assignee when per-assignee helper fields are used
 - Best for personal routines
 
+### Primary & Standby
+
+One designated primary with standby assignees.
+
+- The first user in the assigned list is always the primary (permanent turn-holder)
+- Other assigned users see **Standby** state and cannot claim by default
+- `standby_claim_mode` controls when standbys can claim:
+  - **Anytime** — claim immediately
+  - **On Overdue** — claim after due date passes
+  - **Manual Only** — admin must use `set_rotation_turn`
+- After completion, the turn resets to the primary
+- `allow_steal` is incompatible and will be rejected
+- Single assignee is allowed (chore operates without standbys)
+- `open_rotation_cycle` temporarily lets any assigned user (primary or standby) claim for one turn without changing turn ownership
+- `set_rotation_turn` assigns a specific standby as the active turn-holder, making them responsible for that cycle (overdue stats, penalties apply)
+
 ### Shared (All)
 
 All assigned assignees are expected to complete within the cycle.

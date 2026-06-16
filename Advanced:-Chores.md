@@ -228,11 +228,22 @@ Use labels when they improve sorting or filtering. Keep label taxonomy simple an
 
 Fairness selection uses completion history and recency so turns do not stay unbalanced.
 
+#### Primary & Standby
+
+- First assigned user is permanent primary
+- Other assigned users resolve to **Standby** state with lock icon
+- Claim gating by `standby_claim_mode`: anytime, on_overdue (after due date), manual_only
+- Primary pause → standby automatically activates
+- Primary unpause → turn snaps back to primary immediately
+- `open_rotation_cycle` lifts standby lock for one cycle
+- `allow_steal` is not compatible
+
 ### Rotation lock states
 
 Assignees can encounter these valid blocked states:
 
-- **Not My Turn (Rotation)**
+- **Standby** (Primary & Standby only)
+- **Not My Turn** (Rotation Simple/Smart)
 - **Missed (Locked)**
 
 ### Allow Steal (rotation-only overdue strategy)
@@ -278,13 +289,17 @@ If a return date (`paused_until`) is set, the system auto-clears the pause flag 
 
 - The paused user's turn is skipped during rotation advancement
 - If **all** assignees are paused, rotation freezes at the current position (no infinite loop)
-- On unpause, the user re-enters at the back of the rotation line
+- For primary-standby: when the primary unpauses, the turn snaps back to them immediately
+- For simple/smart rotation: on unpause, the user re-enters at the back of the rotation line
 
 ### What the admin should do before unpausing
 
 1. **Push Chores Forward** — move recurring chore due dates past the return date so the user doesn't immediately see overdue chores
 2. **Review rotation position** — the user may have lost their turn; use `set_rotation_turn` if needed
 3. **Clear persistent notifications** — stale overdue/missed notifications from before the pause remain visible
+
+> [!TIP]
+> The unpause service (`choreops.pause_user_chores` with `paused: false`) supports an optional `unpause_action` parameter that can shift past-due chores current as part of unpausing — see [Services Reference](Services:-Reference.md) for details.
 
 ### Gamification impact during pause
 
