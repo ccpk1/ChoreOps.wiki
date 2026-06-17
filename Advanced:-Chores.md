@@ -234,6 +234,8 @@ Fairness selection uses completion history and recency so turns do not stay unba
 - Other assigned users resolve to **Standby** state with lock icon
 - Claim gating by `standby_claim_mode`: anytime, on_overdue (after due date), manual_only
 - Primary pause → standby automatically activates
+- When multiple standbys and primary is paused, the turn rotates among
+  standbys in round-robin order (simple rotation) on each completion
 - Primary unpause → turn snaps back to primary immediately
 - `open_rotation_cycle` lifts standby lock for one cycle
 - `allow_steal` is not compatible
