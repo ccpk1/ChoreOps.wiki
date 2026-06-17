@@ -115,6 +115,14 @@ Operational values include:
 - `waiting`, `not_my_turn`, `missed`, `completed_by_other`
 - `claimed_in_part`, `approved_in_part` (group/global contexts)
 
+The `not_my_turn` / `standby` state is used by the **Primary & Standby** chore type
+(`completion_criteria: rotation_primary_standby`). The first assigned user is the
+permanent primary (always claimable). All other assigned users see `not_my_turn`
+(engine) → `standby` (UI) and their ability to claim is gated by the
+`standby_claim_mode` field (`anytime`, `on_overdue`, or `manual_only`). After any
+completion the turn resets to the primary. See the [Advanced guide](../Advanced:-Chores)
+for full details.
+
 ### Attribute groups
 
 Identity and metadata:
