@@ -45,6 +45,12 @@ The Add/Edit Chore form is organized into three sections.
 - Claim Lock Until Window
 - Custom Interval fields (only when custom frequency is selected)
 
+#### Frequency Options
+
+- **Custom (define period below)** — Reschedules from the current due date. Best for chores completed on time.
+- **Custom (Reschedule from completion date)** — Reschedules from when the chore was actually completed. Due date and time both shift to completion time.
+- **Custom (Reschedule from completion - date only)** — Reschedules from the completion date but keeps the original scheduled time. Prevents time drift when chores are completed late (e.g., due at noon, completed at 4pm → next due stays at noon, not 4pm).
+
 ### Advanced Configurations
 
 - Approval Reset Type
