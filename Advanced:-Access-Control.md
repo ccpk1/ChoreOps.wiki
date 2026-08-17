@@ -82,6 +82,19 @@ This means a non-admin user with approval capability is no longer treated as a g
 
 If you disable the admin approval option, Home Assistant admin accounts will no longer be able to approve chores or rewards through ChoreOps until you re-enable that option.
 
+### Admin button authorization (fail-closed)
+
+In **Options Flow → General Options**, ChoreOps includes **Enforce Authorization for Admin Buttons**.
+
+- Default: **enabled** (fail-closed)
+- Enabled: Admin buttons (approve/disapprove chore & reward, bonus, penalty, points adjust) require a **logged-in account**. Anonymous presses (`user_id=None`, e.g. from scripts/automations) are **denied**.
+- Disabled: Legacy fail-open behavior — anonymous presses are allowed (security risk: anyone able to reach the button can trigger admin actions).
+
+> [!IMPORTANT]
+> **Breaking change:** If you have automations or scripts that press admin buttons via `button.press`, they will be denied while this option is enabled. Migrate them to the equivalent **service** (`choreops.approve_chore`, `choreops.disapprove_chore`, `choreops.apply_bonus`, `choreops.apply_penalty`, `choreops.manual_adjust_points`), which are not gated by this option. See [Services: Reference](Services%3A-Reference).
+
+This option is independent of Kiosk Mode: Kiosk Mode only affects user-action buttons (claim/redeem/undo) and never bypasses admin button authorization.
+
 ---
 
 ## 🧩 Suggested Setup Patterns

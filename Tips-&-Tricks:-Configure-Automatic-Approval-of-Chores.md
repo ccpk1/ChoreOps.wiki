@@ -1,5 +1,8 @@
 ### 📝 **Chore System Auto-Approval Automations Overview**
 
+> [!IMPORTANT]
+> **Breaking change (admin button authorization):** As of the release that adds the **"Enforce Authorization for Admin Buttons"** option (default **enabled**), admin buttons (approve/disapprove chore & reward, bonus, penalty, points adjust) require a logged-in account and will **deny anonymous presses from scripts or automations**. The automations below therefore use the **`choreops.approve_chore` service** instead of pressing the approval button. If you have existing automations that press approval buttons via `button.press`, migrate them to the equivalent service (`choreops.approve_chore`, `choreops.disapprove_chore`, `choreops.apply_bonus`, `choreops.apply_penalty`, `choreops.manual_adjust_points`). If you need to keep the legacy behavior temporarily, disable the **"Enforce Authorization for Admin Buttons"** option in **Options Flow → General Options** (security risk: anyone able to reach the button can trigger admin actions).
+
 > [!NOTE]
 > This page is a reference for users who want to implement custom automation logic.
 > **For most users, the recommended approach is to use the built-in per-chore settings:**
@@ -9,7 +12,7 @@
 >
 > See [Configuration: Chores](Configuration%3A-Chores) for details on these built-in capabilities.
 
-These two Home Assistant automations are **NOT part of the ChoreOps system** but are designed to **work with it** to automatically handle chore approvals based on chore completion states. They are a **custom approach** to streamline the process by pressing the appropriate approval button when a chore is marked as **"claimed"**.
+These two Home Assistant automations are **NOT part of the ChoreOps system** but are designed to **work with it** to automatically handle chore approvals based on chore completion states. They are a **custom approach** to streamline the process by calling the **`choreops.approve_chore` service** when a chore is marked as **"claimed"**.
 
 Auto-approving chores can simplify your chore management system by **reducing the need for manual approvals** in certain scenarios. This solution is compatible with the **ChoreOps integration**, providing **flexibility and customization** to suit your family’s needs.
 
@@ -26,7 +29,7 @@ This automation ensures that any **claimed** chore that has not yet been approve
 **How It Works:**
 
 - ✅ **Trigger:** Runs at **11:45 PM** every day.
-- ✅ **Action:** Finds all chore sensors that are **still in "claimed" status** and **presses the matching approval button**.
+- ✅ **Action:** Finds all chore sensors that are **still in "claimed" status** and calls the **`choreops.approve_chore` service** for each.
 
 **Example Use Case:**
 
@@ -42,12 +45,12 @@ This automation automatically approves **any chore** for the selected user a few
 **How It Works:**
 
 - ✅ **Trigger:** Runs when **any chore sensor** (`sensor.<user>_chore_status_*`) changes to `"claimed"` for at least 10 seconds.
-- ✅ **Action:** Finds the matching approval button (`button.<user>_chore_approval_*`) and **presses it automatically**.
+- ✅ **Action:** Calls the **`choreops.approve_chore` service** for each claimed chore.
 - ✅ **Fully Dynamic:** Automatically handles **all chores** for the user without needing a list of specific chores.
 
 **Example Use Case:**
 
-- When **`sensor.kaden_chore_status_make_bed`** changes to `"claimed"`, the system **presses** **`button.kaden_chore_approval_make_bed`** automatically.
+- When **`sensor.kaden_chore_status_make_bed`** changes to `"claimed"`, the system **approves** it automatically via the service.
 
 ---
 
@@ -59,14 +62,12 @@ This automation automatically approves **only specific chores** for the user wit
 **How It Works:**
 
 - ✅ **Trigger:** Runs when **specific chore sensors** (`sensor.<user>_chore_status_*`) reach the `"claimed"` state for at least 10 seconds.
-- ✅ **Action:** Dynamically matches and **presses the corresponding approval button**.
+- ✅ **Action:** Calls the **`choreops.approve_chore` service** for the designated chore.
 - ✅ **Targeted Control:** Approves **only designated chores**, offering **more granular control**.
 
 **Example Use Case:**
 
 - Automatically approve only **`empty_dishwasher`** and **`put_laundry_away`** chores for Kaden.
-  - `sensor.kaden_chore_status_empty_dishwasher` → `button.kaden_chore_approval_empty_dishwasher`
-  - `sensor.kaden_chore_status_put_laundry_away` → `button.kaden_chore_approval_put_laundry_away`
 
 ---
 
@@ -108,34 +109,28 @@ This setup offers maximum **flexibility**—whether you want to **auto-approve e
 ```yaml
 alias: Approve all open claims at 11:45PM
 description: >-
-  Automatically presses the correct approval button for claimed chores that were
-  not acted
+  Automatically approves claimed chores that were not acted on by calling the
+  choreops.approve_chore service.
 triggers:
   - trigger: time
     at: "23:45:00"
 conditions: []
 actions:
   - variables:
-      approval_button: |-
-        {% set sensors = expand(states.sensor)
+      claimed_chores: |-
+        {% set chores = expand(states.sensor)
                         | selectattr('entity_id', 'match', '^sensor\..*_chore_status_.*')
                         | selectattr('state', 'equalto', 'claimed')
-                        | map(attribute='entity_id')
                         | list %}
-
-        {% if sensors | count > 0 %}
-          {{ sensors | map('regex_replace', '^sensor\.kc_([a-zA-Z0-9_]+)_chore_status_', 'button.kc_\\1_chore_approval_') | list }}
-        {% else %}
-          none
-        {% endif %}
-  - choose:
-      - conditions:
-          - condition: template
-            value_template: "{{ approval_button != 'none' }}"
-        sequence:
-          - target:
-              entity_id: "{{ approval_button }}"
-            action: button.press
+        {{ chores }}
+  - repeat:
+      for_each: "{{ claimed_chores }}"
+      sequence:
+        - service: choreops.approve_chore
+          data:
+            approver_name: "Auto-Approval"
+            user_name: "{{ repeat.item.attributes.get('user_name', '') }}"
+            chore_name: "{{ repeat.item.attributes.get('chore_name', '') }}"
 mode: single
 ```
 
@@ -143,7 +138,7 @@ mode: single
 
 ```yaml
 alias: Auto approve all chores for Kidname
-description: Automatically presses the correct approval button for claimed chores.
+description: Automatically approves claimed chores for the user via the choreops.approve_chore service.
 trigger:
   - platform: template
     value_template: >-
@@ -156,25 +151,20 @@ trigger:
       seconds: 5
 action:
   - variables:
-      approval_button: >-
-        {% set sensor = expand(states.sensor)
+      claimed_chores: >-
+        {% set chores = expand(states.sensor)
                         | selectattr('entity_id', 'match', '^sensor\\.kc_kidname_chore_status_.*')
                         | selectattr('state', 'equalto', 'claimed')
-                        | map(attribute='entity_id')
-                        | first %}
-        {% if sensor %}
-          {{ sensor | regex_replace('^sensor\\.kc_([a-zA-Z0-9_]+)_chore_status_', 'button.kc_\\1_chore_approval_') }}
-        {% else %}
-          none
-        {% endif %}
-  - choose:
-      - conditions:
-          - condition: template
-            value_template: "{{ approval_button != 'none' }}"
-        sequence:
-          - service: button.press
-            target:
-              entity_id: "{{ approval_button }}"
+                        | list %}
+        {{ chores }}
+  - repeat:
+      for_each: "{{ claimed_chores }}"
+      sequence:
+        - service: choreops.approve_chore
+          data:
+            approver_name: "Auto-Approval"
+            user_name: "{{ repeat.item.attributes.get('user_name', '') }}"
+            chore_name: "{{ repeat.item.attributes.get('chore_name', '') }}"
 mode: single
 ```
 
@@ -192,22 +182,24 @@ trigger:
       seconds: 10
 action:
   - variables:
-      approval_button: >-
+      chore_name: >-
         {% if trigger.entity_id is defined and
            trigger.entity_id.startswith('sensor.kc_') and
            '_chore_status_' in trigger.entity_id %}
-          {{ trigger.entity_id | regex_replace('^sensor\\.kc_([a-zA-Z0-9_]+)_chore_status_', 'button.kc_\\1_chore_approval_') }}
+          {{ trigger.entity_id.split('_chore_status_')[-1] }}
         {% else %}
           none
         {% endif %}
   - choose:
       - conditions:
           - condition: template
-            value_template: "{{ approval_button != 'none' }}"
+            value_template: "{{ chore_name != 'none' }}"
         sequence:
-          - service: button.press
-            target:
-              entity_id: "{{ approval_button }}"
+          - service: choreops.approve_chore
+            data:
+              approver_name: "Auto-Approval"
+              user_name: "Kidname"
+              chore_name: "{{ chore_name }}"
 mode: single
 ```
 
@@ -225,7 +217,7 @@ mode: single
 
 - ✅ Click **Save** to create the automation.
 - ✅ Have your kid claim a chore
-- ✅ Confirm that the matching approval button is pressed automatically.
+- ✅ Confirm that the matching chore is approved automatically.
 
 ---
 

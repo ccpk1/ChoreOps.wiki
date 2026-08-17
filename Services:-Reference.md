@@ -6,6 +6,9 @@
 
 ChoreOps currently provides **27 service actions** in the `choreops` domain.
 
+> [!IMPORTANT]
+> **Services are the recommended path for automation/admin actions.** As of the release that adds the **"Enforce Authorization for Admin Buttons"** option (default **enabled**), admin **buttons** (approve/disapprove chore & reward, bonus, penalty, points adjust) require a logged-in account and will **deny anonymous presses from scripts or automations**. The equivalent **services** below (e.g. `choreops.approve_chore`, `choreops.apply_bonus`, `choreops.apply_penalty`, `choreops.manual_adjust_points`) are **not** gated by that option and remain the correct way to trigger admin actions from automations/scripts. If you have automations that press admin buttons via `button.press`, migrate them to the equivalent service.
+
 > [!NOTE]
 > **Role field names are part of the API contract**:
 >
