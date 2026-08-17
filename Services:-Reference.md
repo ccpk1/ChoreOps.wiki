@@ -127,6 +127,48 @@ data:
 response_variable: report_response
 ```
 
+### `choreops.get_ledger`
+
+- **Optional**: `user_name`, `limit`
+- **Purpose**: Return a structured dump of point ledger entries (response-first service). Use for auditing point transactions, such as manual adjustments.
+
+Fields:
+
+- `user_name`: Optional filter. If omitted, includes all users.
+- `limit`: Maximum number of **most-recent** entries to return per the response. Defaults to `1000`.
+
+Response shape (single user):
+
+```yaml
+response:
+  assignee_id: "..."
+  assignee_name: "Sarah"
+  count: 5
+  limit: 1000
+  truncated: false
+  summary: { total_earned: 10.0, total_spent: 4.0, net: 6.0 }
+  entries:
+    - timestamp: "..."
+      amount: 10.0
+      balance_after: 40.0
+      source: "manual"
+      source_label: "Adjustment"
+      item_name: "For being a very good kid"
+      reference_id: null
+```
+
+When `user_name` is omitted (all users), each entry also includes `internal_id` and `name` so you can filter by assignee.
+
+> [!NOTE]
+> **Ledger retention**: The ledger holds a **maximum of 1000 entries per user**, but is primarily governed by the **"Daily Data Retention"** setting in **Options Flow → General Options** (default 14 days). Entries older than that window are pruned on the next transaction, so the dump is limited to roughly the retention window of history.
+
+```yaml
+action: choreops.get_ledger
+data:
+  user_name: "Alex"
+response_variable: ledger
+```
+
 ---
 
 ## 2) Scheduling and resets
