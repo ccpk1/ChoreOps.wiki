@@ -117,6 +117,42 @@ Daily badges use a simplified reset model and typically do not expose full sched
 > [!WARNING]
 > If you expect automatic resets, make sure your configuration actually defines a repeatable next cycle. End date alone does not guarantee rollover.
 
+### Cycle alignment (Weekly vs Week-End)
+
+Reset frequencies fall into two families:
+
+- **Rolling cycles** count forward from the cycle start date, so cycles keep the
+  same weekday you created the badge on.
+- **Calendar-aligned cycles** end on a fixed calendar boundary, so resets always
+  land on the weekend, month end, quarter end or year end.
+
+| Frequency       | Cycle boundary                                    | Created Wed 9 Sep, ends |
+| --------------- | ------------------------------------------------- | ----------------------- |
+| **Daily**       | Single day                                        | 9 Sep                   |
+| **Weekly**      | Rolling, +7 days from start                       | 16 Sep                  |
+| **Biweekly**    | Rolling, +14 days from start                      | 23 Sep                  |
+| **Monthly**     | Rolling, same day next month                      | 9 Oct                   |
+| **Week-End**    | Calendar aligned, Sunday 23:59                    | 13 Sep                  |
+| **Month-End**   | Calendar aligned, last day of month               | 30 Sep                  |
+| **Quarter-End** | Calendar aligned, last day of Mar/Jun/Sep/Dec     | 30 Sep                  |
+| **Year-End**    | Calendar aligned, last day of December            | 31 Dec                  |
+
+**Weekly is not the same as Week-End.** Weekly gives every assignee a full seven
+days from when the badge cycle starts. Week-End aligns the reset to the end of
+the calendar week so it always lands on a Sunday. Choose **Week-End** when you
+want "reset at the end of this week".
+
+> [!NOTE]
+> Calendar-aligned cycles end at the next calendar boundary. A Week-End badge
+> created on a Sunday therefore has a cycle ending that same day.
+
+### Changing the frequency
+
+Editing a badge keeps the previously stored start and end dates, because those
+dates anchor the cycle window. Selecting a different frequency alone does not
+recalculate them. To move the cycle to the new frequency, clear the end date
+(and start date) while editing, then save.
+
 ---
 
 ## Practical patterns
@@ -166,6 +202,9 @@ Daily badges use a simplified reset model and typically do not expose full sched
 - Confirm frequency is not **None**
 - For custom schedules, confirm interval and interval unit are both set
 - Verify the badge has a valid cycle boundary to advance into
+- If you recently changed the frequency, check the stored end date: changing the
+  frequency keeps the old start and end dates, so clear them to recalculate
+- Check the cycle alignment above to confirm the reset lands when you expect
 
 ---
 
@@ -178,4 +217,4 @@ Daily badges use a simplified reset model and typically do not expose full sched
 
 ---
 
-**Last Updated**: March 2026 (dashboard terminology bridge for Quest badge wording)
+**Last Updated**: September 2026 (cycle alignment: Weekly vs Week-End)
