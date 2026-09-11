@@ -340,7 +340,7 @@ data:
 ### `choreops.create_chore`
 
 - **Required**: `name`, `assigned_user_names`
-- **Optional**: `points`, `description`, `icon`, `labels`, `frequency`, `applicable_days`, `completion_criteria`, `approval_reset_type`, `pending_claims`, `overdue_handling`, `chore_claim_lock_until_window`, `auto_approve`, `due_date`, `due_window_offset`, `due_reminder_offset`
+- **Optional**: `points`, `description`, `icon`, `labels`, `frequency`, `applicable_days`, `completion_criteria`, `approval_reset_type`, `pending_claims`, `overdue_handling`, `chore_claim_lock_until_window`, `auto_approve`, `due_date`, `due_window_offset`, `due_reminder_offset`, `notify_on_claim`, `notify_on_approval`, `notify_on_disapproval`, `notify_on_overdue`, `notify_on_due_window`, `notify_due_reminder`
 - **Returns**: `chore_id`
 
 ### `choreops.update_chore`
@@ -389,6 +389,45 @@ data:
   name: "Family Dinner Prep"
   assigned_user_names: ["*"]
 ```
+
+**Notification fields** (all optional):
+
+| Field | Default | Controls |
+|---|---|---|
+| `notify_on_claim` | enabled | Approver is notified when the chore is claimed |
+| `notify_on_approval` | enabled | Assignee is notified when the chore is approved |
+| `notify_on_disapproval` | enabled | Assignee is notified when the chore is disapproved |
+| `notify_on_overdue` | enabled | Assignee and approver are notified when the chore is overdue |
+| `notify_on_due_window` | disabled | Assignee is notified when the due window opens |
+| `notify_due_reminder` | enabled | Assignee is notified at the configured due reminder offset |
+
+> [!IMPORTANT]
+> **Omit a notification field to leave the current setting unchanged.** Setting a
+> field to `false` disables that notification. For example, calling `update_chore`
+> with only `points` never disturbs your notification settings.
+
+```yaml
+# Silence the due-window prompt on a routine chore
+action: choreops.update_chore
+data:
+  name: "Tidy Room"
+  notify_on_due_window: false
+
+# Only alert when this chore is overdue
+action: choreops.create_chore
+data:
+  name: "Clean Garage"
+  assigned_user_names: ["Sam"]
+  notify_on_claim: false
+  notify_on_approval: false
+  notify_on_disapproval: false
+  notify_due_reminder: false
+  notify_on_overdue: true
+```
+
+> [!NOTE]
+> `completion_criteria` can be set when creating a chore but cannot be changed by
+> `update_chore`. Change completion criteria from the ChoreOps config flow instead.
 
 > [!NOTE]
 > **Due date auto-generation**: When `add` or `replace` assigns a user to an

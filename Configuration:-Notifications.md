@@ -145,6 +145,12 @@ Two URL fields are available in each user's **Admin and approval options** secti
 
 This lets you keep reminders on for high-priority chores while silencing routine chores.
 
+The same options are available to automations through `choreops.create_chore` and
+`choreops.update_chore` using `notify_on_claim`, `notify_on_approval`,
+`notify_on_disapproval`, `notify_on_overdue`, `notify_on_due_window`, and
+`notify_due_reminder`. Omit a field to leave its current setting unchanged. See
+[Services Reference](Services%3A-Reference#4-chore-crud) for defaults and examples.
+
 ---
 
 ## Language behavior

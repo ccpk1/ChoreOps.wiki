@@ -58,7 +58,7 @@ The Add/Edit Chore form is organized into three sections.
 - Auto Approve
 - Overdue Handling
 - Due Reminder Offset
-- Notifications
+- Notifications — choose which chore events alert you (claim, approval, disapproval, due window, reminder, overdue)
 - Show on Calendar
 - Labels
 
