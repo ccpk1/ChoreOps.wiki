@@ -196,6 +196,19 @@ Chore state is determined by the interaction of **five configuration drivers**:
 
 **State Formula**: `State = f(CompletionCriteria, Frequency, ApprovalResetType, PendingClaimAction, OverdueHandling)`
 
+> [!NOTE]
+> **Turn-holder anchored rotation.** `rotation_simple_from_turn_holder` behaves as
+> `rotation_simple` everywhere except the rotation anchor: `_advance_rotation()`
+> resolves the anchor as the current turn holder instead of the completer. It also
+> advances at the boundary for any prior state (not just APPROVED), so a chore
+> nobody completed still rotates. The boundary owns that advance, and the reset
+> path suppresses its own advance via the `suppress_rotation_advance` flag to
+> avoid a double step.
+>
+> `never_overdue_clear_at_approval_reset` mirrors `never_overdue` for presentation
+> (it is excluded from `can_be_overdue` and maps to derived `due` past the due
+> date) but adds a boundary reset for uncompleted chores.
+
 ### Chore State quick reference
 
 Use this as the practical interpretation of chore status in dashboards and sensors.

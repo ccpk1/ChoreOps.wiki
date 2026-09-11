@@ -112,7 +112,17 @@ One assignee completes for the group.
 Strict turn order for assigned assignees.
 
 - Only the current turn-holder can claim before overdue (unless cycle override is used)
-- Turn advances in list order
+- Turn advances in list order from whoever completed the chore
+
+### Rotation Simple (Advance From Current Turn Holder)
+
+Strict turn order, anchored on the turn holder rather than the completer.
+
+- Same behaviour as **Rotation Simple** in every other respect
+- The turn advances from the current turn holder, so a steal-and-complete does not
+  move the turn on from the stealer
+- Pairs with **Never overdue, reset at approval boundary** for a chore that keeps
+  rotating even when nobody completes it
 
 ### Rotation Smart
 
@@ -232,12 +242,34 @@ Defines late behavior for the Chore.
 Common options include:
 
 - Never overdue
+- Never overdue, reset at approval boundary
 - Overdue at due date
 - Clear overdue at approval boundary
 - Clear overdue immediately on late completion
 - Clear and mark missed
 - Mark missed and lock
 - Allow steal until approval boundary (rotation only)
+
+> [!TIP]
+> **Never overdue** keeps a chore past due from ever being treated as late, but it
+> does not reset. An uncompleted chore therefore stays where it is until someone
+> completes it.
+>
+> **Never overdue, reset at approval boundary** is the same never-overdue
+> presentation, but the chore starts a fresh cycle at each approval boundary even
+> if nobody completed it. Use this when you want the chore to reappear each cycle
+> without chasing anyone, or without the chore sitting stale in the dashboard.
+>
+> It requires all three of: a due date, a recurring frequency, and a midnight
+> approval reset type (once or multiple times per day). Those combinations are
+> enforced when you save the chore.
+
+> [!NOTE]
+> **Which day does the reset land on?** The boundary only acts once the due date
+> has passed, so the due **time** decides the changeover day. A weekly chore due
+> Saturday at 11:59 PM changes over on Sunday. The same chore due Saturday at
+> 12:00 AM is treated as due at the very *start* of Saturday, which can look like
+> it skips a day. If you want a chore due *on* a given day, use 11:59 PM.
 
 > [!WARNING]
 > **Allow steal** is rotation-only and requires compatible rotation + approval boundary settings. See [Chore Advanced Features](Advanced%3A-Chores) for exact compatibility.
@@ -273,3 +305,6 @@ Start simple, then refine:
 - Assignee cannot claim: check current state and lock reason (waiting / not my turn / missed)
 - Daily Multi not prompting: ensure required base schedule fields are set before helper step
 - Rotation confusion: verify completion criteria is rotation mode and assigned-user order is correct
+- Chore never turns over though nobody completes it: add **Never overdue, reset at approval boundary** (the reset is what triggers the new cycle)
+- Turn lands on the wrong user after a steal: use **Advance From Current Turn Holder** so the turn follows the calendar rather than the completer
+- Chore resets every night instead of once per cycle: check the due date is set and the frequency is recurring — the reset only fires once the due date has passed

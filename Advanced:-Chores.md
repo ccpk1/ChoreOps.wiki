@@ -221,6 +221,33 @@ Use labels when they improve sorting or filtering. Keep label taxonomy simple an
 - Turn-holder only before overdue unlocks
 - Strict order advancement
 
+#### Rotation Simple (Advance From Current Turn Holder)
+
+- Same strict order as **Rotation Simple**, with one difference: the turn advances
+  from whoever currently holds it, not from whoever last completed it
+- Before due: only the turn holder can claim
+- After due: if **Allow Steal** is configured, another assignee can claim (see below)
+- `allow_steal` **is** compatible with this type
+
+> [!NOTE]
+> **Why the anchor matters.** With plain **Rotation Simple**, completing the chore
+> is what moves the turn on. A user who never completes keeps the turn, and if
+> someone else steals and completes the chore, the turn advances from *them*.
+>
+> With **Advance From Current Turn Holder**, the turn always moves on from the
+> current holder — including when another user steals and completes. Combined with
+> **Never overdue, reset at approval boundary**, the turn keeps rotating even when
+> nobody does the chore at all.
+
+> [!IMPORTANT]
+> **Pair it with the reset option.** Advance From Current Turn Holder changes *who
+> gets the next turn*; it does not by itself reset an uncompleted chore. For a chore
+> that should rotate on regardless of completion, set **Overdue Handling** to
+> **Never overdue, reset at approval boundary** as well.
+>
+> Choose **Rotation Simple** when a completed chore should drive the rotation, and
+> **Advance From Current Turn Holder** when the calendar should drive it.
+
 #### Rotation Smart
 
 - Turn-holder only before overdue unlocks
@@ -245,7 +272,7 @@ Fairness selection uses completion history and recency so turns do not stay unba
 Assignees can encounter these valid blocked states:
 
 - **Standby** (Primary & Standby only)
-- **Not My Turn** (Rotation Simple/Smart)
+- **Not My Turn** (Rotation Simple / Smart / Advance From Current Turn Holder)
 - **Missed (Locked)**
 
 ### Allow Steal (rotation-only overdue strategy)
@@ -256,10 +283,15 @@ Assignees can encounter these valid blocked states:
 - After due: other assigned assignees can claim (steal window)
 - If nobody completes before boundary: overdue policy resolves and turn advances
 
+> [!NOTE]
+> With **Advance From Current Turn Holder**, a steal still advances the turn from
+> the **current holder**, not from the user who stole and completed the chore.
+
 > [!WARNING]
 > Allow Steal is valid only when all are true:
 >
-> - Completion criteria is `rotation_simple` or `rotation_smart`
+> - Completion criteria is `rotation_simple`, `rotation_smart`, or
+>   `rotation_simple_from_turn_holder`
 > - Approval reset type is once-per-day style
 > - Due date is set
 

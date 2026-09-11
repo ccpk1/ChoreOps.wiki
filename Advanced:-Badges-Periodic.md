@@ -44,6 +44,7 @@ Single-claimer criteria:
 - **Shared First** (`shared_first`)
 - **Rotation Simple** (`rotation_simple`)
 - **Rotation Smart** (`rotation_smart`)
+- **Advance From Current Turn Holder** (`rotation_simple_from_turn_holder`)
 
 **Why this can fail:**
 
@@ -62,7 +63,7 @@ Quick compatibility guide:
 
 - **`shared_all`**: usually safe for completionist targets
 - **`shared_first`**: high trap risk
-- **`rotation_simple` / `rotation_smart`**: high trap risk unless turn cadence fits the badge window
+- **`rotation_simple` / `rotation_smart` / `rotation_simple_from_turn_holder`**: high trap risk unless turn cadence fits the badge window
 
 ### 5. Special occasions
 

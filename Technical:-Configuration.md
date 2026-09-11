@@ -112,9 +112,9 @@ Below are the specific fields managed by `flow_helpers` for each entity type. Th
 - **Basics:** Name, Description, Icon, Labels, Points.
 - **Assignment:** Assigned Assignees (Multi-select).
 - **Logic:**
-  - _Completion Criteria:_ Independent (Per-assignee), Shared (All must do it), Shared First (Race to finish).
+  - _Completion Criteria:_ Independent (Per-assignee), Shared (All must do it), Shared First (Race to finish), Rotation Simple, Rotation Smart, Primary & Standby, Advance From Current Turn Holder (Rotation Simple anchored on the turn holder).
   - _Approval Reset:_ At Midnight (Once/Multi), At Due Date (Once/Multi), Upon Completion.
-  - _Overdue Handling:_ Mark overdue, ignore, or reset.
+  - _Overdue Handling:_ Mark overdue, ignore, reset, or never overdue with a reset at the approval boundary.
   - _Auto-Approve:_ Skip approver approval step.
 - **Schedule:**
   - _Frequency:_ Daily, Weekly, Monthly, Custom, etc.
