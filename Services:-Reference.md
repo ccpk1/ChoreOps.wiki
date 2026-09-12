@@ -340,7 +340,7 @@ data:
 ### `choreops.create_chore`
 
 - **Required**: `name`, `assigned_user_names`
-- **Optional**: `points`, `description`, `icon`, `labels`, `frequency`, `applicable_days`, `completion_criteria`, `approval_reset_type`, `pending_claims`, `overdue_handling`, `chore_claim_lock_until_window`, `auto_approve`, `due_date`, `due_window_offset`, `due_reminder_offset`, `notify_on_claim`, `notify_on_approval`, `notify_on_disapproval`, `notify_on_overdue`, `notify_on_due_window`, `notify_due_reminder`
+- **Optional**: `points`, `description`, `icon`, `labels`, `frequency`, `applicable_days`, `completion_criteria`, `approval_reset_type`, `pending_claims`, `overdue_handling`, `chore_claim_lock_until_window`, `auto_approve`, `due_date`, `due_window_offset`, `due_reminder_offset`, `notify_on_claim`, `notify_on_approval`, `notify_on_disapproval`, `notify_on_overdue`, `notify_on_due_window`, `notify_due_reminder`, `show_on_calendar`
 - **Returns**: `chore_id`
 
 ### `choreops.update_chore`
@@ -428,6 +428,24 @@ data:
 > [!NOTE]
 > `completion_criteria` can be set when creating a chore but cannot be changed by
 > `update_chore`. Change completion criteria from the ChoreOps config flow instead.
+
+**Calendar visibility** (optional):
+
+| Field | Default | Controls |
+|---|---|---|
+| `show_on_calendar` | enabled | Whether the chore appears on the ChoreOps calendar |
+
+Omit `show_on_calendar` to leave the current setting unchanged. Setting it to
+`false` hides the chore from the calendar without affecting its schedule,
+notifications, or points.
+
+```yaml
+# Hide a background chore from the family calendar
+action: choreops.update_chore
+data:
+  name: "Deep Clean Fridge"
+  show_on_calendar: false
+```
 
 > [!NOTE]
 > **Due date auto-generation**: When `add` or `replace` assigns a user to an
