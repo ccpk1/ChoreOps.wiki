@@ -136,4 +136,4 @@ Use achievements when you want:
 
 ---
 
-**Last Updated**: February 2026
+**Last Updated**: September 2026 (streak achievements aligned with badge streaks)

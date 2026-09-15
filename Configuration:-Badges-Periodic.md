@@ -287,4 +287,4 @@ recalculate them. To move the cycle to the new frequency, clear the end date
 
 ---
 
-**Last Updated**: September 2026 (cycle alignment: Weekly vs Week-End)
+**Last Updated**: September 2026 (streak and days semantics: eligible occurrences, neutral days)
