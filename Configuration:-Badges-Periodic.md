@@ -189,8 +189,9 @@ Two exceptions worth knowing, because either can look like a bug:
   the due-date scoping described above. A non-due chore is an impossible obstacle
   to a percentage but extra credit to a count.
 - **A selected chore with no schedule at all** (one-time, no due date) counts on
-  **every** day. It is genuinely owed — there is no date that says otherwise — so
-  excluding it would silently ignore a chore you explicitly selected.
+  **every** day and is treated as if it were **daily**. Complete it every day and
+  the streak builds; skip a day and it breaks. The system has to infer an intent,
+  and daily is the only sensible reading — "streak" already means consecutive days.
 
 > [!TIP]
 > Streak and Days badges now respect each chore's schedule, so a chore that is not
@@ -201,6 +202,9 @@ Two exceptions worth knowing, because either can look like a bug:
 > advances only once a month, so "7 in a row" takes seven months. If you want a
 > badge that recognises steady effort on a less frequent chore, prefer a
 > count-based or points-based target, or scope the badge to the daily chores.
+> **This matters most for occasional chores** like "clean the garage": because an
+> unscheduled chore counts as daily, a streak badge over it will reset often. Use
+> a count-based target for those instead.
 
 > [!NOTE]
 > **Upgrading:** in-progress streak and days counts are **not** converted. Counts
@@ -256,6 +260,8 @@ recalculate them. To move the cycle to the new frequency, clear the end date
 - Confirm schedule window boundaries
 - For one-time windows, verify the current date is still inside the configured window
 - Remember that a **missed occurrence breaks the streak on the following day**, not on the day it was missed
+- If a chore with no due date is in scope, remember it is treated as **daily**, so leaving it undone for a day breaks the streak
+- If a streak was lost with no obvious missed day, the chore's scheduling data may be unreadable. A streak is never silently preserved over bad data, so please report it — the lost streak is a symptom rather than the problem
 
 ### Daily target feels impossible
 

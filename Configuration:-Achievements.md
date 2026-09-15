@@ -63,17 +63,14 @@ Use achievements when you want:
 - Completing the achievement awards configured points
 - Completed state remains available for history/reporting
 
-> [!WARNING]
-> **Streak-type achievements still use calendar days, unlike badge streaks.**
-> An achievement streak currently requires the tracked chore to have been
-> completed **today or yesterday**, so a chore that is not due daily can reset an
-> achievement streak even when nothing was missed. This is a known limitation and
-> is scheduled to be brought in line with badge streaks in a later release.
+> [!NOTE]
+> **Streak-type achievements count consecutive occurrences**, the same as badge
+> streaks. A day the chore is not due is neutral and does not reset the
+> achievement, so a weekly chore completed on two consecutive due dates builds a
+> streak of 2. A missed occurrence ends it on the following day.
 >
-> Until then, expect different numbers from the two systems for non-daily chores:
-> a badge streak counts occurrences, while an achievement streak counts calendar
-> days. See [Configuration: Badges (Periodic)](Configuration%3A-Badges-Periodic#streak-and-days-semantics)
-> for the occurrence-based definition that badges use.
+> See [Configuration: Badges (Periodic)](Configuration%3A-Badges-Periodic#streak-and-days-semantics)
+> for the full definition, which both systems now share.
 
 > [!TIP]
 > Start with clear, easy-to-understand milestones first, then add more advanced achievement types after your household workflow is stable.

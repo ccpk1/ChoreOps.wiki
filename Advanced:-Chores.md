@@ -344,15 +344,19 @@ If a return date (`paused_until`) is set, the system auto-clears the pause flag 
 
 ### Chore streaks vs badge streaks
 
-Chore-level streaks and badge **Streak** targets use the same definition: they
-count consecutive **occurrences** of the chore, so a day the chore is not due is
-neutral and does not break the streak. A weekly Monday chore completed on
-consecutive Mondays builds a streak of 2, not 0.
+Chore-level streaks, badge **Streak** targets and streak-type **achievements** all
+use the same definition: they count consecutive **occurrences** of the chore, so a
+day the chore is not due is neutral and does not break the streak. A weekly Monday
+chore completed on consecutive Mondays builds a streak of 2, not 0.
 
-The two differ only in how they treat a pause, which is why the entry above is
-specific to chore streaks. Badge streaks are evaluated against whether a chore was
-owed, so see [Configuration: Badges (Periodic)](Configuration%3A-Badges-Periodic#streak-and-days-semantics)
-for the badge rules, including neutral days and how a missed occurrence is handled.
+A chore with **no schedule at all** (one-time, no due date) is treated as if it
+were **daily**, because there is no intent to read from the configuration: do it
+every day and the streak builds, skip a day and it breaks.
+
+The systems differ only in how they treat a pause, which is why the entry above is
+specific to chore streaks. Badge and achievement streaks are evaluated against
+whether a chore was owed, so see [Configuration: Badges (Periodic)](Configuration%3A-Badges-Periodic#streak-and-days-semantics)
+for the shared rules, including neutral days and how a missed occurrence is handled.
 
 ### See also
 
