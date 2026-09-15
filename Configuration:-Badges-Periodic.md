@@ -213,6 +213,67 @@ Two exceptions worth knowing, because either can look like a bug:
 > Because a chore that is not due no longer counts against the day, some badges
 > may advance more readily than before — this is the intended fix.
 
+### Repairing a broken streak
+
+Sometimes a streak breaks for a reason that has nothing to do with effort — illness,
+travel, a family event. `choreops.repair_badge_streak` puts it back without editing
+storage by hand.
+
+```yaml
+service: choreops.repair_badge_streak
+data:
+  user_name: Jack
+  badge_name: Wildfire Bronze
+  reason: "Home sick Monday"
+  approver_name: John
+```
+
+The badge carries on from where it left off: the next day the chores are done, the
+streak advances rather than restarting.
+
+**How the restore value is chosen**
+
+- **Omit `badge_streak_count`** and the highest value from the **last 5 days** is
+  used — normally the streak you had before the break. This is the usual choice.
+- **Include `badge_streak_count`** to set a specific value instead. No maximum is
+  enforced: an admin may set any value, including a value higher than the streak
+  ever reached, or repair a streak that is still running.
+
+**Things worth knowing**
+
+- **It needs an admin.** The service is management-authorised, like manual points
+  adjustments.
+- **Only the last 5 days are retained.** A break older than that has nothing to
+  restore from, and the service says so rather than guessing. Streak history also
+  only starts building from the release that added it, so breaks from before then
+  cannot be restored.
+- **Badges only.** Chore streaks and achievement streaks are separate values and are
+  not changed by this service.
+- **Restoring above the badge's threshold re-awards it** on the next evaluation —
+  expected, not a bug.
+- **Every repair is logged** with the reason and who authorised it, and fires a
+  `choreops_badge_streak_repaired` event so you can build your own rules.
+
+**Checking what was retained**
+
+The badge progress sensor exposes a `streak_history` attribute: a map of date to
+streak count for the retained days. After a break the pre-break value is still
+visible there, which is the number a repair would restore. Note this is more useful
+than the sensor's own state, which is a percentage capped at 100% and so cannot show
+a long streak.
+
+**Building "earn back your streak"**
+
+The event carries `user_id`, `user_name`, `badge_id`, `badge_name`, `restored_count`,
+`source` (`history` or `manual`), `reason` and `approver_name`. A common pattern is to
+fire the repair only once a bonus chore has been done the next day, mirroring how
+language-learning apps let you re-earn a streak.
+
+> [!TIP]
+> If you know a child will be away, **pausing their chores in advance** is usually
+> simpler than repairing afterwards — a day with nothing owed is neutral, so the
+> streak holds on its own.
+
 ### Changing the frequency
 
 Editing a badge keeps the previously stored start and end dates, because those
@@ -276,6 +337,14 @@ recalculate them. To move the cycle to the new frequency, clear the end date
   frequency keeps the old start and end dates, so clear them to recalculate
 - Check the cycle alignment above to confirm the reset lands when you expect
 
+### Streak repair refused
+
+- If it says the badge "does not track a streak", the badge's target type is not one
+  of the Streak variants. Only those carry a streak to repair.
+- If it says there is "nothing to restore from", either the break is older than the
+  5 retained days, or the streak broke before the history feature existed. Pass
+  `badge_streak_count` explicitly to set a value regardless.
+
 ---
 
 ## Related docs
@@ -287,4 +356,4 @@ recalculate them. To move the cycle to the new frequency, clear the end date
 
 ---
 
-**Last Updated**: September 2026 (streak and days semantics: eligible occurrences, neutral days)
+**Last Updated**: September 2026 (streak repair service; badge streak history)
