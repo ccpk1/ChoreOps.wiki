@@ -178,6 +178,21 @@ Optional day filter for when a Chore is active.
 For no-due-date `Daily` chores, applicable days act as weekday gating.
 For recurrence types that require a due date, applicable days refine the dated schedule rather than replace the due date.
 
+### How the schedule affects streaks
+
+The schedule decides which days count toward a streak. A streak counts
+consecutive **occurrences** of the chore, so a day the chore is not due is neutral
+and does not break it:
+
+- A Mon/Wed/Fri chore completed on Mon, Wed and Fri builds a streak of **3**.
+- A weekly chore completed on two consecutive due dates builds a streak of **2**,
+  even though seven calendar days passed.
+
+A scheduled occurrence that is skipped breaks the streak on the **following** day,
+not on the day it was missed. See
+[Configuration: Badges (Periodic)](Configuration%3A-Badges-Periodic#streak-and-days-semantics)
+for the full rules, including how badge streaks treat neutral days.
+
 ### Due Window and Claim Lock
 
 Use together to control early claiming behavior.

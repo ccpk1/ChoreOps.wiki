@@ -337,10 +337,22 @@ If a return date (`paused_until`) is set, the system auto-clears the pause flag 
 
 ### Gamification impact during pause
 
-- **Streaks**: Always break on the first midnight with no completion — no chores were done on those days
+- **Streaks**: Break at the end of the first day with no completions, so a paused day ends the streak — no chores were done on that day
 - **Cumulative badges**: May demote if the pause is long enough to miss a maintenance threshold
 - **Time-limited challenges**: The clock keeps ticking — deadlines do not pause
 - **Points**: No penalties accumulate during the pause (neither deductions nor missed-chore penalties)
+
+### Chore streaks vs badge streaks
+
+Chore-level streaks and badge **Streak** targets use the same definition: they
+count consecutive **occurrences** of the chore, so a day the chore is not due is
+neutral and does not break the streak. A weekly Monday chore completed on
+consecutive Mondays builds a streak of 2, not 0.
+
+The two differ only in how they treat a pause, which is why the entry above is
+specific to chore streaks. Badge streaks are evaluated against whether a chore was
+owed, so see [Configuration: Badges (Periodic)](Configuration%3A-Badges-Periodic#streak-and-days-semantics)
+for the badge rules, including neutral days and how a missed occurrence is handled.
 
 ### See also
 

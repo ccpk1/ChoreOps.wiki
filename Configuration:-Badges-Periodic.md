@@ -146,6 +146,69 @@ want "reset at the end of this week".
 > Calendar-aligned cycles end at the next calendar boundary. A Week-End badge
 > created on a Sunday therefore has a cycle ending that same day.
 
+### Streak and days semantics
+
+Streak and Days targets count **consecutive eligible occurrences**, not calendar
+days. A chore counts only on days it is actually owed by that profile, so a chore
+that is not due today cannot count against the day.
+
+| Term                  | Meaning                                                                        |
+| --------------------- | ------------------------------------------------------------------------------ |
+| **Eligible day**      | At least one tracked chore is owed. It can advance the streak.                  |
+| **Neutral day**       | Nothing tracked is owed. The streak holds — it neither advances nor breaks.     |
+| **Missed occurrence** | A scheduled occurrence passed without completion. The streak breaks.            |
+
+Worked example — a Mon/Wed/Fri chore, never missed:
+
+| Day | State   | Streak |
+| --- | ------- | ------ |
+| Mon | Done    | 1      |
+| Tue | Not due | 1      |
+| Wed | Done    | 2      |
+| Thu | Not due | 2      |
+| Fri | Done    | 3      |
+
+A missed occurrence breaks the streak on the **following** day, because on the
+missed day itself the occurrence has not yet passed.
+
+> [!IMPORTANT]
+> A neutral stretch has **no maximum length**. A monthly chore's streak can span
+> many weeks without breaking, because only the occurrences themselves are
+> counted. "7 in a row" on a monthly chore therefore takes seven months.
+
+> [!NOTE]
+> **Due-only and non-due options now behave the same way.** Once "selected chores"
+> means "selected chores that are due today", the `Selected Chores` and
+> `Selected Due Chores` spellings produce identical results. Both are kept so
+> existing badges continue to work and you can pick either.
+
+Two exceptions worth knowing, because either can look like a bug:
+
+- **`Days Minimum 3/5/7 Chores`** options count completed chores **regardless of
+  due date**. They are an absolute count, not a ratio, so they are unchanged by
+  the due-date scoping described above. A non-due chore is an impossible obstacle
+  to a percentage but extra credit to a count.
+- **A selected chore with no schedule at all** (one-time, no due date) counts on
+  **every** day. It is genuinely owed — there is no date that says otherwise — so
+  excluding it would silently ignore a chore you explicitly selected.
+
+> [!TIP]
+> Streak and Days badges now respect each chore's schedule, so a chore that is not
+> due today no longer counts against the badge. They will behave correctly with
+> weekly, biweekly or monthly chores. In practice, though, these badges are
+> easiest to reason about — and most predictable for the user — when the selected
+> chores are **daily recurring**. A streak over a monthly chore, for example,
+> advances only once a month, so "7 in a row" takes seven months. If you want a
+> badge that recognises steady effort on a less frequent chore, prefer a
+> count-based or points-based target, or scope the badge to the daily chores.
+
+> [!NOTE]
+> **Upgrading:** in-progress streak and days counts are **not** converted. Counts
+> already accumulated under the old calendar-day rules are left as they are and
+> self-correct from the next day that advances. Badges already earned stay earned.
+> Because a chore that is not due no longer counts against the day, some badges
+> may advance more readily than before — this is the intended fix.
+
 ### Changing the frequency
 
 Editing a badge keeps the previously stored start and end dates, because those
@@ -192,6 +255,7 @@ recalculate them. To move the cycle to the new frequency, clear the end date
 - Verify overdue behavior on tracked chores
 - Confirm schedule window boundaries
 - For one-time windows, verify the current date is still inside the configured window
+- Remember that a **missed occurrence breaks the streak on the following day**, not on the day it was missed
 
 ### Daily target feels impossible
 
