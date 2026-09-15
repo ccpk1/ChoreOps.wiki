@@ -252,9 +252,13 @@ streak advances rather than restarting.
   automatic repair in that window restores the *previous* cycle's best, which is
   probably not what you want. The response includes the retained dates; review them,
   or pass an explicit count.
-- **Only Streak targets can be repaired.** Days targets count accumulated days rather
-  than a run, so they are refused — as is a badge whose target type was changed away
-  from a Streak variant.
+- **Only Streak targets can be repaired.** Days targets add up the days that qualify,
+  so a missed day reduces nothing and there is nothing to restore.
+- **"No Overdue" badges cannot be repaired.** Those reset the whole cycle on any slip,
+  by design — that is what the option is for. A repaired value would be reset again on
+  the next evaluation, so the service refuses rather than appearing to succeed. If you
+  want a streak that can be repaired, use a Streak target **without** the No Overdue
+  option.
 - **Badges only.** Chore streaks and achievement streaks are separate values and are
   not changed by this service.
 - **Restoring above the badge's threshold re-awards it** on the next evaluation —
@@ -347,8 +351,13 @@ recalculate them. To move the cycle to the new frequency, clear the end date
 
 ### Streak repair refused
 
-- If it says the badge "does not track a streak", the badge's target type is not one
-  of the Streak variants. Only those carry a streak to repair.
+- If it says the badge "does not track a consecutive streak", the target type is not a
+  Streak variant. Days-type badges add up qualifying days, so a missed day reduces
+  nothing and there is no streak to restore.
+- If it says the badge "is a no-overdue badge", the target type has the No Overdue
+  option. Those reset their whole cycle on any slip by design, so a repair would be
+  undone on the next evaluation. Switch to a Streak target without that option if you
+  want repairability.
 - If it says there is "nothing to restore from", either the break is older than the
   5 retained days, or the streak broke before the history feature existed. Pass
   `badge_streak_count` explicitly to set a value regardless.
