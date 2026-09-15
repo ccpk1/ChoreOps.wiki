@@ -247,6 +247,14 @@ streak advances rather than restarting.
   restore from, and the service says so rather than guessing. Streak history also
   only starts building from the release that added it, so breaks from before then
   cannot be restored.
+- **Straight after a cycle reset, check the dates.** A cycle ending resets the streak
+  on purpose, but the retained history still holds the previous cycle's values. An
+  automatic repair in that window restores the *previous* cycle's best, which is
+  probably not what you want. The response includes the retained dates; review them,
+  or pass an explicit count.
+- **Only Streak targets can be repaired.** Days targets count accumulated days rather
+  than a run, so they are refused — as is a badge whose target type was changed away
+  from a Streak variant.
 - **Badges only.** Chore streaks and achievement streaks are separate values and are
   not changed by this service.
 - **Restoring above the badge's threshold re-awards it** on the next evaluation —
