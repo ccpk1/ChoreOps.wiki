@@ -229,20 +229,20 @@ The `clickAction` value is added to `final_extra_data` in `NotificationManager` 
 
 **Assignee path** (`notify_assignee()`):
 ```python
-notif_click_url = str(
-    assignee_info.get(const.DATA_USER_NOTIF_CLICK_URL, const.SENTINEL_EMPTY)
+self._apply_recipient_notification_options(
+    final_extra_data,
+    assignee_info,
+    const.DATA_USER_NOTIF_CLICK_URL,
 )
-if notif_click_url:
-    final_extra_data["clickAction"] = notif_click_url
 ```
 
 **Approver path** (`notify_approvers_translated()`, `notify_approvers()`, `broadcast_to_all_approvers()`):
 ```python
-notif_click_url = str(
-    approver_info.get(const.DATA_USER_NOTIF_APPROVE_CLICK_URL, const.SENTINEL_EMPTY)
+self._apply_recipient_notification_options(
+    final_extra_data,   # broadcast_extra_data in broadcast_to_all_approvers()
+    approver_info,
+    const.DATA_USER_NOTIF_APPROVE_CLICK_URL,
 )
-if notif_click_url:
-    final_extra_data["clickAction"] = notif_click_url
 ```
 
 ### Behavior
@@ -254,4 +254,91 @@ if notif_click_url:
 
 ---
 
-**Last Updated**: June 2026 (notification clickAction deep linking)
+## Notification Delivery Options
+
+Beyond where a notification lands when tapped, four optional keys control **how** the Companion
+App delivers and presents it. All four are Android-only.
+
+| Constant | Storage Key | Record | Values |
+|----------|-------------|--------|--------|
+| `DATA_USER_NOTIFICATION_PRIORITY` | `notification_priority` | User | `""` \| `normal` \| `high` |
+| `DATA_USER_NOTIFICATION_TTL` | `notification_ttl` | User | Seconds, stored as the form-native string |
+| `DATA_CHORE_NOTIFICATION_CHANNEL` | `notification_channel` | Chore | Android channel name |
+| `DATA_CHORE_NOTIFICATION_IMPORTANCE` | `notification_importance` | Chore | `""` \| `min` \| `low` \| `default` \| `high` \| `max` |
+
+### Two axes, two helpers
+
+Every delivery setting belongs to exactly one of two axes, and `NotificationManager` has one
+helper for each:
+
+- **Who it goes to** — `_apply_recipient_notification_options()`, the same helper the click
+  action uses. It sets `clickAction` and `url` from the recipient's profile, and `priority` and
+  `ttl` alongside them. One call per recipient path.
+- **What it is about** — `_apply_subject_notification_options()`, on chore-bearing paths only.
+  It sets `channel` and `importance`.
+
+**The split is by axis, not by which record the value happens to be read from.** It matters
+because the same person receives chores that should be grouped and presented differently — a
+per-user channel could not express that. A new setting belongs on one of these two axes rather
+than in a third helper named after its source.
+
+`_apply_subject_notification_options()` takes an **explicit `chore_id`** rather than reading
+`tag_identifiers`. Those tuples carry a *reward* id at two call sites, so position 0 is not
+reliably a chore and inferring from it would silently mis-group reward notifications.
+
+### Configuration
+
+Priority and lifetime are in each user's **Identity and profile** section, as **Delivery
+priority** and **Notification lifetime (seconds)**. Channel and importance are per chore, under
+**Advanced Configurations**, as **🔔 Notification Channel** and **🔔 Notification Importance**.
+
+### Behavior and defaults
+
+Every setting is optional, and configuring nothing adds no keys to the payload.
+
+- **`priority`** — **only `high` is ever emitted.** `normal` is the platform default, so sending
+  it explicitly changes nothing while adding a key to every payload. The form's default is
+  `normal`, so emitting it would mean anyone who merely opens and saves a profile starts sending
+  it forever.
+- **`ttl`** — unset by default rather than `0`. `ttl: 0` discards anything undeliverable
+  immediately, which is right for a doorbell and wrong for a chore: a phone that is off would
+  never get the reminder rather than getting it on reconnect. `"0"` is a meaningful setting, so
+  the emptiness check tests the **string**, not the parsed int, or a deliberate `0` would be
+  dropped as falsy.
+- **`channel`** — omitted unless set. Android groups by channel, and a channel is what the OS
+  exposes to the person for per-category sound, importance and Do Not Disturb.
+- **`importance`** — sent **with the channel or not at all**; alone it has nothing to apply to.
+  It sets a channel's *initial* state, applied the first time a device sees that channel name.
+  Android ignores most later updates to an existing channel, so the integration cannot rely on
+  changing it. Priority decides **delivery**, importance decides **presentation** — a
+  must-not-miss chore needs both.
+
+### TTL parsing
+
+The stored value is a string, because the setting needs an unset state meaning "use the platform
+default" — so it is a `TextSelector` of type `NUMBER` rather than a `NumberSelector`, and that
+does not validate. It can also arrive from a hand-edited backup, so the parse has to survive
+anything:
+
+```python
+parsed = int(float(str(ttl).strip()))   # float() first, so 3600.0 parses as well as "3600"
+```
+
+Two independent failure modes, both of which would end with **the user silently receiving no
+notifications at all**, since every recipient path calls this helper:
+
+1. **`OverflowError`, not just `ValueError`.** `float("1e400")` does *not* raise — it returns
+   `inf`, and `int(inf)` is what raises. So `"inf"`, `"-inf"` and `"Infinity"` do the same thing.
+   An escaping exception propagates out of the dispatcher callback and the send never happens.
+   (`"nan"` raises `ValueError`, which this path handles.)
+2. **A bound, because out-of-range raises nothing at all.** `"1e308"` parses cleanly and would
+   put a 309-digit integer in the payload. FCM accepts `0..NOTIFY_TTL_MAX_SECONDS`
+   (2,419,200 seconds / 28 days) and rejects anything else — **the message is not sent.**
+   Same user-visible outcome as the crash, reached without an exception to catch.
+
+Neither value reaches FCM: each is ignored with a warning and the notification sends without a
+`ttl`.
+
+---
+
+**Last Updated**: September 2026 (notification delivery options: priority, TTL, channel, importance)

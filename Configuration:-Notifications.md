@@ -136,6 +136,36 @@ Two URL fields are available in each user's **Admin and approval options** secti
 
 ---
 
+## Configure notification priority and lifetime
+
+Two optional fields control *how* Android delivers a notification, separately from what it says.
+Both are in each user's **Identity and profile** section.
+
+| Field | Purpose | Default |
+|-------|---------|---------|
+| **Delivery priority** | `High` asks the mobile app to deliver immediately even while the device is asleep. `Normal` may be delayed until it wakes. | Normal |
+| **Notification lifetime (seconds)** | How long delivery keeps being retried before the notification is dropped as stale. | Empty — platform default of 28 days |
+
+1. Go to **Settings** → **Devices & Services** → **ChoreOps** → **Configure**
+2. Open **Manage User** → **Edit** a user profile
+3. In the **Identity and profile** section, set **Delivery priority** and/or
+   **Notification lifetime (seconds)**
+4. Save
+
+> [!NOTE]
+> **Android only. iOS ignores both fields.**
+
+> [!TIP]
+> - **A good lifetime is shorter than how often the chore recurs**, so a retry can never arrive
+>   looking like the next occurrence — around 20 hours for a daily chore.
+> - `0` discards anything that cannot be delivered right away. That is right for a doorbell and
+>   wrong for a chore: a phone that is switched off would never get the reminder at all, rather
+>   than getting it when it reconnects.
+> - Values that are not numbers, or outside 0–2,419,200 seconds (28 days), are ignored with a
+>   warning. The notification is still sent, just without a lifetime.
+
+---
+
 ## Configure per-chore reminder behavior
 
 1. Open **Manage Chore** in the ChoreOps config flow
@@ -150,6 +180,40 @@ The same options are available to automations through `choreops.create_chore` an
 `notify_on_disapproval`, `notify_on_overdue`, `notify_on_due_window`, and
 `notify_due_reminder`. Omit a field to leave its current setting unchanged. See
 [Services Reference](Services%3A-Reference#4-chore-crud) for defaults and examples.
+
+---
+
+## Configure per-chore notification grouping
+
+Two further options control how Android **groups and presents** a chore's notifications. They are
+set per chore rather than per user, so that two kinds of notification going to the *same* person
+can be separated.
+
+| Field | Purpose | Default |
+|-------|---------|---------|
+| **🔔 Notification Channel** | The Android channel these notifications are filed under. Android exposes each channel to the user for its own sound, importance and Do Not Disturb behavior. | Empty — app default channel |
+| **🔔 Notification Importance** | How prominently they alert: `high` pops on screen and makes a sound, `default` makes a sound only, `low`/`min` stay silent. | Empty — `default` |
+
+1. Open **Manage Chore** in the ChoreOps config flow
+2. Edit the target chore
+3. Expand **Advanced Configurations** and set **🔔 Notification Channel**, and optionally
+   **🔔 Notification Importance**
+4. Save
+
+The same options are available to automations through `choreops.create_chore` and
+`choreops.update_chore` using `notification_channel` and `notification_importance`.
+
+> [!NOTE]
+> **Importance applies when a device first sees a channel name.** Android ignores most later
+> updates to an existing channel, and the person can override it at any time in Android's
+> notification settings — so treat it as a starting value rather than a setting you control.
+> Importance also requires a channel; on its own it has nothing to apply to. **Android only;
+> iOS ignores both.**
+
+> [!TIP]
+> Channel is what makes "silence routine chores but not the ones I must not miss" possible. Give
+> the must-not-miss chores their own channel name, and the household can mute everything else
+> from Android's own settings without touching ChoreOps.
 
 ---
 
@@ -211,4 +275,4 @@ To receive actionable notifications:
 
 ---
 
-**Last Updated**: June 2026 (notification tap URL per user)
+**Last Updated**: September 2026 (notification delivery and channel settings)
