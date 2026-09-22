@@ -55,6 +55,15 @@ Typical attributes include:
 - `points_label`
 - `points_icon`
 
+> [!IMPORTANT]
+> All-time point statistics are read directly from storage. On startup, ChoreOps
+> runs an idempotent ledger repair so these identities always hold:
+> `balance == earned + spent == sum(by_source entries)`.
+> Each `by_source` entry is a **net** per source, so the positive/negative split
+> can differ from `earned`/`spent` when the same source (for example `manual`
+> adjustments) is used for both gains and losses. Cumulative badges read
+> `points_earned` from storage; the repair only ever raises it, never lowers it.
+
 Example read patterns:
 
 ```jinja2
