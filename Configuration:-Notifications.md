@@ -192,7 +192,7 @@ can be separated.
 | Field | Purpose | Default |
 |-------|---------|---------|
 | **🔔 Notification Channel** | The Android channel these notifications are filed under. Android exposes each channel to the user for its own sound, importance and Do Not Disturb behavior. | Empty — app default channel |
-| **🔔 Notification Importance** | How prominently they alert: `high` pops on screen and makes a sound, `default` makes a sound only, `low`/`min` stay silent. | Empty — `default` |
+| **🔔 Notification Importance** | How prominently they alert: `high` pops on screen and makes a sound, `default` makes a sound only, `low`/`min` stay silent. Choose **Not set** to let the app decide. | **Not set** — app default (`default`) |
 
 1. Open **Manage Chore** in the ChoreOps config flow
 2. Edit the target chore
@@ -207,7 +207,9 @@ The same options are available to automations through `choreops.create_chore` an
 > **Importance applies when a device first sees a channel name.** Android ignores most later
 > updates to an existing channel, and the person can override it at any time in Android's
 > notification settings — so treat it as a starting value rather than a setting you control.
-> Importance also requires a channel; on its own it has nothing to apply to. **Android only;
+> Importance also requires a channel; on its own it has nothing to apply to. **Not set** means
+> "leave it to the app" and is *not* the same as choosing **Default**, which pins the channel to
+> that level. **Android only;
 > iOS ignores both.**
 
 > [!TIP]

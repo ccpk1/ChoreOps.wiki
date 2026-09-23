@@ -261,10 +261,17 @@ App delivers and presents it. All four are Android-only.
 
 | Constant | Storage Key | Record | Values |
 |----------|-------------|--------|--------|
-| `DATA_USER_NOTIFICATION_PRIORITY` | `notification_priority` | User | `""` \| `normal` \| `high` |
+| `DATA_USER_NOTIFICATION_PRIORITY` | `notification_priority` | User | `normal` \| `high` |
 | `DATA_USER_NOTIFICATION_TTL` | `notification_ttl` | User | Seconds, stored as the form-native string |
 | `DATA_CHORE_NOTIFICATION_CHANNEL` | `notification_channel` | Chore | Android channel name |
-| `DATA_CHORE_NOTIFICATION_IMPORTANCE` | `notification_importance` | Chore | `""` \| `min` \| `low` \| `default` \| `high` \| `max` |
+| `DATA_CHORE_NOTIFICATION_IMPORTANCE` | `notification_importance` | Chore | `none` \| `min` \| `low` \| `default` \| `high` \| `max` |
+
+**"Unset" is a member of each closed set, not an empty string.** Both fields are
+`SelectSelector`s, and `vol.In` rejects any value the option list does not contain — so a stored
+`""` failed validation the moment the form was submitted untouched. `none` is shown as **Not set
+(app decides)** in the Importance dropdown; priority needs no extra option because `normal`
+already means "leave delivery alone". Records written before this held `""`: the form maps that
+to the unset member on the next save, and `build_chore()` narrows it on any rebuild.
 
 ### Two axes, two helpers
 
@@ -299,7 +306,8 @@ Every setting is optional, and configuring nothing adds no keys to the payload.
 - **`priority`** — **only `high` is ever emitted.** `normal` is the platform default, so sending
   it explicitly changes nothing while adding a key to every payload. The form's default is
   `normal`, so emitting it would mean anyone who merely opens and saves a profile starts sending
-  it forever.
+  it forever. That equivalence is also why `normal` doubles as the stored value for "never
+  chosen" — no separate unset option is needed.
 - **`ttl`** — unset by default rather than `0`. `ttl: 0` discards anything undeliverable
   immediately, which is right for a doorbell and wrong for a chore: a phone that is off would
   never get the reminder rather than getting it on reconnect. `"0"` is a meaningful setting, so
@@ -308,10 +316,11 @@ Every setting is optional, and configuring nothing adds no keys to the payload.
 - **`channel`** — omitted unless set. Android groups by channel, and a channel is what the OS
   exposes to the person for per-category sound, importance and Do Not Disturb.
 - **`importance`** — sent **with the channel or not at all**; alone it has nothing to apply to.
-  It sets a channel's *initial* state, applied the first time a device sees that channel name.
-  Android ignores most later updates to an existing channel, so the integration cannot rely on
-  changing it. Priority decides **delivery**, importance decides **presentation** — a
-  must-not-miss chore needs both.
+  `none` (labelled **Not set**) is the unset member and is never sent, so a chore that was never
+  configured keeps emitting no importance key at all. It sets a channel's *initial* state,
+  applied the first time a device sees that channel name. Android ignores most later updates to
+  an existing channel, so the integration cannot rely on changing it. Priority decides
+  **delivery**, importance decides **presentation** — a must-not-miss chore needs both.
 
 ### TTL parsing
 
