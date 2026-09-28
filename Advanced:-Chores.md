@@ -317,7 +317,7 @@ ChoreOps supports temporarily pausing chore processing for a user. While paused:
 
 ### Automatic unpause
 
-If a return date (`paused_until`) is set, the system auto-clears the pause flag at the first midnight after that date passes. Without a return date, the pause is indefinite and must be manually cleared.
+If a return date and time (`paused_until`) is set, the system auto-clears the pause flag at that date and time. The check runs on the regular update cycle (every few minutes), with the nightly midnight pass as a safety net. The value is stored in UTC, so the configured local time is respected regardless of timezone. Without a return date, the pause is indefinite and must be manually cleared.
 
 ### Rotation behavior when paused
 

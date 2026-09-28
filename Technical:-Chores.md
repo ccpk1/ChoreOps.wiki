@@ -274,6 +274,7 @@ Chore state changes occur at two distinct boundaries:
 - **Processing Order** (Phase 1): Reset-Before-Overdue (prevents Gremlin #1)
 - **Batching**: Single persist at end of pipeline (Phase 1)
 - **Location**: `chore_manager.py` `_on_midnight_rollover()`, `_on_periodic_update()`
+- **Auto-resume**: expired `paused_until` pauses are cleared by both triggers (periodic is primary, midnight is the safety net)
 
 ### Pipeline Hardening
 

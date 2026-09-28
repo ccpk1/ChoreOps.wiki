@@ -510,7 +510,7 @@ When `paused: false` (unpause) with optional `unpause_action`:
 > [!TIP]
 > Using `unpause_action` combines the unpause and reschedule-into-a-single-step rather than requiring separate calls to `pause_user_chores` followed by `reschedule_chores_after`. The shift behavior uses the same internal logic as the `reschedule_independent`, `reschedule_primary_standby`, and `reschedule_shared` toggles.
 
-If `paused_until` is set, the system auto-clears the pause at the first midnight after that date passes.
+If `paused_until` is set, the system auto-clears the pause at that date and time (checked on the regular update cycle, every few minutes; the nightly midnight pass is a safety net).
 
 ---
 
