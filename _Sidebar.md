@@ -68,3 +68,4 @@
 
 - [Troubleshooting Guide](Technical%3A-Troubleshooting)
 - [FAQ](Frequently-Asked-Questions-%28FAQ%29)
+- [Pause vs Shift](FAQ%3A-Pause-vs-Shift)

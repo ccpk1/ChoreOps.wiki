@@ -70,10 +70,10 @@ A unified card for the selected user that combines pause, resume, reschedule, an
 
 | Control | Description |
 |---|---|
-| **Resume** | Unpause with no other changes (safe default) |
-| **Resume + Shift Independent** | Unpause + shift past-due independent chores to now |
-| **Resume + Shift Indep & Primary** | Unpause + shift past-due independent + primary-standby chores |
-| **Resume + Shift All (incl. shared)** | Unpause + shift all past-due chores |
+| **Resume** | Unpause with no other changes — applies a remembered Unpause Action if one was set when pausing (safe default otherwise) |
+| **Resume + Shift Independent** | Unpause + shift missed dates (independent chores) |
+| **Resume + Shift Indep & Primary** | Unpause + shift missed dates (independent + primary-standby chores) |
+| **Resume + Shift All (incl. shared)** | Unpause + shift missed dates (all chores, including shared) |
 
 Resume-shift buttons show **"Past: Now"** as their subtitle to distinguish them from the date-picker-driven reschedule buttons below.
 

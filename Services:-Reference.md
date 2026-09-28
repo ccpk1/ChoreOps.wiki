@@ -500,17 +500,22 @@ When `paused: true`:
 - No overdue/missed penalties accumulate
 - Rotation advances past the paused user
 - Existing claims survive and can still be approved
+- An `unpause_action` passed here is **remembered** as the resume action for this pause (applied at the next manual or automatic resume) — nothing shifts at pause time
 
 When `paused: false` (unpause) with optional `unpause_action`:
-- `unpause` (default) — unpause only, no shift
-- `unpause_shift_independent` — unpause + shift past-due independent chores to now
-- `unpause_shift_all_primary` — unpause + shift past-due independent and primary-standby chores
-- `unpause_shift_all` — unpause + shift all past-due chores
+- `unpause` — unpause only, keep dates as they are (missed dates may show as overdue)
+- `unpause_shift_independent` — unpause + shift missed dates (independent chores)
+- `unpause_shift_all_primary` — unpause + shift missed dates (independent and primary/standby chores)
+- `unpause_shift_all` — unpause + shift missed dates (all chores, including shared)
+
+A resume call **without** `unpause_action` applies the remembered action, if one was set when pausing. Passing `unpause` explicitly skips it for that resume. Re-running the pause with the fields omitted clears both the return time and the remembered action.
 
 > [!TIP]
-> Using `unpause_action` combines the unpause and reschedule-into-a-single-step rather than requiring separate calls to `pause_user_chores` followed by `reschedule_chores_after`. The shift behavior uses the same internal logic as the `reschedule_independent`, `reschedule_primary_standby`, and `reschedule_shared` toggles.
+> Using `unpause_action` combines the unpause and reschedule-into-a-single-step rather than requiring separate calls to `pause_user_chores` followed by `reschedule_chores_after`. The shift behavior uses the same internal logic as the `reschedule_independent`, `reschedule_primary_standby`, and `reschedule_shared` toggles. Monthly and longer recurrences are never shifted (long-recurrence guard).
 
-If `paused_until` is set, the system auto-clears the pause at that date and time (checked on the regular update cycle, every few minutes; the nightly midnight pass is a safety net).
+If `paused_until` is set, the system auto-clears the pause at that date and time (checked on the regular update cycle, every few minutes; the nightly midnight pass is a safety net). The remembered action, if any, is applied at that resume. The dashboard helper sensor exposes both via `chores_paused_until` and `chores_paused_unpause_action` attributes.
+
+See [FAQ: Pause vs Shift](FAQ:-Pause-vs-Shift) for when to combine them.
 
 ---
 

@@ -319,6 +319,8 @@ ChoreOps supports temporarily pausing chore processing for a user. While paused:
 
 If a return date and time (`paused_until`) is set, the system auto-clears the pause flag at that date and time. The check runs on the regular update cycle (every few minutes), with the nightly midnight pass as a safety net. The value is stored in UTC, so the configured local time is respected regardless of timezone. Without a return date, the pause is indefinite and must be manually cleared.
 
+If an **Unpause Action** was chosen when pausing, it is remembered and applied at that resume — missed dates shift forward atomically with the unpause, before the first scan, so no overdue states or notifications fire for the paused window. See [FAQ: Pause vs Shift](FAQ:-Pause-vs-Shift).
+
 ### Rotation behavior when paused
 
 - The paused user's turn is skipped during rotation advancement
@@ -333,7 +335,7 @@ If a return date and time (`paused_until`) is set, the system auto-clears the pa
 3. **Clear persistent notifications** — stale overdue/missed notifications from before the pause remain visible
 
 > [!TIP]
-> The unpause service (`choreops.pause_user_chores` with `paused: false`) supports an optional `unpause_action` parameter that can shift past-due chores current as part of unpausing — see [Services Reference](Services:-Reference.md) for details.
+> The unpause service (`choreops.pause_user_chores` with `paused: false`) supports an optional `unpause_action` parameter that can shift missed dates as part of unpausing — and an action chosen **when pausing** is remembered and applied automatically at resume. See [Services Reference](Services:-Reference.md) and [FAQ: Pause vs Shift](FAQ:-Pause-vs-Shift).
 
 ### Gamification impact during pause
 
