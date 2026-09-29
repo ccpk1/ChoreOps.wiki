@@ -61,6 +61,10 @@ A unified card for the selected user that combines pause, resume, reschedule, an
 |---|---|
 | **Pause** | Pause all chores for this user — no penalties/notifications during pause |
 | **Pause Until** | Pause with a return date/time; auto-unpauses at that time (checked every few minutes) |
+| **Pause Until + Shift controls** | Three buttons: pause until the picked date **and remember the shift** for the resume: |
+| └ Pause Until + Shift Independent | Remembers the independent-chore shift; applied automatically at resume |
+| └ Pause Until + Shift Indep & Primary | Remembers the independent + primary/standby shift; applied at resume |
+| └ Pause Until + Shift All (incl. shared) | Remembers the all-chores (incl. shared) shift; applied at resume |
 | **Reschedule controls** | Three buttons using the date picker value: |
 | └ Shift Independent | Reschedule only independent (per-assignee) chores |
 | └ Shift Indep & Primary | Reschedule independent + primary-standby chores |

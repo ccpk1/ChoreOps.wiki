@@ -39,6 +39,10 @@ The dashboard helper sensor exposes it alongside the paused state:
 {{ state_attr('sensor.<your_helper>', 'chores_paused_until') }}
 ```
 
+## From the dashboard
+
+The admin **All Chores** card's PAUSE CONTROLS section includes three one-tap combo buttons — **Pause Until + Shift Independent / Shift Indep & Primary / Shift All (incl. shared)**. They take the card's picked date and remember the matching shift, which is applied automatically at the resume. Plain **Pause Until…** remembers nothing (no shift on resume).
+
 ## Fine print
 
 - **Monthly and longer recurrences are never shifted** (long-recurrence guard) — their dates stay put regardless of the action.
